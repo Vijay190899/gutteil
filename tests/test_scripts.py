@@ -1,0 +1,68 @@
+"""The analysis scripts in scripts/ run on a real (synthetic-data) results file."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from gutteil.features import PatchEmbedder
+from gutteil.runner import run_evaluation
+from tests.conftest import SyntheticVisa, TinyTrunk
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def results(synthetic_visa: SyntheticVisa, tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("scripts")
+    run_evaluation(
+        experiment="EXP-001",
+        categories=("candle",),
+        seeds=(0, 1),
+        coreset_ratio=0.1,
+        image_size=64,
+        device_name="cpu",
+        tracking=False,
+        out_json=out / "EXP-001.json",
+        scores_csv=out / "scores.csv",
+        figures_dir=out / "figures",
+        data_root=synthetic_visa.root,
+        split_csv=synthetic_visa.csv,
+        data_fingerprint={"combined": "abc"},
+        command="pytest",
+        n_boot=20,
+        cache_dir=None,
+        embedder=PatchEmbedder(TinyTrunk()),
+        min_cal=100,
+    )
+    return out
+
+
+def _run(*args: str) -> str:
+    proc = subprocess.run(
+        [sys.executable, *args], cwd=ROOT, capture_output=True, text=True, check=True
+    )
+    return proc.stdout
+
+
+def test_results_tables(results: Path) -> None:
+    out = _run("scripts/results_tables.py", str(results / "EXP-001.json"))
+    assert "| candle |" in out
+    assert "Headline" in out
+
+
+def test_literature_check(results: Path) -> None:
+    out = _run(
+        "scripts/literature_check.py", str(results / "EXP-001.json"), str(results / "scores.csv")
+    )
+    assert "VisA paper, Table 6" in out
+    assert "| candle |" in out
+
+
+def test_exchangeability_and_pac(results: Path) -> None:
+    assert "| candle |" in _run("scripts/exchangeability.py", str(results / "scores.csv"))
+    pac = _run("scripts/pac_analysis.py", str(results / "scores.csv"), "--alpha", "0.05")
+    assert "**pooled**" in pac
