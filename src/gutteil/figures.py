@@ -91,9 +91,10 @@ def _panel(
     ax.scatter(est, y, s=40, color=color, edgecolors=SURFACE, linewidths=2, zorder=3)
     if ref is not None:
         ax.axvline(ref, color=INK_2, linewidth=1)
-        ax.text(ref, len(names) - 0.35, f" α = {ref:g} %", color=INK_2, fontsize=8, va="bottom")
+        ax.text(ref, len(names) - 0.45, f" α = {ref:g} %", color=INK_2, fontsize=8, va="bottom")
+    ax.axhline(0.5, color=AXIS, linewidth=1)  # separates the pooled row from the categories
     ax.set_xlim(0, xmax)
-    ax.set_ylim(-0.7, len(names) - 0.1)
+    ax.set_ylim(-0.7, len(names) + 0.2)
     ax.set_yticks(y)
     ax.set_yticklabels(names, color=INK)
     ax.set_title(title, color=INK, loc="left", fontsize=10, fontweight="bold")
