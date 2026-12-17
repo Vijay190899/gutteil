@@ -69,7 +69,7 @@ def download(url: str, dest: Path, timeout: float = 60.0) -> Path:
 
 
 def verify_sha256(path: Path, expected: str) -> str:
-    """Return the file's SHA-256, raising ``ChecksumMismatchError`` if it differs from ``expected``."""
+    """Return the file's SHA-256; raise ``ChecksumMismatchError`` if it is not ``expected``."""
     actual = file_sha256(path)
     if actual != expected:
         raise ChecksumMismatchError(f"{path.name}: sha256 {actual} != expected {expected}")
