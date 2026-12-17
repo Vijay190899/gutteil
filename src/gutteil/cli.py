@@ -112,6 +112,7 @@ def cmd_exp002(args: argparse.Namespace) -> int:
         command=_command_line(),
         latency_runs=args.runs,
         tracking=not args.no_mlflow,
+        int8_all=not args.no_int8_all,
     )
     return 0
 
@@ -156,6 +157,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--coreset-ratio", type=float, default=0.01)
     p.add_argument("--image-size", type=int, default=256)
     p.add_argument("--runs", type=int, default=100)
+    p.add_argument("--no-int8-all", action="store_true", help="skip quantising the kNN MatMul")
     p.add_argument("--no-mlflow", action="store_true")
     p.add_argument("--out", default=str(RESULTS / "EXP-002.json"))
     p.set_defaults(func=cmd_exp002)

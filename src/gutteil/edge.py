@@ -196,6 +196,7 @@ def run_edge_benchmark(
     tracking: bool = True,
     alphas: Sequence[float] = (0.01, 0.05),
     n_quant_calibration: int = 64,
+    int8_all: bool = True,
     embedder: PatchEmbedder | None = None,
     samples: Sequence[Sample] | None = None,
 ) -> dict[str, Any]:
@@ -233,8 +234,16 @@ def run_edge_benchmark(
             masks = np.stack(list(pool.map(lambda s: load_mask(data_root, s, image_size), test)))
         model = PatchCoreModel(emb, PatchCoreScorer(bank, image_size)).eval()
         fp32 = export_onnx(model, work_dir / f"{category}-fp32.onnx", image_size)
-        int8_conv = quantize_int8(fp32, work_dir / f"{category}-int8-conv.onnx", q_imgs, ["Conv"])
-        int8_all = quantize_int8(fp32, work_dir / f"{category}-int8-all.onnx", q_imgs, None)
+        paths = {
+            "onnx_fp32": fp32,
+            "onnx_int8_conv": quantize_int8(
+                fp32, work_dir / f"{category}-int8-conv.onnx", q_imgs, ["Conv"]
+            ),
+        }
+        if int8_all:
+            paths["onnx_int8_all"] = quantize_int8(
+                fp32, work_dir / f"{category}-int8-all.onnx", q_imgs, None
+            )
 
         # Reference: PyTorch on MPS (or CPU if MPS is unavailable), batch 1.
         model_dev = model.to(device)
@@ -255,11 +264,7 @@ def run_edge_benchmark(
         model.cpu()
 
         variants: dict[str, Any] = {}
-        for name, path in (
-            ("onnx_fp32", fp32),
-            ("onnx_int8_conv", int8_conv),
-            ("onnx_int8_all", int8_all),
-        ):
+        for name, path in paths.items():
             sess = cpu_session(path)
             feed = {"image": test_imgs[0][None]}
             lat = latency_ms(partial(sess.run, None, feed), runs=latency_runs)
@@ -325,6 +330,8 @@ def run_edge_benchmark(
             "batch_size": 1,
             "latency_runs": latency_runs,
             "quantisation": "ORT static QDQ, int8 weights per-channel, int8 activations, min-max",
+            "ort_threads": "ONNX Runtime default (one intra-op thread per physical core)",
+            "variants": sorted({v for r in results for v in r["variants"]}),
         },
         "categories": results,
     }

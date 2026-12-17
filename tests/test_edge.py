@@ -83,3 +83,21 @@ def test_run_edge_benchmark_end_to_end(synthetic_visa: SyntheticVisa, tmp_path: 
     assert rec["variants"]["onnx_fp32"]["score_rank_corr_vs_fp32"] == pytest.approx(1.0)
     assert rec["variants"]["onnx_fp32"]["accuracy"]["image_auroc"] > 0.9
     assert json.loads(out.read_text())["meta"]["experiment"] == "EXP-002"
+    small = run_edge_benchmark(
+        categories=("candle",),
+        seed=1,
+        coreset_ratio=0.05,
+        image_size=64,
+        data_root=synthetic_visa.root,
+        split_csv=synthetic_visa.csv,
+        work_dir=tmp_path / "onnx2",
+        out_json=tmp_path / "b.json",
+        data_fingerprint=None,
+        command="pytest",
+        latency_runs=3,
+        tracking=False,
+        n_quant_calibration=4,
+        int8_all=False,
+        embedder=PatchEmbedder(TinyTrunk()),
+    )
+    assert set(small["categories"][0]["variants"]) == {"onnx_fp32", "onnx_int8_conv"}
