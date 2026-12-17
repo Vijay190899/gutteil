@@ -7,6 +7,7 @@ import pytest
 from scipy import stats
 
 from gutteil.calibration import (
+    alpha_tag,
     conformal_rank,
     min_calibration_size,
     min_pac_calibration_size,
@@ -43,7 +44,6 @@ def test_threshold_is_the_kth_order_statistic() -> None:
     assert th.n_calibration == 100
     assert th.guarantee == "marginal"
     assert th.expected_frr_upper == pytest.approx(5 / 101)
-    assert th.expected_frr_lower == pytest.approx(4 / 101)
     assert "n=100" in th.statement()
     d = th.to_dict()
     assert d["threshold"] == 96.0
@@ -154,3 +154,13 @@ def test_end_to_end_empirical_frr_on_fresh_parts() -> None:
         rates[r] = th.reject(rng.gamma(3.0, size=fresh)).mean()
     assert rates.mean() <= alpha + 4 * rates.std(ddof=1) / math.sqrt(reps)
     assert rates.mean() >= alpha - 1 / (n + 1) - 0.005
+
+
+def test_alpha_tags_are_unique_whole_percentages() -> None:
+    assert alpha_tag(0.01) == "a01"
+    assert alpha_tag(0.05) == "a05"
+    assert alpha_tag(0.1) == "a10"
+    with pytest.raises(ValueError, match="whole percentage"):
+        alpha_tag(0.005)
+    with pytest.raises(ValueError, match="whole percentage"):
+        alpha_tag(0.025)

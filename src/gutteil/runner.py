@@ -34,10 +34,20 @@ from gutteil.tracking import DEFAULT_TRACKING_URI, Tracker, git_sha, run_metadat
 log = get_logger(__name__)
 
 
-def config_hash(cfg: EvalConfig) -> str:
-    """Identifies the settings a checkpoint was produced with."""
+BACKBONE_ID = "torchvision wide_resnet50_2 IMAGENET1K_V1, layer2+layer3"
+
+
+def config_hash(cfg: EvalConfig, data_fingerprint: str = "unknown") -> str:
+    """Identifies the settings and data a checkpoint was produced with.
+
+    The git commit is deliberately not part of it (documentation commits would invalidate
+    every checkpoint); clear ``data/cache`` after changing scoring code (``make clean-cache``).
+    """
     raw = json.dumps(
         {
+            "data": data_fingerprint,
+            "backbone": BACKBONE_ID,
+            "split_csv": cfg.split_csv.name,
             "patchcore": cfg.patchcore.to_dict(),
             "seeds": list(cfg.seeds),
             "alphas": list(cfg.alphas),
@@ -170,7 +180,7 @@ def run_evaluation(
         "pipeline_run_id": current_run_id() or "none",
         "device": device.type,
     }
-    chash = config_hash(cfg)
+    chash = config_hash(cfg, (data_fingerprint or {}).get("combined", "unknown"))
     outcomes: list[CategoryOutcome] = []
     for category in cfg.categories:
         ckpt = cache_dir / f"{category}-{chash}.json" if cache_dir else None
@@ -199,7 +209,7 @@ def run_evaluation(
         ),
         "config": {
             "patchcore": cfg.patchcore.to_dict(),
-            "backbone": "torchvision wide_resnet50_2 IMAGENET1K_V1, layer2+layer3",
+            "backbone": BACKBONE_ID,
             "alphas": list(cfg.alphas),
             "cal_fraction": cfg.cal_fraction,
             "min_cal": cfg.min_cal,

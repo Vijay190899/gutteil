@@ -29,7 +29,7 @@ from gutteil.bootstrap import (
     pooled_rate_interval,
     rate_interval,
 )
-from gutteil.calibration import ConformalThreshold, split_conformal_threshold
+from gutteil.calibration import ConformalThreshold, alpha_tag, split_conformal_threshold
 from gutteil.data.contracts import (
     check_catalogue,
     check_disjoint,
@@ -169,7 +169,7 @@ def _seed_metrics(
         "au_pro": metrics.au_pro(masks, maps, fpr_limit=0.3),
     }
     for alpha, th in thresholds.items():
-        tag = f"a{round(alpha * 100):02d}"
+        tag = alpha_tag(alpha)
         out[f"threshold_{tag}"] = th.threshold
         out[f"frr_{tag}"] = metrics.false_reject_rate(good, th.threshold)
         out[f"escape_{tag}"] = metrics.escape_rate(bad, th.threshold)
@@ -374,7 +374,7 @@ def summarise_category(
             "sd": float(vals.std(ddof=1)) if vals.size > 1 else 0.0,
         }
     for alpha in alphas:
-        tag = f"a{round(alpha * 100):02d}"
+        tag = alpha_tag(alpha)
         thr = np.array([s.thresholds[alpha].threshold for s in co.seeds])
         rejected = scores > thr[None, :]
         out[f"alpha_{tag}"] = {
@@ -417,7 +417,7 @@ def summarise_overall(
             "sd_over_seeds": float(seed_means.std(ddof=1)) if seed_means.size > 1 else 0.0,
         }
     for alpha in alphas:
-        tag = f"a{round(alpha * 100):02d}"
+        tag = alpha_tag(alpha)
         goods, bads = [], []
         for co in outcomes:
             scores = np.stack([s.test_scores for s in co.seeds], axis=1)
@@ -436,7 +436,10 @@ def summarise_overall(
 
 
 def write_scores_csv(path: Path, outcomes: Sequence[CategoryOutcome]) -> None:
-    """Per-image scores for every seed, so thresholds and rates can be recomputed offline."""
+    """Per-image scores for every seed, so thresholds and rates can be recomputed offline.
+
+    Nine significant digits round-trip float32 exactly, so recomputed decisions match.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -444,11 +447,11 @@ def write_scores_csv(path: Path, outcomes: Sequence[CategoryOutcome]) -> None:
         for co in outcomes:
             for so in co.seeds:
                 for key, score in zip(so.cal_keys, so.cal_scores, strict=True):
-                    writer.writerow([co.category, so.seed, "calibration", key, 0, f"{score:.6g}"])
+                    writer.writerow([co.category, so.seed, "calibration", key, 0, f"{score:.9g}"])
                 for key, label, score in zip(
                     co.test_keys, co.test_labels, so.test_scores, strict=True
                 ):
-                    writer.writerow([co.category, so.seed, "test", key, int(label), f"{score:.6g}"])
+                    writer.writerow([co.category, so.seed, "test", key, int(label), f"{score:.9g}"])
 
 
 def load_catalogue(split_csv: Path) -> list[Sample]:

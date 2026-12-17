@@ -82,8 +82,11 @@ def greedy_select(z: Tensor, n_select: int, seed: int = 0) -> Tensor:
     """k-center greedy selection on projected rows ``z`` (N x d); returns CPU indices.
 
     Each step adds the row furthest from the current selection. Squared distances use
-    |a - b|^2 = |a|^2 + |b|^2 - 2ab with float32 accumulation; ``z`` is centred first so the
-    norms stay small enough for float16 storage not to swamp the differences.
+    |a - b|^2 = |a|^2 + |b|^2 - 2ab: the norms are kept in float32, but the dot product
+    ``z @ z[current]`` is returned in float16 (z is stored in float16 to halve memory traffic,
+    FAIL-002), so each step's distances carry float16 rounding. ``z`` is centred first to keep
+    the values small. The selection is therefore an approximation of exact greedy k-center on
+    the projection (itself an approximation); FAIL-007 measures how close it stays.
     """
     n = z.shape[0]
     if n_select <= 0:

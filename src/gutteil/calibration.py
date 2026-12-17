@@ -62,13 +62,12 @@ class ConformalThreshold:
 
     @property
     def expected_frr_upper(self) -> float:
-        """Upper bound on the expected false-reject rate, (n - k + 1) / (n + 1)."""
-        return (self.n_calibration - self.rank + 1) / (self.n_calibration + 1)
+        """Upper bound on the expected false-reject rate, (n - k + 1) / (n + 1).
 
-    @property
-    def expected_frr_lower(self) -> float:
-        """Lower bound on the expected false-reject rate for tie-free scores, (n - k) / (n + 1)."""
-        return (self.n_calibration - self.rank) / (self.n_calibration + 1)
+        For tie-free (continuous) scores this is the exact expectation; ties can only lower it.
+        It is at most alpha by the choice of k, and at least alpha - 1/(n + 1).
+        """
+        return (self.n_calibration - self.rank + 1) / (self.n_calibration + 1)
 
     def statement(self) -> str:
         """Human-readable version of what this threshold guarantees."""
@@ -98,6 +97,18 @@ class ConformalThreshold:
 def _check_alpha(alpha: float) -> None:
     if not 0.0 < alpha < 1.0:
         raise ValueError(f"alpha must be in (0, 1), got {alpha}")
+
+
+def alpha_tag(alpha: float) -> str:
+    """Stable key for a budget, e.g. 0.01 -> 'a01', 0.05 -> 'a05'.
+
+    Only whole percentages are allowed so that two budgets can never share a key.
+    """
+    _check_alpha(alpha)
+    pct = alpha * 100
+    if abs(pct - round(pct)) > 1e-9:
+        raise ValueError(f"alpha must be a whole percentage for result keys, got {alpha}")
+    return f"a{round(pct):02d}"
 
 
 def min_calibration_size(alpha: float) -> int:

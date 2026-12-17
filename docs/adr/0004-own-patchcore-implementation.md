@@ -52,6 +52,11 @@ implementation step for step, distances match `torch.cdist`, the blur matches
 - Negative: small deviations from the official implementation (channel reduction by pair
   averaging rather than adaptive pooling over flattened 3×3 patches; one random start for the
   greedy search) may shift numbers by a point or so; EXP-001 compares with published results.
+- Negative: two further small deviations, found in an independent code review: the coreset
+  dot products are rounded to float16 ([FAIL-007](../failures/FAIL-007-coreset-float16-dot-product.md)),
+  and the Gaussian blur pads with PyTorch's `reflect` (SciPy's `mirror`) where the reference
+  code uses SciPy's default half-sample `reflect`; only the outer 16 pixels of the 256 × 256
+  map differ.
 - Negative: the WRN-50 ImageNet weights inherit ImageNet's non-commercial terms (NOTICE).
 
 ## Links

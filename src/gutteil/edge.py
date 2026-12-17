@@ -34,7 +34,7 @@ from onnxruntime.quantization import (
 from onnxruntime.quantization.shape_inference import quant_pre_process
 
 from gutteil import metrics
-from gutteil.calibration import split_conformal_threshold
+from gutteil.calibration import alpha_tag, split_conformal_threshold
 from gutteil.data.splits import make_split
 from gutteil.data.visa import Sample, load_image, load_mask
 from gutteil.device import select_device, synchronize
@@ -173,7 +173,7 @@ def accuracy_block(
     }
     for a in alphas:
         th = split_conformal_threshold(cal_scores, a)
-        tag = f"a{round(a * 100):02d}"
+        tag = alpha_tag(a)
         out[f"threshold_{tag}"] = th.threshold
         out[f"frr_{tag}"] = metrics.false_reject_rate(test_scores[labels == 0], th.threshold)
         out[f"escape_{tag}"] = metrics.escape_rate(test_scores[labels == 1], th.threshold)
