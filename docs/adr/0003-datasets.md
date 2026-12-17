@@ -16,7 +16,7 @@ the code is MIT and should be usable by a company.
    main development set. We use the official 1-class split (`split_csv/1cls.csv`, pinned to
    spot-diff commit `6dbf63c`) and record SHA-256 fingerprints of the archive and the split file.
 2. **MVTec AD 2** (CC BY-NC-SA 4.0) is reserved for robustness and lighting drift in stage 4.
-   Its test labels are private and scored by MVTec's server, so it is not used for model
+   Its test labels are withheld and scored by MVTec's server, so it is not used for model
    selection.
 3. **Own captures** (300–1,000 images of one real part under a fixed lamp, then deliberately
    changed light) drive the live demo and the recorded drift incident.

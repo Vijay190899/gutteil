@@ -16,6 +16,6 @@ stated. Reviewed at every stage gate.
 | R9 | **Legacy ONNX exporter removed upstream** (TorchScript-based, deprecated since PyTorch 2.9). | M | M | uv.lock pins torch; migrate to the `torch.export` exporter in stage 2 with the parity test as the gate. | Open |
 | R10 | **Backbone licence.** WRN-50 ImageNet weights inherit ImageNet's non-commercial terms. | certain | M | Stated in NOTICE; the stage-1 student uses an Apache-2.0 teacher ([ADR-0014](adr/0014-dinov2-distillation-ddp.md)). | Documented |
 | R11 | **The C++ runner adds scope** that pushes the station and fleet work out. | M | M | Cut line 1 in [PLAN](PLAN.md): keep Python + ONNX Runtime and say so. | Open |
-| R12 | **MVTec AD 2 test labels are private.** | H | L | Use own lighting-drift captures for the incident; MVTec AD 2 for robustness only. | Open |
+| R12 | **MVTec AD 2 test labels are withheld** (scored only by MVTec's server). | H | L | Use own lighting-drift captures for the incident; MVTec AD 2 for robustness only. | Open |
 | R13 | **No real PLC or MES** to integrate with. | H | M | Simulated OPC UA client and MQTT consumer in stage 3; protocol and information model documented ([ADR-0012](adr/0012-opc-ua-and-mqtt.md)). | Open |
 | R14 | **Untrusted downloaded data.** | L | H | SHA-256 pinning; tar `data` filter; nothing from `data/` is executed; scripts kept outside it. | Mitigated |
