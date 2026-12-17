@@ -1,0 +1,23 @@
+# Architecture decision records
+
+Format and rules: [ADR-0001](0001-record-architecture-decisions.md). *Accepted* means
+implemented and in force; *Proposed* means decided in principle for a later stage and not yet
+built.
+
+| ADR | Decision | Status | Stage |
+|---|---|---|---|
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted | all |
+| [0002](0002-decision-at-a-fixed-reject-budget.md) | Frame inspection as a decision at a fixed reject budget; metric hierarchy | Accepted | 0–1 |
+| [0003](0003-datasets.md) | VisA first, MVTec AD 2 for lighting robustness, own captures for the demo | Accepted (VisA in use) | 0, 3–4 |
+| [0004](0004-own-patchcore-implementation.md) | Write PatchCore ourselves instead of depending on anomalib | Accepted | 0 |
+| [0005](0005-split-conformal-threshold.md) | Split-conformal threshold on held-out good parts | Accepted | 1 |
+| [0006](0006-split-protocol.md) | Fit / calibration / test split with written leakage rules | Accepted | 0–1 |
+| [0007](0007-tooling.md) | uv, ruff, strict mypy, pytest coverage floor, GitHub Actions | Accepted | all |
+| [0008](0008-mlflow-and-results-json.md) | MLflow (SQLite) plus a committed results JSON per experiment | Accepted | all |
+| [0009](0009-onnx-interchange-format.md) | ONNX as the interchange format; threshold outside the graph | Accepted | 2 |
+| [0010](0010-int8-ptq-before-qat.md) | INT8 by post-training static quantisation first, QAT if needed | Accepted (PTQ) | 2 |
+| [0011](0011-cpp-edge-runner.md) | C++ inference runner with a Python station agent | Proposed | 2 |
+| [0012](0012-opc-ua-and-mqtt.md) | Verdicts over OPC UA and MQTT with per-part traceability | Proposed | 3 |
+| [0013](0013-ota-rollout-policy.md) | OTA rollout: shadow, canary, fleet, automatic rollback | Proposed | 4 |
+| [0014](0014-dinov2-distillation-ddp.md) | Distil DINOv2 into a small CNN student with DDP | Proposed | 1–2 |
+| [0015](0015-drift-detection.md) | Drift detection on scores and embeddings; recalibrate first | Proposed | 4 |
