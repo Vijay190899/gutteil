@@ -90,12 +90,17 @@ def run_metadata(
     data_fingerprint: Mapping[str, str] | None,
     wall_time_s: float,
     extra: Mapping[str, Any] | None = None,
+    code_version: str | None = None,
 ) -> dict[str, Any]:
-    """The provenance block stored at the top of every results file."""
+    """The provenance block stored at the top of every results file.
+
+    ``code_version`` should be the commit captured when the run *started*; reading it at the
+    end would pick up commits made while a long run was going.
+    """
     meta: dict[str, Any] = {
         "experiment": experiment,
         "created_utc": datetime.now(tz=UTC).isoformat(timespec="seconds"),
-        "git_sha": git_sha(),
+        "git_sha": code_version or git_sha(),
         "command": command,
         "seeds": seeds,
         "data_fingerprint": dict(data_fingerprint) if data_fingerprint else None,

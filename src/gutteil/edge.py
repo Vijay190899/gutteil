@@ -201,6 +201,7 @@ def run_edge_benchmark(
 ) -> dict[str, Any]:
     """Export, time and quantise the PatchCore path for each category; write EXP-002 JSON."""
     start = time.perf_counter()
+    code_version = git_sha()
     catalogue = list(samples) if samples is not None else load_catalogue(split_csv)
     device = select_device("auto")
     emb = (embedder or PatchEmbedder(WideResNetTrunk(pretrained=True))).eval()
@@ -314,9 +315,9 @@ def run_edge_benchmark(
             extra={
                 "onnxruntime": ort.__version__,
                 "onnx": onnx.__version__,
-                "git_sha_at_start": git_sha(),
                 "note": LAPTOP_NOTE,
             },
+            code_version=code_version,
         ),
         "config": {
             "image_size": image_size,

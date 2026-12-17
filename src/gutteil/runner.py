@@ -163,8 +163,9 @@ def run_evaluation(
     model = embedder or PatchEmbedder(WideResNetTrunk(pretrained=True))
     model = model.to(device).eval()
     tracker = Tracker(experiment, uri=tracking_uri, enabled=tracking)
+    code_version = git_sha()
     tags = {
-        "git_sha": git_sha(),
+        "git_sha": code_version,
         "data_fingerprint": (data_fingerprint or {}).get("combined", "unknown"),
         "pipeline_run_id": current_run_id() or "none",
         "device": device.type,
@@ -194,6 +195,7 @@ def run_evaluation(
             data_fingerprint=data_fingerprint,
             wall_time_s=time.perf_counter() - start,
             extra={"device": device.type, "config_hash": chash},
+            code_version=code_version,
         ),
         "config": {
             "patchcore": cfg.patchcore.to_dict(),
