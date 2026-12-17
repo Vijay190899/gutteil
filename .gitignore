@@ -1,0 +1,32 @@
+# Data, caches and tracking stores stay out of git (see docs/DATA_CARD.md).
+# Anchored with a leading slash: a bare "data/" would also hide src/gutteil/data/ (FAIL-001).
+/data/
+/mlruns/
+/mlflow.db
+/mlartifacts/
+/artifacts/
+*.onnx
+*.onnx.data
+*.pt
+*.pth
+*.ckpt
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

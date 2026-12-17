@@ -1,0 +1,104 @@
+[project]
+name = "gutteil"
+version = "0.1.0"
+description = "Edge visual inspection with a guaranteed false-reject rate: PatchCore anomaly scores, split-conformal thresholds, ONNX export."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Vijay Ananth Karunanithi" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "pillow>=11.0",
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "mlflow>=2.20",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+gutteil = "gutteil.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gutteil"]
+
+# Linux (CI) gets CPU-only torch wheels; macOS uses the default PyPI wheels (MPS support).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PT", "NPY", "PL", "C4", "PIE", "RET"]
+ignore = [
+    "PLR0913",  # explicit keyword arguments on pipeline entry points are clearer than config blobs
+    "PLR0917",  # same reason, for positional parameters of internal helpers
+    "PLR2004",  # numeric literals in tests and metric code are the point
+    "PLR0915",  # the per-category evaluation loop reads better as one function
+    "RUF001",   # Greek letters (alpha, tau) are deliberate in labels and docs
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR0915", "N806"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["gutteil"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["torchvision.*", "sklearn.*", "scipy.*", "mlflow.*", "onnxruntime.*", "onnx.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: tests that take more than a few seconds",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:mlflow.*",
+]
+
+[tool.coverage.run]
+source = ["gutteil"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]

@@ -1,0 +1,41 @@
+Gutteil
+Copyright (c) 2026 Vijay Ananth Karunanithi
+
+The source code in this repository is released under the MIT License (see LICENSE).
+It does not include any dataset or model weights. The third-party material below is
+downloaded at run time by `make data` and by torchvision, stored under data/ (git-ignored),
+and is subject to its own terms.
+
+Datasets
+--------
+
+VisA (Visual Anomaly) dataset
+  Zou, Jeong, Pemula, Zhang, Dabeer: "SPot-the-Difference Self-Supervised Pre-training for
+  Anomaly Detection and Segmentation", ECCV 2022. https://github.com/amazon-science/spot-diff
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+  Archive: VisA_20220922.tar, SHA-256
+  2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362.
+  Split file: split_csv/1cls.csv at spot-diff commit 6dbf63c1f0ac62140e506753e68b4fecb437a5ff.
+  Changes made: images are resized to 256 x 256 and masks binarised at run time; no
+  modified copy of the dataset is redistributed. The small committed result files
+  (results/) contain per-image anomaly scores that reference VisA file names, and a few
+  downscaled VisA images with heat-map overlays (results/figures/), which are adaptations
+  under CC BY 4.0.
+
+MVTec AD 2 and MVTec LOCO AD (referenced for later stages, not used so far)
+  MVTec Software GmbH. Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  International (CC BY-NC-SA 4.0). Any results on these datasets will be non-commercial and
+  will be released under the same licence.
+
+Model weights
+-------------
+
+WideResNet-50-2 ImageNet weights (torchvision `Wide_ResNet50_2_Weights.IMAGENET1K_V1`)
+  torchvision code is BSD-3-Clause. The pretrained weights were trained on ImageNet-1k;
+  torchvision notes that pretrained weights may carry terms derived from their training
+  data, and the ImageNet terms of access restrict use to non-commercial research and
+  education. Anyone deploying this commercially must clear the backbone's licence
+  separately or swap in a backbone with clear commercial terms (see docs/adr/0004).
+
+Python dependencies are installed from PyPI and the PyTorch wheel index under their own
+licences (BSD, MIT, Apache-2.0); see uv.lock for the exact versions.
