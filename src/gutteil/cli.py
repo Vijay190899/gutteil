@@ -1,0 +1,186 @@
+"""Command line: ``gutteil data | exp001 | exp002 | figures``."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shlex
+import sys
+import time
+from collections.abc import Sequence
+from pathlib import Path
+
+from gutteil.logs import bind_run_id, configure_logging, get_logger, new_run_id
+
+log = get_logger(__name__)
+
+DATA_DIR = Path("data")
+RAW_ARCHIVE = DATA_DIR / "raw" / "VisA_20220922.tar"
+VISA_ROOT = DATA_DIR / "visa"
+SPLIT_CSV = DATA_DIR / "split_csv" / "1cls.csv"
+FINGERPRINT = DATA_DIR / "fingerprint.json"
+RESULTS = Path("results")
+
+
+def _command_line() -> str:
+    return "uv run gutteil " + " ".join(shlex.quote(a) for a in sys.argv[1:])
+
+
+def cmd_data(args: argparse.Namespace) -> int:
+    """Download, verify, extract and contract-check VisA."""
+    from gutteil.data import download as dl  # noqa: PLC0415
+    from gutteil.data.contracts import check_catalogue, check_content_disjoint  # noqa: PLC0415
+    from gutteil.data.visa import read_split_csv  # noqa: PLC0415
+
+    dl.download(dl.SPLIT_CSV_URL, SPLIT_CSV)
+    csv_sha = dl.verify_sha256(SPLIT_CSV, dl.SPLIT_CSV_SHA256)
+    dl.download(dl.VISA_ARCHIVE_URL, RAW_ARCHIVE)
+    archive_sha = dl.verify_sha256(RAW_ARCHIVE, dl.VISA_ARCHIVE_SHA256)
+    marker = VISA_ROOT / ".extracted"
+    if not marker.exists():
+        dl.safe_extract(RAW_ARCHIVE, VISA_ROOT)
+        marker.write_text(archive_sha + "\n", encoding="utf-8")
+    fp = dl.DataFingerprint(archive_sha, csv_sha)
+    dl.write_fingerprint(fp, FINGERPRINT)
+    samples = read_split_csv(SPLIT_CSV)
+    check_catalogue(samples)
+    missing = [s.image for s in samples if not (VISA_ROOT / s.image).exists()]
+    missing += [s.mask for s in samples if s.mask and not (VISA_ROOT / s.mask).exists()]
+    if missing:
+        log.error("files_missing", extra={"count": len(missing), "example": missing[0]})
+        return 1
+    if not args.skip_hash_check:
+        hashed = check_content_disjoint(
+            VISA_ROOT,
+            {
+                "train": [s.image for s in samples if s.split == "train"],
+                "test": [s.image for s in samples if s.split == "test"],
+            },
+        )
+        log.info("content_disjoint_ok", extra={"files_hashed": hashed})
+    log.info("data_ready", extra={"samples": len(samples), **fp.to_dict()})
+    return 0
+
+
+def cmd_exp001(args: argparse.Namespace) -> int:
+    """PatchCore baseline + conformal thresholds on VisA (EXP-001)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.data.visa import CATEGORIES  # noqa: PLC0415
+    from gutteil.runner import run_evaluation  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    categories = tuple(args.categories) if args.categories else CATEGORIES
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    run_evaluation(
+        experiment="EXP-001",
+        categories=categories,
+        seeds=tuple(args.seeds),
+        coreset_ratio=args.coreset_ratio,
+        image_size=args.image_size,
+        device_name=args.device,
+        tracking=not args.no_mlflow,
+        out_json=Path(args.out),
+        scores_csv=Path(args.scores_csv),
+        figures_dir=Path(args.figures_dir),
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        data_fingerprint=fp,
+        command=_command_line(),
+        n_boot=args.n_boot,
+        cache_dir=DATA_DIR / "cache" / "exp001",
+    )
+    return 0
+
+
+def cmd_exp002(args: argparse.Namespace) -> int:
+    """ONNX export, latency benchmark and INT8 quantisation (EXP-002)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.edge import run_edge_benchmark  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    run_edge_benchmark(
+        categories=tuple(args.categories),
+        seed=args.seed,
+        coreset_ratio=args.coreset_ratio,
+        image_size=args.image_size,
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        work_dir=DATA_DIR / "onnx",
+        out_json=Path(args.out),
+        data_fingerprint=fp,
+        command=_command_line(),
+        latency_runs=args.runs,
+        tracking=not args.no_mlflow,
+    )
+    return 0
+
+
+def cmd_figures(args: argparse.Namespace) -> int:
+    """Regenerate README figures from committed results JSON."""
+    from gutteil.figures import results_figure  # noqa: PLC0415
+
+    src = Path(args.results)
+    results_figure(src, Path(args.out), alpha_tag=args.alpha_tag)
+    log.info("figure_written", extra={"source": str(src), "out": args.out})
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Argument parser for all subcommands."""
+    parser = argparse.ArgumentParser(prog="gutteil", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("data", help="download, verify and extract VisA")
+    p.add_argument(
+        "--skip-hash-check", action="store_true", help="skip the content-hash leakage scan"
+    )
+    p.set_defaults(func=cmd_data)
+
+    p = sub.add_parser("exp001", help="PatchCore + conformal thresholds on VisA")
+    p.add_argument("--categories", nargs="*", default=None)
+    p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
+    p.add_argument("--coreset-ratio", type=float, default=0.10)
+    p.add_argument("--image-size", type=int, default=256)
+    p.add_argument("--device", default="auto", choices=["auto", "mps", "cpu"])
+    p.add_argument("--n-boot", type=int, default=2000)
+    p.add_argument("--no-mlflow", action="store_true")
+    p.add_argument("--out", default=str(RESULTS / "EXP-001.json"))
+    p.add_argument("--scores-csv", default=str(RESULTS / "EXP-001" / "scores.csv"))
+    p.add_argument("--figures-dir", default=str(RESULTS / "figures"))
+    p.set_defaults(func=cmd_exp001)
+
+    p = sub.add_parser("exp002", help="ONNX export, latency and INT8 on this machine")
+    p.add_argument("--categories", nargs="+", default=["pcb1", "macaroni2", "capsules"])
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--coreset-ratio", type=float, default=0.01)
+    p.add_argument("--image-size", type=int, default=256)
+    p.add_argument("--runs", type=int, default=100)
+    p.add_argument("--no-mlflow", action="store_true")
+    p.add_argument("--out", default=str(RESULTS / "EXP-002.json"))
+    p.set_defaults(func=cmd_exp002)
+
+    p = sub.add_parser("figures", help="results chart (SVG) from a results JSON")
+    p.add_argument("--results", default=str(RESULTS / "EXP-001.json"))
+    p.add_argument("--out", default="assets/results-exp001.svg")
+    p.add_argument("--alpha-tag", default="a01")
+    p.set_defaults(func=cmd_figures)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Entry point."""
+    configure_logging()
+    args = build_parser().parse_args(argv)
+    with bind_run_id(new_run_id()):
+        start = time.perf_counter()
+        code: int = args.func(args)
+        log.info(
+            "command_done",
+            extra={"command": args.command, "seconds": round(time.perf_counter() - start, 1)},
+        )
+    return code
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())
