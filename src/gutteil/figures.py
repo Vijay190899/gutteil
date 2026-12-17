@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
 from matplotlib.colors import LinearSegmentedColormap
+from PIL import Image
 
 # Sequential blue ramp, steps 100 -> 700.
 _BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
@@ -72,6 +73,17 @@ def save_case_png(
         fig.suptitle(title, color=INK, fontsize=8)
         fig.savefig(path, facecolor=SURFACE)
         plt.close(fig)
+    compress_png(path)
+
+
+def compress_png(path: Path, colours: int = 128) -> None:
+    """Re-save a PNG with an adaptive palette (about a third of the size, fine for a figure)."""
+    with Image.open(path) as img:
+        rgb = img.convert("RGB")
+    palette = rgb.quantize(
+        colors=colours, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+    )
+    palette.save(path, optimize=True)
 
 
 def _panel(

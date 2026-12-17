@@ -124,3 +124,7 @@ def test_case_png(tmp_path: Path) -> None:
         tmp_path / "c.png", image=img, mask=mask, anomaly_map=amap, threshold=0.5, title="t"
     )
     assert (tmp_path / "c.png").stat().st_size > 1000
+    from PIL import Image
+
+    with Image.open(tmp_path / "c.png") as img:
+        assert img.mode == "P"  # palette-compressed
