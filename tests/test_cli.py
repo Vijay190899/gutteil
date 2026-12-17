@@ -71,3 +71,40 @@ def test_parser_defaults() -> None:
     assert args.categories == ["pcb1"]
     with pytest.raises(SystemExit):
         cli.build_parser().parse_args([])
+
+
+def test_exp_commands_pass_arguments_through(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import gutteil.edge
+    import gutteil.runner
+
+    calls: dict[str, dict] = {}
+    monkeypatch.setattr(gutteil.runner, "run_evaluation", lambda **kw: calls.setdefault("e1", kw))
+    monkeypatch.setattr(gutteil.edge, "run_edge_benchmark", lambda **kw: calls.setdefault("e2", kw))
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "data").mkdir()
+    dl.write_fingerprint(
+        dl.DataFingerprint("a" * 64, "b" * 64), tmp_path / "data" / "fingerprint.json"
+    )
+    assert cli.main(["exp001", "--categories", "pcb1", "--seeds", "4", "--no-mlflow"]) == 0
+    e1 = calls["e1"]
+    assert e1["categories"] == ("pcb1",)
+    assert e1["seeds"] == (4,)
+    assert e1["tracking"] is False
+    assert e1["data_fingerprint"]["combined"] == dl.DataFingerprint("a" * 64, "b" * 64).short
+    assert e1["command"].startswith("uv run gutteil")
+    assert cli.main(["exp002", "--categories", "cashew", "--no-int8-all", "--runs", "7"]) == 0
+    e2 = calls["e2"]
+    assert e2["categories"] == ("cashew",)
+    assert e2["int8_all"] is False
+    assert e2["latency_runs"] == 7
+
+
+def test_figures_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import gutteil.figures
+
+    seen: list[tuple] = []
+    monkeypatch.setattr(gutteil.figures, "results_figure", lambda *a, **k: seen.append((a, k)))
+    assert cli.main(["figures", "--results", "r.json", "--out", "o.svg"]) == 0
+    assert seen[0][0] == (Path("r.json"), Path("o.svg"))
