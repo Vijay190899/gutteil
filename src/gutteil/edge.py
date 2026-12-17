@@ -245,7 +245,14 @@ def run_edge_benchmark(
                 fp32, work_dir / f"{category}-int8-all.onnx", q_imgs, None
             )
 
-        # Reference: PyTorch on MPS (or CPU if MPS is unavailable), batch 1.
+        # Parity reference: PyTorch FP32 on the CPU, the same arithmetic ONNX Runtime runs.
+        model.cpu()
+        with torch.no_grad():
+            ref_scores = np.concatenate(
+                [model(torch.from_numpy(img[None]))[0].numpy() for img in test_imgs[:8]]
+            )
+        # Latency reference: PyTorch on MPS (or CPU without MPS), batch 1, including the
+        # host-to-device copy and reading the results back.
         model_dev = model.to(device)
         x_cpu = torch.from_numpy(test_imgs[0][None])
 
@@ -258,9 +265,12 @@ def run_edge_benchmark(
 
         torch_lat = latency_ms(torch_call, runs=latency_runs)
         with torch.no_grad():
-            ref_scores = np.concatenate(
+            dev_scores = np.concatenate(
                 [model_dev(to_tensor_device(img, device))[0].cpu().numpy() for img in test_imgs[:8]]
             )
+        device_rel_diff = float(
+            np.max(np.abs(dev_scores - ref_scores)) / np.max(np.abs(ref_scores))
+        )
         model.cpu()
 
         variants: dict[str, Any] = {}
@@ -296,7 +306,11 @@ def run_edge_benchmark(
             "n_test": len(test),
             "n_calibration": len(split.calibration),
             "n_quant_calibration": len(q_imgs),
-            "torch": {"device": device.type, "latency": torch_lat},
+            "torch": {
+                "device": device.type,
+                "latency": torch_lat,
+                "max_rel_diff_vs_cpu": device_rel_diff,
+            },
             "onnx_vs_torch_max_rel_diff": rel,
             "variants": variants,
         }
