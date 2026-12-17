@@ -15,8 +15,10 @@ per-image scores (seed-averaged per category, then averaged over categories):
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
+import shlex
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -24,24 +26,40 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-PUBLISHED = {
-    "VisA paper, Table 6 (PatchCore, WRN-50)": {
+from gutteil.tracking import derived_meta, write_json
+
+PUBLISHED = [
+    {
+        "key": "visa_paper",
+        "name": "VisA paper, Table 6 (PatchCore, WRN-50)",
+        "cite": "Zou et al., ECCV 2022, arXiv:2207.14315v1, Table 6",
+        "setting": "PatchCore, WideResNet-50, supervised ImageNet pre-training; resolution and "
+        "coreset not stated",
         "image_ap": 93.3,
         "image_auroc": 92.4,
         "pixel_ap": 38.4,
         "pixel_auroc": 98.4,
     },
-    "EfficientAD, Tables 10/12 (PatchCore, WRN-101, 1 %, 224 px, no crop)": {
+    {
+        "key": "efficientad",
+        "name": "EfficientAD, Tables 10/12 (PatchCore, WRN-101, 1 %, 224 px, no crop)",
+        "cite": "Batzner et al., WACV 2024, arXiv:2303.14535v3, Tables 10 and 12",
+        "setting": "PatchCore, WideResNet-101, 1 % coreset, 224 x 224, no centre crop",
         "image_auroc": 94.3,
         "au_pro": 79.7,
     },
-}
+]
 
 
 def main() -> None:
-    results = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("results")
+    parser.add_argument("scores")
+    parser.add_argument("--out", default=None, help="also write the comparison as JSON")
+    args = parser.parse_args()
+    results = json.loads(Path(args.results).read_text(encoding="utf-8"))
     by_key: dict[tuple[str, int], tuple[list[int], list[float]]] = defaultdict(lambda: ([], []))
-    with Path(sys.argv[2]).open(encoding="utf-8") as handle:
+    with Path(args.scores).open(encoding="utf-8") as handle:
         for r in csv.DictReader(handle):
             if r["set"] != "test":
                 continue
@@ -72,15 +90,40 @@ def main() -> None:
         f"{pc['image_size']} px, no crop, seeds {meta['seeds']})"
     )
     print(f"| {label} | " + " | ".join(f"{ours[c]:.1f}" for c in cols) + " |")
-    for name, vals in PUBLISHED.items():
+    for pub in PUBLISHED:
         print(
-            f"| {name} | " + " | ".join(f"{vals[c]:.1f}" if c in vals else "—" for c in cols) + " |"
+            f"| {pub['name']} | "
+            + " | ".join(f"{pub[c]:.1f}" if c in pub else "—" for c in cols)
+            + " |"
         )
     print()
     print("| Category | Image AU-ROC | Image AU-PR |")
     print("|---|---|---|")
     for cat, a, p in zip(cats, image_auroc, image_ap, strict=True):
         print(f"| {cat} | {100 * a:.1f} | {100 * p:.1f} |")
+    if args.out:
+        per_seed: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+        for row in sorted(results["per_seed"], key=lambda r: (r["category"], r["seed"])):
+            for metric in ("image_auroc", "pixel_auroc", "pixel_ap", "au_pro"):
+                per_seed[row["category"]][f"{metric}_seeds"].append(row["metrics"][metric])
+        for cat in cats:
+            seeds = sorted(s for c, s in by_key if c == cat)
+            per_seed[cat]["image_ap_seeds"] = [
+                float(average_precision_score(*by_key[(cat, s)])) for s in seeds
+            ]
+        command = "uv run python " + " ".join(shlex.quote(a) for a in sys.argv)
+        write_json(
+            Path(args.out),
+            {
+                "meta": derived_meta(
+                    source_meta=results["meta"],
+                    inputs={"EXP-001.json": Path(args.results), "scores.csv": Path(args.scores)},
+                    command=command,
+                ),
+                "ours": {"mean": ours, "per_category": {c: dict(per_seed[c]) for c in cats}},
+                "published": PUBLISHED,
+            },
+        )
 
 
 if __name__ == "__main__":

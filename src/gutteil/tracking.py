@@ -113,6 +113,29 @@ def run_metadata(
     return meta
 
 
+def derived_meta(
+    *, source_meta: Mapping[str, Any], inputs: Mapping[str, Path], command: str
+) -> dict[str, Any]:
+    """Provenance for a results file derived from another one (no model, no data access).
+
+    The experiment's own commit and data fingerprint are carried over, so a derived number
+    points at the run that produced it; the inputs are pinned by SHA-256.
+    """
+    from gutteil.data.contracts import file_sha256  # noqa: PLC0415  # avoid an import cycle
+
+    return {
+        "experiment": source_meta.get("experiment"),
+        "git_sha": source_meta.get("git_sha"),
+        "data_fingerprint": source_meta.get("data_fingerprint"),
+        "seeds": source_meta.get("seeds"),
+        "derived_by": {
+            "command": command,
+            "script_git_sha": git_sha(),
+            "inputs": {name: file_sha256(path) for name, path in inputs.items()},
+        },
+    }
+
+
 def write_json(path: Path, payload: Mapping[str, Any]) -> None:
     """Write pretty, key-sorted JSON so diffs of result files stay readable."""
     path.parent.mkdir(parents=True, exist_ok=True)
