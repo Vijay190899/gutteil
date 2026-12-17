@@ -37,6 +37,7 @@ class PatchCoreConfig:
     k_neighbours: int = 1
     sigma: float = 4.0
     batch_size: int = 16
+    max_patches: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Flat dictionary for logging."""
@@ -212,25 +213,47 @@ def build_memory_bank(
     seed: int,
     device: torch.device,
     images_per_chunk: int = 64,
+    max_patches: int | None = None,
 ) -> Tensor:
     """Coreset-subsample the patches of selected images into a float32 memory bank.
 
     ``store`` holds per-image patch embeddings (n_images x P x D, usually float16 on the CPU);
     only the rows listed in ``image_rows`` (the fit set) are used. The fit patches are never
     copied as a whole: they are projected chunk by chunk and only the selected rows gathered.
+
+    ``max_patches`` caps the candidate pool for the greedy search: if the fit set has more
+    patches, a seeded uniform sample of ``max_patches`` of them is used, and the coreset ratio
+    applies to that sample. This bounds the device memory of the projection
+    (``max_patches x projection_dim`` float16) at higher resolutions. EXP-001 did not need it.
     """
     rows = torch.as_tensor(list(image_rows), dtype=torch.long)
     n_img, per_img, dim = len(rows), store.shape[1], store.shape[2]
     n = n_img * per_img
-    n_select = max(1, round(coreset_ratio * n))
     proj = random_projection(dim, projection_dim, seed)
-    chunks = (
-        store[rows[i : i + images_per_chunk]].reshape(-1, dim)
-        for i in range(0, n_img, images_per_chunk)
-    )
-    z = project_chunks(chunks, n, proj, device)
+    pool: Tensor | None = None
+    if max_patches is not None and n > max_patches:
+        gen = torch.Generator().manual_seed(seed + 1)
+        pool = torch.randperm(n, generator=gen)[:max_patches].sort().values
+        step = images_per_chunk * per_img
+        chunks = (
+            store[rows[pool[i : i + step] // per_img], pool[i : i + step] % per_img]
+            for i in range(0, max_patches, step)
+        )
+        n_pool = max_patches
+    else:
+        chunks = (
+            store[rows[i : i + images_per_chunk]].reshape(-1, dim)
+            for i in range(0, n_img, images_per_chunk)
+        )
+        n_pool = n
+    n_select = max(1, round(coreset_ratio * n_pool))
+    z = project_chunks(chunks, n_pool, proj, device)
     idx = greedy_select(z, n_select, seed=seed)
     del z
-    bank = store[rows[idx // per_img], idx % per_img].float()
-    log.info("coreset_built", extra={"patches": n, "bank_size": int(bank.shape[0])})
+    flat = pool[idx] if pool is not None else idx
+    bank = store[rows[flat // per_img], flat % per_img].float()
+    log.info(
+        "coreset_built",
+        extra={"patches": n, "pool": n_pool, "bank_size": int(bank.shape[0])},
+    )
     return bank

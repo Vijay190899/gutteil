@@ -275,6 +275,7 @@ def evaluate_category(
             projection_dim=pc.projection_dim,
             seed=seed,
             device=device,
+            max_patches=pc.max_patches,
         )
         synchronize(device)
         t_bank = time.perf_counter() - t1

@@ -88,6 +88,7 @@ def cmd_exp001(args: argparse.Namespace) -> int:
         command=_command_line(),
         n_boot=args.n_boot,
         cache_dir=DATA_DIR / "cache" / "exp001",
+        max_patches=args.max_patches,
     )
     return 0
 
@@ -143,6 +144,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     p.add_argument("--coreset-ratio", type=float, default=0.10)
     p.add_argument("--image-size", type=int, default=256)
+    p.add_argument(
+        "--max-patches", type=int, default=None, help="cap the coreset candidate pool (memory)"
+    )
     p.add_argument("--device", default="auto", choices=["auto", "mps", "cpu"])
     p.add_argument("--n-boot", type=int, default=2000)
     p.add_argument("--no-mlflow", action="store_true")

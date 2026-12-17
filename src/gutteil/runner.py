@@ -153,6 +153,7 @@ def run_evaluation(
     tracking_uri: str = DEFAULT_TRACKING_URI,
     min_cal: int = DEFAULT_MIN_CAL,
     alphas: Sequence[float] = (0.01, 0.05),
+    max_patches: int | None = None,
 ) -> dict[str, Any]:
     """Run EXP-001 end to end and write the results JSON and per-image scores."""
     start = time.perf_counter()
@@ -161,7 +162,9 @@ def run_evaluation(
         split_csv=split_csv,
         categories=tuple(categories),
         seeds=tuple(seeds),
-        patchcore=PatchCoreConfig(image_size=image_size, coreset_ratio=coreset_ratio),
+        patchcore=PatchCoreConfig(
+            image_size=image_size, coreset_ratio=coreset_ratio, max_patches=max_patches
+        ),
         n_boot=n_boot,
         figures_dir=figures_dir,
         min_cal=min_cal,

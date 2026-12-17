@@ -170,3 +170,28 @@ def test_patchcore_detects_a_synthetic_defect(tiny_embedder: PatchEmbedder) -> N
 def test_config_to_dict() -> None:
     cfg = PatchCoreConfig(coreset_ratio=0.01)
     assert cfg.to_dict()["coreset_ratio"] == 0.01
+
+
+def test_memory_bank_with_patch_cap_uses_fit_rows_only() -> None:
+    torch.manual_seed(0)
+    store = torch.randn(10, 16, 8).half()
+    store[[1, 3]] += 100.0  # rows outside the fit set must never reach the bank
+    fit_rows = [0, 2, 4, 5, 6, 7, 8, 9]
+    bank = build_memory_bank(
+        store,
+        fit_rows,
+        coreset_ratio=0.5,
+        projection_dim=4,
+        seed=3,
+        device=torch.device("cpu"),
+        max_patches=40,
+        images_per_chunk=2,
+    )
+    assert bank.shape == (20, 8)
+    assert float(bank.abs().max()) < 50.0
+    fit_rows_set = {tuple(r.tolist()) for i in fit_rows for r in store[i].float()}
+    assert all(tuple(r.tolist()) in fit_rows_set for r in bank)
+    uncapped = build_memory_bank(
+        store, fit_rows, coreset_ratio=0.5, projection_dim=4, seed=3, device=torch.device("cpu")
+    )
+    assert uncapped.shape == (64, 8)
