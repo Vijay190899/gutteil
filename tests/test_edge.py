@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+from gutteil.edge import (
+    GoodImageReader,
+    cpu_session,
+    export_onnx,
+    latency_ms,
+    quantize_int8,
+    run_edge_benchmark,
+)
+from gutteil.features import PatchEmbedder
+from gutteil.patchcore import PatchCoreModel, PatchCoreScorer
+from tests.conftest import SyntheticVisa, TinyTrunk
+
+
+@pytest.fixture
+def tiny_model() -> PatchCoreModel:
+    torch.manual_seed(0)
+    emb = PatchEmbedder(TinyTrunk())
+    with torch.no_grad():
+        feats = emb(torch.rand(4, 3, 64, 64))
+    bank = feats.permute(0, 2, 3, 1).reshape(-1, feats.shape[1])[::3]
+    return PatchCoreModel(emb, PatchCoreScorer(bank, image_size=64)).eval()
+
+
+def test_export_matches_pytorch(tiny_model: PatchCoreModel, tmp_path: Path) -> None:
+    path = export_onnx(tiny_model, tmp_path / "m.onnx", 64)
+    sess = cpu_session(path, threads=1)
+    x = np.random.default_rng(0).random((1, 3, 64, 64), dtype=np.float32)
+    score, amap = sess.run(None, {"image": x})
+    with torch.no_grad():
+        ref_score, ref_map = tiny_model(torch.from_numpy(x))
+    np.testing.assert_allclose(score, ref_score.numpy(), rtol=1e-4, atol=1e-5)
+    np.testing.assert_allclose(amap, ref_map.numpy(), rtol=1e-4, atol=1e-5)
+
+
+def test_int8_quantisation_runs(tiny_model: PatchCoreModel, tmp_path: Path) -> None:
+    fp32 = export_onnx(tiny_model, tmp_path / "m.onnx", 64)
+    rng = np.random.default_rng(1)
+    calib = [rng.random((3, 64, 64), dtype=np.float32) for _ in range(4)]
+    reader = GoodImageReader(calib)
+    assert reader.get_next() is not None
+    reader.rewind()
+    int8 = quantize_int8(fp32, tmp_path / "q.onnx", calib, ["Conv"])
+    out = cpu_session(int8).run(None, {"image": calib[0][None]})
+    assert out[1].shape == (1, 64, 64)
+
+
+def test_latency_ms() -> None:
+    lat = latency_ms(lambda: sum(range(100)), runs=20, warmup=2)
+    assert lat["runs"] == 20
+    assert 0 <= lat["p50_ms"] <= lat["p95_ms"]
+
+
+def test_run_edge_benchmark_end_to_end(synthetic_visa: SyntheticVisa, tmp_path: Path) -> None:
+    out = tmp_path / "EXP-002.json"
+    payload = run_edge_benchmark(
+        categories=("candle",),
+        seed=0,
+        coreset_ratio=0.1,
+        image_size=64,
+        data_root=synthetic_visa.root,
+        split_csv=synthetic_visa.csv,
+        work_dir=tmp_path / "onnx",
+        out_json=out,
+        data_fingerprint=None,
+        command="pytest",
+        latency_runs=5,
+        tracking=False,
+        n_quant_calibration=8,
+        embedder=PatchEmbedder(TinyTrunk()),
+    )
+    rec = payload["categories"][0]
+    assert rec["onnx_vs_torch_max_rel_diff"] < 1e-3
+    assert set(rec["variants"]) == {"onnx_fp32", "onnx_int8_conv", "onnx_int8_all"}
+    assert rec["variants"]["onnx_fp32"]["score_rank_corr_vs_fp32"] == pytest.approx(1.0)
+    assert rec["variants"]["onnx_fp32"]["accuracy"]["image_auroc"] > 0.9
+    assert json.loads(out.read_text())["meta"]["experiment"] == "EXP-002"
