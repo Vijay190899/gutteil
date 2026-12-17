@@ -152,7 +152,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_exp001)
 
     p = sub.add_parser("exp002", help="ONNX export, latency and INT8 on this machine")
-    p.add_argument("--categories", nargs="+", default=["pcb1", "macaroni2", "capsules"])
+    p.add_argument("--categories", nargs="+", default=["pcb1", "macaroni2", "cashew"])
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--coreset-ratio", type=float, default=0.01)
     p.add_argument("--image-size", type=int, default=256)
