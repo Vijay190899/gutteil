@@ -35,8 +35,10 @@ written for the intended arithmetic, not the actual one.
 | Patches | Selected | First differing step | Overlap of selections | Covering radius, float16 vs float32 |
 |---|---|---|---|---|
 | synthetic, 40,000 × 1,024, clustered | 800 (2 %) | 27 | 90.0 % | 48.207 vs 48.128 (+0.16 %) |
+| VisA cashew fit patches, seed-0 split, 358,400 × 1,024 | 3,584 (1 %) | 40 | 78.0 % | 1.255 vs 1.254 (+0.05 %) |
 
-A measurement on real VisA fit patches (`--category cashew`) is the next check; it will be added here.
+On real patches the two selections share 78 % of their points and cover the data equally well
+(`uv run python scripts/coreset_precision.py --category cashew --ratio 0.01`, 2026-12-18).
 The greedy step was kept in float16: a coreset whose covering radius is within a fraction of a
 percent of the float32 one serves PatchCore equally (the projection to 128 dimensions is itself a
 larger approximation), and float32 storage would cost 1.7× the time.

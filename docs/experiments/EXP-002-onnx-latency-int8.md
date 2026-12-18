@@ -95,7 +95,8 @@ setting; the backbone is then a large share of the remaining 34 ms.
 
 **Hypothesis 3 holds only in part.**
 - *INT8 on the convolutions* is 1.07–1.19× faster on this CPU (28.3 against 33.8 ms on pcb1),
-  with image AUROC within +0.1 to +0.8 points of FP32 and, with the 1 % bank, files 2.3–2.9×
+  with image AUROC +0.2 to +0.8 points against FP32 on the three categories (+0.1 for the 10 %
+  bank) and, with the 1 % bank, files 2.3–2.9×
   smaller. That meets
   the stage-2 accuracy tolerance (≤ 1 point). The speed-up is small: ONNX Runtime's ARM64 INT8
   kernels on this laptop are not what TensorRT or OpenVINO deliver on their target hardware.

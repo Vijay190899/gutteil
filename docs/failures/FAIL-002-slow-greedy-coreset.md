@@ -25,8 +25,16 @@ N × 128 temporary and reads the matrix several times; the step is memory-bandwi
 
 Use the expansion `|x − c|² = |x|² + |c|² − 2 x·c` with `|x|²` precomputed once, so each step is a
 single matrix–vector product, and store the projection in float16 (centred first, so the
-squared norms stay small enough for float16 precision). Measured: **2.1 ms per step** on MPS
-for 737,000 rows (3.5 ms in float32, 5.2 ms on the CPU). The final greedy selection is
+squared norms stay small enough for float16 precision). Measured with the committed script on
+737,000 rows (2026-12-18, MPS otherwise idle):
+
+| Device | Storage | Naive difference | Matrix-vector form |
+|---|---|---|---|
+| MPS | float32 | 14.74 ms | 3.43 ms |
+| MPS | float16 | 7.49 ms | **2.04 ms** |
+| CPU | float32 | 17.40 ms | 5.20 ms |
+
+The first prototype measured 15.3 / 8.1 / 3.5 / 2.1 ms for the MPS cells, within noise of these. The final greedy selection is
 identical to a NumPy reference step for step (`tests/test_patchcore.py`).
 
 ## Prevention

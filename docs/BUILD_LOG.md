@@ -61,3 +61,9 @@ Dated entries, newest last. Times are UTC.
   bank the laptop CPU needs 34 ms per part in FP32 and 28 ms with INT8 convolutions, at unchanged
   image AUROC; quantising the distance search as well is slower than FP32. The 10 % bank of
   EXP-001 costs 202 ms. Edge devices are not measured yet.
+- **01:20** Re-ran the committed coreset benchmark ([FAIL-002](failures/FAIL-002-slow-greedy-coreset.md):
+  2.04 ms per step in the float16 matrix-vector form against 14.7 ms naive) and measured the
+  float16 greedy selection on real cashew patches ([FAIL-007](failures/FAIL-007-coreset-float16-dot-product.md):
+  covering radius within 0.05 % of float32).
+- **01:20** Result charts built to a written house style with automated overlap, font-size,
+  palette and determinism checks; they wait for review on a local branch before they are pushed.

@@ -197,7 +197,7 @@ with its own conformal threshold. Source: [`results/EXP-002.json`](results/EXP-0
 | ONNX Runtime INT8 (all ops), CPU | 35.6 | 38.5 | 31.4 | 0.969 | 9 % | 8 % |
 
 **INT8 is safe for the decision but only a little faster here.** On three categories, INT8
-convolutions change image AUROC by +0.1 to +0.8 points and run 1.07–1.19× faster than FP32 on
+convolutions change image AUROC by +0.2 to +0.8 points and run 1.07–1.19× faster than FP32 on
 this CPU; the heat maps lose more (AU-PRO −0.3 to −1.9 points, −9.2 with the 10 % bank).
 Quantising the distance search too is slower than FP32 on ONNX Runtime for ARM. The memory bank
 dominates CPU latency: 202 ms with the 10 % bank of EXP-001 against 34 ms with 1 %, at the same

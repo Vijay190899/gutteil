@@ -195,7 +195,7 @@ Genauigkeitsstufe mit eigenem konformem Schwellwert. Quelle:
 | ONNX Runtime INT8 (alle Operatoren), CPU | 35,6 | 38,5 | 31,4 | 0,969 | 9 % | 8 % |
 
 **INT8 ist für die Entscheidung unbedenklich, hier aber nur wenig schneller.** Auf drei
-Kategorien ändern INT8-Faltungen die Bild-AUROC um +0,1 bis +0,8 Punkte und sind auf dieser CPU
+Kategorien ändern INT8-Faltungen die Bild-AUROC um +0,2 bis +0,8 Punkte und sind auf dieser CPU
 1,07- bis 1,19-mal schneller als FP32; die Heatmaps verlieren mehr (AU-PRO −0,3 bis −1,9 Punkte,
 −9,2 mit der 10-%-Bank). Wird auch die Distanzsuche quantisiert, ist ONNX Runtime auf ARM
 langsamer als mit FP32. Die Memory Bank bestimmt die CPU-Latenz: 202 ms mit der 10-%-Bank aus
