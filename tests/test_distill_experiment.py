@@ -326,3 +326,20 @@ def test_distill_commands_pass_arguments_through(
     assert seen["exp009"]["latency_json"] is None
     assert cli.main(["distill", "latency", "--coreset-ratios", "0.01"]) == 0
     assert seen["latency"]["coreset_ratios"] == (0.01,)
+
+
+def test_tables_script(pipeline: dict[str, Any], tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    root = pipeline["root"]
+    out = subprocess.run(
+        [sys.executable, "scripts/distill_tables.py", str(root / "EXP-009.json")],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "Stage-1 gate at α = 5 %" in out
+    assert "| candle |" in out
+    assert "Student, kNN (primary)" in out
+    assert "DINOv2 teacher, kNN" in out
