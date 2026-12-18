@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -110,6 +111,15 @@ def test_run_exp008_with_a_stand_in_runner(tmp_path: Path) -> None:
     assert stored["meta"]["experiment"] == "EXP-008"
     assert stored["meta"]["runner"]["runner"] == "stand-in"
     assert stored["config"]["parity_tolerance"] == 1e-5
+    tables = subprocess.run(
+        [sys.executable, "scripts/exp008_tables.py", str(out)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "| candle | fp32 | 20 | 0 | 20 of 20 | 0 / 0 | 2 of 2 |" in tables
+    assert "| candle | int8 | C++ |" in tables
+    assert "Load average" in tables
 
     # A second run reuses the package and the staged images; an EXP-002 export of the same
     # graph is recognised as identical.
@@ -124,6 +134,16 @@ def test_run_exp008_with_a_stand_in_runner(tmp_path: Path) -> None:
         "max_abs_diff": 0.0,
         "reference": "candle-fp32.onnx",
     }
+    (tmp_path / "again.json").write_text(json.dumps(again))
+    tables = subprocess.run(
+        [sys.executable, "scripts/exp008_tables.py", str(tmp_path / "again.json")],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    bank = rec2["package"]["bank_size"]
+    assert "against EXP-002" in tables
+    assert f"| candle | {bank} | 20 | 0 |" in tables
 
 
 def test_compare_counts_differences() -> None:
