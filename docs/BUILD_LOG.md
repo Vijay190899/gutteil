@@ -79,3 +79,26 @@ Dated entries, newest last. Times are UTC.
   (Inter, one type scale, fixed colours), automated checks for overlaps, bounds, font size,
   palette and determinism, and a CI step that fails when a committed chart is stale. Review
   caught a rounding bug that changed printed numbers ([FAIL-008](failures/FAIL-008-svg-rounding-changed-chart-numbers.md)).
+- **01:13** Round 2 started (three work streams on one laptop, heavy jobs behind a shared lock).
+  EXP-004 pre-registered (`ad68223`): a part-region ROI estimated from good fit images, and the
+  criterion for adopting it, both fixed before any test score with the ROI existed.
+- **01:19** EXP-004 started; per-category gate (`e1aeb3e`) and the EXP-006 INT8 runner
+  committed while it ran. The laptop slept for about 17 hours in the middle; the run resumed
+  and the process clock (7,125 s of compute) excludes the sleep.
+- **21:08** EXP-004 finished. All pre-registered checks hold: escape rate −1.8 points [−2.2,
+  −1.3] at α = 1 % and −2.1 [−2.8, −1.5] at α = 5 %, image AUROC +0.29 points, false-reject rate
+  within budget pooled. The ROI is adopted and lives inside the ONNX graph (ADR-0021). Peak
+  memory was 5.6 GB against a 5 GB budget ([FAIL-013](failures/FAIL-013-embedding-store-held-twice.md)):
+  the embeddings were held twice while being joined; fixed.
+- **21:15** Before EXP-006, a memory option of ONNX Runtime's INT8 calibration turned out to
+  calibrate on the last images only; an equivalence test caught it before any run used it
+  ([FAIL-014](failures/FAIL-014-ort-chunked-calibration-drops-data.md)).
+- **21:29** EXP-005 from the EXP-004 scores. At α = 5 % all 12 categories pass the gate with
+  split conformal and with PAC (PAC: pooled false-reject rate 3.4 % [2.3, 4.4] for 7 points
+  more escapes). At α = 1 % pcb1 fails, and PAC is not available on VisA (230 calibration images
+  needed). 8 of pcb1's 10 false rejects peak on hairs, fibres or a smudge beside the board;
+  lighting, position, orientation and capture order are ruled out. The gate's power is
+  reported with it: with 50–101 good test images it catches only large violations.
+- **21:31** A rebase after committing EXP-005 changed the script commit its results named;
+  the results were regenerated so that `meta.derived_by` points at a commit on main.
+

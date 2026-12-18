@@ -7,6 +7,23 @@ versions follow the stage they close.
 
 ### Added
 
+- EXP-004: part-region ROI estimated from the good fit images, scored against the baseline on
+  the same banks; adopted as the pipeline default and stored inside the ONNX graph (ADR-0021).
+- EXP-005: per-category gate (`gutteil.gate`) with an exact exchangeability tail test and its
+  power, PAC thresholds alongside split conformal, and the pcb1 diagnosis
+  (`scripts/gate_report.py`, `scripts/pcb1_diagnosis.py`).
+- EXP-006 runner: INT8 against FP32 on every category and seed, paired (`gutteil exp006`).
+- WideResNet-101 backbone option and an experiment id for the evaluation runner.
+- `make roi`, `make gate`, `make int8`.
+
+### Fixed
+
+- Embedding stores are filled in place instead of concatenated, halving their peak memory
+  (FAIL-013). ONNX Runtime's chunked calibration option is avoided and pinned by a test
+  because it drops data (FAIL-014).
+
+### Added (stage 0 and first stage-1 build)
+
 - Result charts (README and EXP-001) rendered from committed results with `make figures`,
   figure-quality tests and a CI freshness check; Inter vendored under the OFL.
 

@@ -36,12 +36,17 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 > VisA-Kategorien mit drei Seeds hält ein split-konformer Schwellwert die gepoolte
 > Pseudoausschussrate bei **1,2 % [0,7; 1,7]** für ein Budget von 1 % und bei **5,1 % [3,8; 6,5]**
 > für 5 %. Der Preis ist der Schlupf: **46 %** bzw. **27 %** der fehlerhaften Teile kommen durch.
-> Die Bild-AUROC liegt bei **92,0**, gegenüber 92,4 für PatchCore im VisA-Paper. Eine Kategorie,
-> pcb1, verletzt die Garantie. Der gesamte Bewertungspfad läuft als ein ONNX-Graph; auf der
-> Laptop-CPU braucht er 34 ms pro Teil in FP32 und 28 ms mit INT8-Faltungen bei unveränderter
-> Bild-AUROC ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch
-> nicht gemessen. Prüfplatz, OPC UA, Flotten-Rollout und das destillierte Student-Modell sind
-> geplant, nicht gebaut. Jede Zahl stammt aus einer eingecheckten
+> Wird nur der Bereich des Teils bewertet, sinkt der Schlupf um 1,8 bzw. 2,1 Punkte; das ist jetzt
+> der Standard ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Pro Kategorie besteht das
+> Budget von 5 % die Prüfung in allen 12 Kategorien; das Budget von 1 % scheitert an pcb1, wo
+> Haare und Fasern neben der Platine bewertet werden
+> ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Die Bild-AUROC liegt bei **92,0**
+> (92,3 mit Teilbereich), gegenüber 92,4 für PatchCore im VisA-Paper. Der gesamte Bewertungspfad
+> läuft als ein ONNX-Graph; auf der Laptop-CPU braucht er 34 ms pro Teil in FP32 und 28 ms mit
+> INT8-Faltungen bei unveränderter Bild-AUROC
+> ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch nicht
+> gemessen. Prüfplatz-Agent, OPC UA und Flotten-Rollout sind geplant, nicht gebaut; C++-Runner und
+> destilliertes Student-Modell sind in Arbeit. Jede Zahl stammt aus einer eingecheckten
 > Ergebnisdatei mit Codeversion, Datenversion, Hardware und Seed. Das
 > [Build-Log](docs/BUILD_LOG.md) dokumentiert den Fortschritt, jede Entscheidung ist ein
 > [ADR](docs/adr/README.md).
@@ -71,13 +76,13 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 | Teil | Name | Was es ist | Stand |
 |---|---|---|---|
 | Daten | `gutteil.data` | VisA-Download mit SHA-256-Prüfung, sicheres Entpacken, Datenverträge (Labels, Masken, Formate), Fit/Kalibrier/Test-Aufteilung mit Seeds und Leakage-Prüfung | Gebaut ([DATA_CARD](docs/DATA_CARD.md), [ADR-0006](docs/adr/0006-split-protocol.md)) |
-| Modell | `gutteil.patchcore` | PatchCore nach dem Paper selbst implementiert: WideResNet-50 Layer 2+3, Greedy-Coreset auf Zufallsprojektion, Nächster-Nachbar-Score, geglättete Anomaliekarten | Gebaut und gemessen ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)) |
-| Entscheidung | `gutteil.calibration`, `gutteil.decision` | Split-konformer Schwellwert mit Garantie für endliche Stichproben (plus kalibrierbedingte Variante); rückverfolgbares Urteil pro Teil | Gebaut, per Simulation getestet, gemessen ([ADR-0005](docs/adr/0005-split-conformal-threshold.md)) |
+| Modell | `gutteil.patchcore`, `gutteil.roi` | PatchCore nach dem Paper selbst implementiert: WideResNet-50 Layer 2+3, Greedy-Coreset auf Zufallsprojektion, Nächster-Nachbar-Score, geglättete Anomaliekarten; Teilbereich aus den guten Fit-Bildern geschätzt und im Graphen gespeichert | Gebaut und gemessen ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md), [EXP-004](docs/experiments/EXP-004-part-region-roi.md)) |
+| Entscheidung | `gutteil.calibration`, `gutteil.decision`, `gutteil.gate` | Split-konformer Schwellwert mit Garantie für endliche Stichproben (plus kalibrierbedingte Variante); rückverfolgbares Urteil pro Teil; Prüfung pro Kategorie mit exaktem Austauschbarkeitstest | Gebaut, per Simulation getestet, gemessen ([ADR-0005](docs/adr/0005-split-conformal-threshold.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)) |
 | Auswertung | `gutteil.metrics`, `gutteil.bootstrap` | Pseudoausschuss und Schlupf, Bild- und Pixel-AUROC, Pixel-AP, exaktes AU-PRO, Cluster-Bootstrap | Gebaut ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
 | Edge-Export | `gutteil.edge` | Gesamter Bewertungspfad als ein ONNX-Graph, Latenz bei Batch 1, statisches INT8, kalibriert auf Gutteilen | Laptop-Benchmark erledigt ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms pro Teil auf der CPU mit INT8-Faltungen; TensorRT, OpenVINO, Jetson und Pi noch nicht gelaufen |
-| Prüfplatz | Runner (C++), Agent, OPC UA, MQTT, Review-Oberfläche | Urteil pro Teil an SPS und MES, mit Modellversion | Geplant ([ADR-0011](docs/adr/0011-cpp-edge-runner.md), [ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
+| Prüfplatz | Runner (C++), Agent, OPC UA, MQTT, Review-Oberfläche | Urteil pro Teil an SPS und MES, mit Modellversion | Modellpaket und C++-Runner gebaut ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md)); Agent, OPC UA, MQTT und Review-Oberfläche geplant ([ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
 | Flotte | Registry, OTA, Driftmonitor, k3s | Shadow → Canary → Flotte mit Rollback; Neukalibrierung bei Drift | Geplant ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
-| Student-Modell | DINOv2 → kleines CNN, DDP | Schnelleres, permissiv lizenziertes Modell für den Prüfplatz | Geplant ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)) |
+| Student-Modell | DINOv2 → kleines CNN, DDP | Schnelleres, permissiv lizenziertes Modell für den Prüfplatz | In Arbeit ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)) |
 
 ## Wie es funktioniert
 
@@ -85,20 +90,24 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 flowchart LR
     subgraph Fit["Nur Gutteile"]
         F[Fit-Bilder] --> B[WRN-50 Patch-Merkmale] --> C[Greedy-Coreset<br/>Memory Bank]
+        F --> R[Teilbereich]
         K[Kalibrierbilder<br/>nie in der Bank] --> S1[Scores] --> T["Konformer Schwellwert τ<br/>k = ⌈(n+1)(1−α)⌉"]
     end
     subgraph Line["Jedes Teil an der Linie"]
-        I[Kamerabild] --> M[Score = größte<br/>Nächster-Nachbar-Distanz]
+        I[Kamerabild] --> M[Score = größte<br/>Nächster-Nachbar-Distanz<br/>im Teilbereich]
         M --> D{"Score > τ ?"}
         D -- nein --> G[Gutteil]
         D -- ja --> A[Ausschuss<br/>+ Heatmap]
     end
     C --> M
+    R --> M
     T --> D
 ```
 
 Die Memory Bank speichert Patch-Merkmale von Gutteilen. Der Score eines neuen Teils ist der
-Abstand seines auffälligsten Patches zum nächsten guten Patch. Der Schwellwert τ ist der k-t
+Abstand seines auffälligsten Patches zum nächsten guten Patch; gezählt werden nur Patches im
+Teilbereich, der aus denselben Gutteilbildern geschätzt wird (ein Fussel neben dem Teil kann es
+nicht ausschleusen). Der Schwellwert τ ist der k-t
 kleinste Score unter n Gutteilbildern, die die Bank nie gesehen hat; mit k = ⌈(n + 1)(1 − α)⌉
 wird ein neues Gutteil mit Wahrscheinlichkeit höchstens α ausgeschleust. Die Entscheidung sind
 zehn Zeilen getesteter Code außerhalb des Modells; ein gedrifteter Prüfplatz lässt sich daher
@@ -113,7 +122,7 @@ Details: [Architektur](docs/ARCHITECTURE.md) · [Auswertungsprotokoll](docs/EVAL
 | Stufe | Ziel | Kriterium zum Weitergehen | Stand |
 |---|---|---|---|
 | 0 · Belastbare Baseline | VisA mit Fingerabdrücken und Datenverträgen, eigenes PatchCore, Auswertung mit Intervallen | Literaturmetriken im veröffentlichten Bereich, oder die Abweichung erklärt | ✅ erledigt: Bild-AUROC 92,0 gegenüber 92,4 veröffentlicht, Pixel-AUROC 98,4 gegenüber 98,4 |
-| 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie | 🔄 Kalibrierung gemessen: gepoolt eingehalten, von pcb1 verletzt; Destillation nicht begonnen |
+| 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie | 🔄 Prüfung bei α = 5 % in 12 von 12 Kategorien bestanden, bei α = 1 % in 11 von 12 (pcb1: Schmutz neben der Platine); Destillation in Arbeit |
 | 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX + INT8 auf dem Laptop gemessen (+0,2 Punkte AUROC, 1,19-mal schneller); noch keine Gerätezahlen |
 | 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | ⚪ |
 | 4 · Flotten-MLOps | Registry, OTA mit Shadow und Canary, Driftmonitor, Nachtraining auf k3s | Ein aufgezeichneter Beleuchtungsdrift: erkannt, neu kalibriert, behoben | ⚪ |
@@ -167,13 +176,42 @@ schlechtesten Kategorien zuerst:
 | pcb4 | 723 / 181 / 101 / 100 | 1 % [0; 3] | 11 % [6; 17] | 8 % [3; 13] | 2 % [0; 5] | 0,995 [0,988; 0,999] |
 | chewinggum | 353 / 100 / 50 / 100 | 0 % [0; 0] | 5 % [2; 9] | 0 % [0; 0] | 4 % [1; 8] | 0,996 [0,989; 1,000] |
 
-**pcb1 verletzt die Garantie, und die Daten zeigen, warum.** Die guten Testbilder haben einen
-schwereren oberen Rand als die zurückgehaltenen guten Trainingsbilder: Unter Austauschbarkeit
-haben 7 von 100 Gutteilen über dem Schwellwert für α = 1 % (Seed 2) die Wahrscheinlichkeit
-0,0006 und 4 von 100 (Seed 1) 0,015 (exakter Beta-Binomial-Test, `scripts/exchangeability.py`).
-Die Mediane stimmen überein, ein KS-Test übersieht das. Keine andere Kategorie zeigt einen solchen
-Bruch. Genau diesen Fehler muss an der Linie ein Driftmonitor erkennen
-([ADR-0015](docs/adr/0015-drift-detection.md)).
+**Nur den Teilbereich zu bewerten hilft etwas und ist jetzt der Standard**
+([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)).
+Der Bereich wird aus den guten Fit-Bildern geschätzt, nach einer Regel, die vor jedem
+Testergebnis feststand; Patches außerhalb können den Score nicht bestimmen. Gepaart auf
+denselben Memory Banks, 12 Kategorien × 3 Seeds:
+
+| Budget α | Schlupf, Baseline → Teilbereich | Differenz (Punkte) | Pseudoausschuss mit Teilbereich |
+|---|---|---|---|
+| 1 % | 46,1 % → **44,4 %** | −1,8 [−2,2; −1,3] | 1,3 % [0,7; 1,9] |
+| 5 % | 26,7 % → **24,5 %** | −2,1 [−2,8; −1,5] | 5,7 % [4,4; 7,1] |
+
+Die Bild-AUROC steigt um 0,29 Punkte [0,06; 0,56], das AU-PRO um 2,0 Punkte. Der meiste Schlupf
+bleibt: Er ist ein Problem der Merkmale (macaroni2 lässt bei α = 1 % weiter 98 % durch), nicht des
+Hintergrunds.
+
+**Pro Kategorie hält das Budget von 5 %; 1 % scheitert an pcb1, und die Ursache ist Schmutz,
+nicht das Teil** ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Die Prüfung, vor den
+Ergebnissen im Code festgelegt, lässt eine Kategorie bestehen, wenn ihr Kalibrierset groß genug
+ist und die guten Testteile keines Seeds der Austauschbarkeit widersprechen (exakter
+Randtest, p ≥ 0,01). Auf der übernommenen Pipeline:
+
+| Budget und Schwellwert | Pseudoausschuss, gepoolt | Schlupf, gepoolt | Bestandene Kategorien |
+|---|---|---|---|
+| 1 %, split-konform | 1,3 % [0,7; 1,9] | 44,4 % [42,4; 46,4] | 11 von 12 |
+| 1 %, kalibrierbedingt (PAC, δ = 10 %) | — | — | keine: braucht 230 gute Kalibrierbilder, VisA hat höchstens 181 |
+| 5 %, split-konform | 5,7 % [4,4; 7,1] | 24,5 % [22,7; 26,5] | 12 von 12 |
+| 5 %, kalibrierbedingt (PAC, δ = 10 %) | **3,4 %** [2,3; 4,4] | 31,6 % [29,5; 33,6] | 12 von 12 |
+
+pcb1 schleust bei α = 1 % auf zwei von drei Seeds 5 von 100 guten Platinen aus (p = 0,005). Acht
+der zehn Fehlausschleusungen haben ihr Maximum auf Haaren, Fasern oder einem Schmierfleck neben
+der Platine, innerhalb des Teilbereichs; Beleuchtung, Lage, Ausrichtung der Platine und
+Aufnahmereihenfolge sind ausgeschlossen. Bei α = 1 % ist der Schwellwert der größte von 181
+Kalibrier-Scores; ob er hält, hängt also davon ab, ob das schlimmste Schmutzteil in der
+Kalibrierung oder im Test landet. Mit 50–101 guten Testbildern pro Kategorie erkennt die Prüfung
+nur große Verletzungen: Bei α = 5 % meldet sie eine Kategorie mit tatsächlich 10 %
+Pseudoausschuss auf einem Seed nur in 6–20 % der Fälle.
 
 **Die Baseline reproduziert veröffentlichte PatchCore-Zahlen** (Mittel über die 12 Kategorien, %):
 
@@ -221,7 +259,8 @@ Edge-Zahlen.**
   Stufe 4.
 - **Präzise Garantien pro Kategorie.** 50–101 gute Testbilder je Kategorie messen eine
   Pseudoausschussrate von 1 % als null, eine oder zwei Ausschleusungen; eng sind nur die
-  gepoolten Zahlen.
+  gepoolten Zahlen, und die Prüfung pro Kategorie erkennt nur große Verletzungen
+  ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)).
 - **Zahlen auf Edge-Hardware.** Für Jetson, Raspberry Pi, TensorRT und OpenVINO gibt es noch kein
   Ergebnis; EXP-002 lief auf einem geteilten Laptop, ein Seed, nur der Modellaufruf (ohne Kamera,
   Skalierung oder I/O).
@@ -243,7 +282,7 @@ Die Dokumentation ist auf Englisch.
 | [MODEL_CARD](docs/MODEL_CARD.md) | Die PatchCore-Baseline: Einsatzzweck, Einstellungen, Ergebnisse, Grenzen |
 | [COMPUTE](docs/COMPUTE.md) | Wo welcher Job läuft, Hardware, Kosten |
 | [RISKS](docs/RISKS.md) | Risikoregister |
-| [ADRs](docs/adr/README.md) | 15 Entscheidungen: 10 angenommen, 5 vorgeschlagen für spätere Stufen |
+| [ADRs](docs/adr/README.md) | 21 Entscheidungen: 17 angenommen, 4 vorgeschlagen für spätere Stufen |
 | [Experimente](docs/experiments/README.md) · [Fehler](docs/failures/README.md) · [Ergebnisse](docs/results/README.md) | Experimentberichte, Fehleranalysen, Ergebnisübersicht |
 | [BUILD_LOG](docs/BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | Fortschritt mit Datum, Versionen |
 | [PRIOR_ART](docs/PRIOR_ART.md) · [GLOSSARY](docs/GLOSSARY.md) | Verwandte Arbeiten; Fachbegriffe Deutsch–Englisch |
@@ -256,7 +295,8 @@ gutteil/
 │   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), tracking, cli
 │   └── data/             # VisA-Katalog, Datenverträge, Aufteilung, Download
 ├── tests/                # Unit-, Eigenschafts- und Simulationstests auf synthetischen Bildern
-├── scripts/              # Ergebnistabellen, Literaturvergleich, Austauschbarkeit, Coreset-Benchmark
+├── scripts/              # Ergebnistabellen, Literaturvergleich, Austauschbarkeit, Prüfbericht,
+│                         #   pcb1-Diagnose, Coreset-Benchmark
 ├── results/              # Ergebnis-JSON, Scores pro Bild, PNGs der Fehlentscheidungen
 ├── docs/                 # Plan, Architektur, Protokoll, Karten, ADRs, Experimente, Fehler
 ├── assets/               # Banner und Ergebnisgrafiken (`make figures`)
@@ -273,6 +313,8 @@ make test       # pytest mit 85-%-Abdeckungsgrenze (synthetische Bilder, keine D
 make data       # VisA + Split-CSV laden, SHA-256 prüfen, entpacken, Datenverträge prüfen
 make eval       # EXP-001: 12 Kategorien × 3 Seeds (etwa 1,5 h auf einem M5-Laptop)
 make edge       # EXP-002: ONNX-Export, Latenz, statisches INT8
+make roi        # EXP-004: Teilbereich gegen Baseline, gepaart (etwa 2 h)
+make gate       # EXP-005: Prüfung pro Kategorie und pcb1-Diagnose (Sekunden)
 make figures    # Grafiken in assets/ aus den eingecheckten Ergebnissen (CI prüft Aktualität)
 ```
 

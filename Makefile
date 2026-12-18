@@ -1,5 +1,5 @@
 # Reproduce everything from a clean checkout. Results land in results/, data in data/ (git-ignored).
-.PHONY: setup lint format typecheck test data eval edge distill figures figures-check all clean-cache runner runner-test exp008
+.PHONY: setup lint format typecheck test data eval edge roi gate int8 distill figures figures-check all clean-cache runner runner-test exp008
 
 export MLFLOW_DISABLE_AGENT_HINT := 1
 
@@ -31,6 +31,18 @@ eval:             ## EXP-001: PatchCore + conformal thresholds, 12 categories x 
 edge:             ## EXP-002: ONNX export, batch-1 latency, static INT8 (this machine only)
 	uv run gutteil exp002 --categories pcb1 macaroni2 cashew --coreset-ratio 0.01
 	uv run gutteil exp002 --categories pcb1 --coreset-ratio 0.1 --no-int8-all --out results/EXP-002-bank10.json
+
+roi:              ## EXP-004: part-region ROI against the baseline from the same banks, paired (~2 h)
+	uv run gutteil exp004
+
+gate:             ## EXP-005: per-category gate verdicts and the pcb1 diagnosis from the EXP-004 scores
+	uv run python scripts/gate_report.py results/EXP-004/scores.csv --results results/EXP-004.json \
+		--variant roi --out results/EXP-005.json --diagnose pcb1
+	uv run python scripts/pcb1_diagnosis.py results/EXP-004/scores.csv --results results/EXP-004.json \
+		--variant roi --out results/EXP-005-pcb1.json
+
+int8:             ## EXP-006: INT8 against FP32 on 12 categories x 3 seeds, ROI pipeline, paired
+	uv run gutteil exp006 --roi
 
 distill:          ## EXP-009: DINOv2 teacher, feature cache, two students, latency, evaluation (MPS, ~2.5 h)
 	uv run gutteil distill fetch-teacher

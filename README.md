@@ -36,14 +36,19 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 > ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). On all 12 VisA categories,
 > with three seeds, a split-conformal threshold keeps the pooled false-reject rate at
 > **1.2 % [0.7, 1.7]** for a 1 % budget and **5.1 % [3.8, 6.5]** for a 5 % budget. The price is the
-> escape rate: **46 %** and **27 %** of defective parts pass. Image AUROC is **92.0**, against
-> 92.4 for PatchCore in the VisA paper. One category, pcb1, breaks the guarantee. The whole
+> escape rate: **46 %** and **27 %** of defective parts pass. Scoring only the part region cuts
+> that by 1.8 and 2.1 points and is now the default
+> ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Per category, the 5 % budget passes
+> the gate in all 12 categories; the 1 % budget fails in pcb1, where hairs and fibres beside the
+> board get scored ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Image AUROC is
+> **92.0** (92.3 with the part region), against 92.4 for PatchCore in the VisA paper. The whole
 > scoring path runs as one ONNX graph; on this laptop's CPU it takes 34 ms per part in FP32 and
 > 28 ms with INT8 convolutions at unchanged image AUROC
 > ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); edge devices are not yet measured.
-> Station, OPC UA, fleet rollout and the distilled student are planned, not built. Every number here comes from a
-> committed result file that names the code version, data version, hardware and seed. The
-> [build log](docs/BUILD_LOG.md) records progress, and every decision is an [ADR](docs/adr/README.md).
+> The station agent, OPC UA and fleet rollout are planned, not built; the C++ runner and the
+> distilled student are in progress. Every number here comes from a committed result file that
+> names the code version, data version, hardware and seed. The [build log](docs/BUILD_LOG.md)
+> records progress, and every decision is an [ADR](docs/adr/README.md).
 
 ## Kurzfassung
 
@@ -52,7 +57,9 @@ nur auf Gutteilen aufgebaut) bewertet jedes Teil; ein split-konform kalibrierter
 entscheidet über Gutteil oder Ausschuss und garantiert die vom Werk vorgegebene
 Pseudoausschussrate. Auf allen 12 VisA-Kategorien liegt sie gepoolt bei 1,2 % für ein Budget von
 1 % und bei 5,1 % für 5 %; dafür rutschen 46 % bzw. 27 % der fehlerhaften Teile durch. Die
-Kategorie pcb1 hält die Garantie nicht. Als ONNX-Graph braucht das Modell auf der Laptop-CPU
+Wird nur der Bereich des Teils bewertet, sinkt der Schlupf um 1,8 bzw. 2,1 Punkte; das ist jetzt
+der Standard. Pro Kategorie hält das Budget von 5 % überall; 1 % scheitert an pcb1, wo Haare und
+Fasern neben der Platine bewertet werden. Als ONNX-Graph braucht das Modell auf der Laptop-CPU
 34 ms pro Teil, mit INT8-Faltungen 28 ms. Prüfplatz, OPC UA und Flottenbetrieb sind geplant.
 Vollständige deutsche Fassung: [README.de.md](README.de.md).
 
@@ -80,13 +87,13 @@ Vollständige deutsche Fassung: [README.de.md](README.de.md).
 | Part | Name | What it is | Status |
 |---|---|---|---|
 | Data | `gutteil.data` | VisA download pinned by SHA-256, safe extraction, contracts (labels, masks, shapes), seeded fit/calibration/test split with leakage checks | Built ([DATA_CARD](docs/DATA_CARD.md), [ADR-0006](docs/adr/0006-split-protocol.md)) |
-| Model | `gutteil.patchcore` | PatchCore written from the paper: WideResNet-50 layer2+3 features, greedy coreset on a random projection, nearest-neighbour scoring, smoothed anomaly maps | Built and measured ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)) |
-| Decision | `gutteil.calibration`, `gutteil.decision` | Split-conformal threshold with a finite-sample false-reject guarantee (plus a calibration-conditional variant); traceable verdict per part | Built, simulation-tested, measured ([ADR-0005](docs/adr/0005-split-conformal-threshold.md)) |
+| Model | `gutteil.patchcore`, `gutteil.roi` | PatchCore written from the paper: WideResNet-50 layer2+3 features, greedy coreset on a random projection, nearest-neighbour scoring, smoothed anomaly maps; part region estimated from the good fit images, stored inside the graph | Built and measured ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md), [EXP-004](docs/experiments/EXP-004-part-region-roi.md)) |
+| Decision | `gutteil.calibration`, `gutteil.decision`, `gutteil.gate` | Split-conformal threshold with a finite-sample false-reject guarantee (plus a calibration-conditional variant); traceable verdict per part; per-category gate with an exact exchangeability test | Built, simulation-tested, measured ([ADR-0005](docs/adr/0005-split-conformal-threshold.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)) |
 | Evaluation | `gutteil.metrics`, `gutteil.bootstrap` | False-reject and escape rate, image and pixel AUROC, pixel AP, exact AU-PRO, cluster bootstrap intervals | Built ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
 | Edge export | `gutteil.edge` | Whole scoring path as one ONNX graph, batch-1 latency, static INT8 calibrated on good parts | Laptop benchmark done ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms per part on the CPU with INT8 convolutions; TensorRT, OpenVINO, Jetson and Pi not yet run |
-| Station | runner (C++), agent, OPC UA, MQTT, review UI | Per-part verdicts to PLC and MES with model version | Planned ([ADR-0011](docs/adr/0011-cpp-edge-runner.md), [ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
+| Station | runner (C++), agent, OPC UA, MQTT, review UI | Per-part verdicts to PLC and MES with model version | Model package and C++ runner built ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md)); agent, OPC UA, MQTT and review UI planned ([ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
 | Fleet | registry, OTA, drift monitor, k3s | Shadow → canary → fleet with rollback; recalibration on drift | Planned ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
-| Student | DINOv2 → small CNN, DDP | Faster, permissively licensed model for the edge | Planned ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)) |
+| Student | DINOv2 → small CNN, DDP | Faster, permissively licensed model for the edge | In progress ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)) |
 
 ## How it works
 
@@ -94,20 +101,24 @@ Vollständige deutsche Fassung: [README.de.md](README.de.md).
 flowchart LR
     subgraph Fit["Good parts only"]
         F[Fit images] --> B[WRN-50 patch features] --> C[Greedy coreset<br/>memory bank]
+        F --> R[Part region]
         K[Calibration images<br/>never in the bank] --> S1[Scores] --> T["Conformal threshold τ<br/>k = ⌈(n+1)(1−α)⌉"]
     end
     subgraph Line["Each part on the line"]
-        I[Camera image] --> M[Score = largest<br/>nearest-neighbour distance]
+        I[Camera image] --> M[Score = largest<br/>nearest-neighbour distance<br/>inside the part region]
         M --> D{"score > τ ?"}
         D -- no --> G[Gutteil]
         D -- yes --> A[Ausschuss<br/>+ heatmap]
     end
     C --> M
+    R --> M
     T --> D
 ```
 
 The memory bank stores patch features of good parts. A new part's score is the distance of
-its most unusual patch to the nearest good patch. The threshold τ is the k-th smallest score
+its most unusual patch to the nearest good patch, counting only patches inside the part
+region, which is estimated from the same good images (a speck beside the part cannot reject
+it). The threshold τ is the k-th smallest score
 among n good images the bank never saw; with k = ⌈(n + 1)(1 − α)⌉, a new good part is rejected
 with probability at most α. The decision is ten lines of tested code, outside the model, so a
 drifted station can be recalibrated without retraining or re-exporting.
@@ -120,7 +131,7 @@ Details: [architecture](docs/ARCHITECTURE.md) · [evaluation protocol](docs/EVAL
 | Stage | Goal | Gate to pass | Status |
 |---|---|---|---|
 | 0 · Baseline you can trust | VisA with fingerprints and contracts, own PatchCore, evaluation harness with CIs | Literature metrics within published ranges, or the gap explained | ✅ done: image AUROC 92.0 vs 92.4 published, pixel AUROC 98.4 vs 98.4 |
-| 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category | 🔄 calibration measured: holds pooled, broken by pcb1; distillation not started |
+| 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category | 🔄 gate met at α = 5 % in 12 of 12 categories; at α = 1 % in 11 of 12 (pcb1: debris beside the board); distillation in progress |
 | 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX + INT8 measured on the laptop (+0.2 points AUROC, 1.19× faster); no device numbers yet |
 | 3 · Edge station | Agent, OPC UA and MQTT, review UI | End-to-end demo video on own parts | ⚪ |
 | 4 · Fleet MLOps | Registry, OTA shadow and canary, drift monitor, retraining on k3s | One recorded lighting-drift incident: detected, recalibrated, recovered | ⚪ |
@@ -170,12 +181,40 @@ Worst categories first:
 | pcb4 | 723 / 181 / 101 / 100 | 1 % [0, 3] | 11 % [6, 17] | 8 % [3, 13] | 2 % [0, 5] | 0.995 [0.988, 0.999] |
 | chewinggum | 353 / 100 / 50 / 100 | 0 % [0, 0] | 5 % [2, 9] | 0 % [0, 0] | 4 % [1, 8] | 0.996 [0.989, 1.000] |
 
-**pcb1 breaks the guarantee, and the data say why.** Its good test images have a heavier upper
-tail than its held-out good training images: under exchangeability, 7 of 100 good parts above the
-α = 1 % threshold (seed 2) has probability 0.0006, and 4 of 100 (seed 1) 0.015 (exact Beta-Binomial tail test,
-`scripts/exchangeability.py`), and the medians agree, so a KS test misses it. No other category
-shows such a break. This is the failure a drift monitor must catch on a line
-([ADR-0015](docs/adr/0015-drift-detection.md)).
+**Scoring only the part region helps a little and is now the default**
+([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)).
+The region is estimated from the good fit images by a rule fixed before any test result;
+patches outside it cannot set the score. Paired on the same memory banks, 12 categories × 3
+seeds:
+
+| Budget α | Escape rate, baseline → part region | Difference (points) | False-reject rate with the region |
+|---|---|---|---|
+| 1 % | 46.1 % → **44.4 %** | −1.8 [−2.2, −1.3] | 1.3 % [0.7, 1.9] |
+| 5 % | 26.7 % → **24.5 %** | −2.1 [−2.8, −1.5] | 5.7 % [4.4, 7.1] |
+
+Image AUROC rises by 0.29 points [0.06, 0.56] and AU-PRO by 2.0 points. Most escapes remain:
+they are a feature problem (macaroni2 still lets 98 % through at α = 1 %), not a background
+problem.
+
+**Per category, the 5 % budget holds; 1 % fails in pcb1, and the cause is debris, not the
+part** ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). The gate, fixed in code before
+the results, passes a category when its calibration set is large enough and no seed's good
+test parts contradict exchangeability (exact tail test, p ≥ 0.01). On the adopted pipeline:
+
+| Budget and threshold | False-reject rate, pooled | Escape rate, pooled | Categories passing |
+|---|---|---|---|
+| 1 %, split conformal | 1.3 % [0.7, 1.9] | 44.4 % [42.4, 46.4] | 11 of 12 |
+| 1 %, calibration-conditional (PAC, δ = 10 %) | — | — | none: needs 230 good calibration images, VisA has at most 181 |
+| 5 %, split conformal | 5.7 % [4.4, 7.1] | 24.5 % [22.7, 26.5] | 12 of 12 |
+| 5 %, calibration-conditional (PAC, δ = 10 %) | **3.4 %** [2.3, 4.4] | 31.6 % [29.5, 33.6] | 12 of 12 |
+
+pcb1 rejects 5 of 100 good boards on two of three seeds at α = 1 % (p = 0.005). Eight of its ten
+false rejects peak on hairs, fibres or a smudge lying beside the board, inside the part region;
+lighting, position, board orientation and capture order are ruled out. At α = 1 % the threshold
+is the largest of 181 calibration scores, so it depends on whether the worst piece of debris
+lands in calibration or in test. With 50–101 good test images per category the gate only
+catches large violations: at α = 5 % it flags a category whose real false-reject rate is 10 %
+on one seed only 6–20 % of the time.
 
 **The baseline reproduces published PatchCore numbers** (means over the 12 categories, %):
 
@@ -220,7 +259,9 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
 - **Lighting drift, other cameras or real production parts.** VisA's defects were made by hand
   under one controlled set-up. The drift monitor and the recorded drift incident are stage 4.
 - **Per-category guarantees with precision.** 50–101 good test images per category measure a
-  1 % false-reject rate as zero, one or two rejections; only the pooled numbers are tight.
+  1 % false-reject rate as zero, one or two rejections; only the pooled numbers are tight, and
+  the per-category gate catches only large violations
+  ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)).
 - **Edge numbers.** No Jetson, Raspberry Pi, TensorRT or OpenVINO result exists yet; EXP-002 ran
   on a shared laptop, one seed, model call only (no camera, resize or I/O).
 - **A station.** OPC UA, MQTT, the C++ runner, OTA rollout and the review UI are designed
@@ -239,7 +280,7 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
 | [MODEL_CARD](docs/MODEL_CARD.md) | The PatchCore baseline: intended use, settings, results, limits |
 | [COMPUTE](docs/COMPUTE.md) | Where each job runs, hardware, cost log |
 | [RISKS](docs/RISKS.md) | Risk register |
-| [ADRs](docs/adr/README.md) | 15 decisions: 10 accepted, 5 proposed for later stages |
+| [ADRs](docs/adr/README.md) | 21 decisions: 17 accepted, 4 proposed for later stages |
 | [Experiments](docs/experiments/README.md) · [Failures](docs/failures/README.md) · [Results](docs/results/README.md) | Experiment records, post-mortems, results index |
 | [BUILD_LOG](docs/BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | Dated progress, releases |
 | [PRIOR_ART](docs/PRIOR_ART.md) · [GLOSSARY](docs/GLOSSARY.md) | Related work; German–English quality terms |
@@ -252,7 +293,8 @@ gutteil/
 │   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), tracking, cli
 │   └── data/             # VisA catalogue, contracts, splits, download
 ├── tests/                # unit, property and simulation tests on synthetic images
-├── scripts/              # result tables, literature check, exchangeability, coreset benchmark
+├── scripts/              # result tables, literature check, exchangeability, gate report,
+│                         #   pcb1 diagnosis, coreset benchmark
 ├── results/              # committed results JSON, per-image scores, failure-case PNGs
 ├── docs/                 # plan, architecture, protocol, cards, ADRs, experiments, failures
 ├── assets/               # banner and result charts (rendered by `make figures`)
@@ -269,6 +311,8 @@ make test       # pytest with the 85 % coverage floor (synthetic images, no down
 make data       # download VisA + split CSV, verify SHA-256, extract, run contracts
 make eval       # EXP-001: 12 categories x 3 seeds (about 1.5 h on an M5 laptop)
 make edge       # EXP-002: ONNX export, latency, static INT8
+make roi        # EXP-004: part-region ROI against the baseline, paired (about 2 h)
+make gate       # EXP-005: per-category gate verdicts and pcb1 diagnosis (seconds)
 make figures    # charts in assets/ from the committed results (CI checks they are fresh)
 ```
 
