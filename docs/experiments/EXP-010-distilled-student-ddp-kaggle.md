@@ -23,7 +23,7 @@ since it does not depend on the model.
 |---|---|
 | Data, splits, teacher, student, objective | as in EXP-009; seeds 0, 1, 2 |
 | Training | `torchrun --standalone --nproc_per_node=2`, PyTorch DDP over NCCL, `DistributedSampler`, per-GPU batch 32 (global 64), AdamW 3e-3, cosine, float16 autocast with `GradScaler`, 100 epochs (adjustable) |
-| Evaluation | `gutteil distill exp009 --experiment EXP-010`: primary and gap scores for all seeds, paired against EXP-001's three seeds, stage-1 gate on escape and FRR; no latency (measured on the laptop in EXP-009) |
+| Evaluation | `gutteil distill exp009 --experiment EXP-010`: primary score student + ROI paired against PatchCore + ROI (EXP-004, three seeds) and the pair without ROI against EXP-001; gap score for all seeds; stage-1 gate on escape and FRR as amended in EXP-009; no latency (measured on the laptop in EXP-009) |
 | Hardware | Kaggle notebook, 2 × NVIDIA T4 (16 GB each), free weekly GPU quota |
 | Cost | €0 |
 
