@@ -38,6 +38,7 @@ class PatchCoreConfig:
     sigma: float = 4.0
     batch_size: int = 16
     max_patches: int | None = None
+    backbone: str = "wrn50"
 
     def to_dict(self) -> dict[str, Any]:
         """Flat dictionary for logging."""

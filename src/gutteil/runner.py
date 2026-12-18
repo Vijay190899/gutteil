@@ -46,7 +46,7 @@ def config_hash(cfg: EvalConfig, data_fingerprint: str = "unknown") -> str:
     raw = json.dumps(
         {
             "data": data_fingerprint,
-            "backbone": BACKBONE_ID,
+            "backbone": BACKBONE_ID,  # the patchcore dict also names the backbone variant
             "split_csv": cfg.split_csv.name,
             "patchcore": cfg.patchcore.to_dict(),
             "seeds": list(cfg.seeds),
@@ -154,6 +154,7 @@ def run_evaluation(
     min_cal: int = DEFAULT_MIN_CAL,
     alphas: Sequence[float] = (0.01, 0.05),
     max_patches: int | None = None,
+    backbone: str = "wrn50",
 ) -> dict[str, Any]:
     """Run EXP-001 end to end and write the results JSON and per-image scores."""
     start = time.perf_counter()
@@ -163,7 +164,10 @@ def run_evaluation(
         categories=tuple(categories),
         seeds=tuple(seeds),
         patchcore=PatchCoreConfig(
-            image_size=image_size, coreset_ratio=coreset_ratio, max_patches=max_patches
+            image_size=image_size,
+            coreset_ratio=coreset_ratio,
+            max_patches=max_patches,
+            backbone=backbone,
         ),
         n_boot=n_boot,
         figures_dir=figures_dir,
@@ -173,7 +177,7 @@ def run_evaluation(
     )
     catalogue = list(samples) if samples is not None else load_catalogue(split_csv)
     device = select_device(device_name)
-    model = embedder or PatchEmbedder(WideResNetTrunk(pretrained=True))
+    model = embedder or PatchEmbedder(WideResNetTrunk(pretrained=True, arch=backbone))
     model = model.to(device).eval()
     tracker = Tracker(experiment, uri=tracking_uri, enabled=tracking)
     code_version = git_sha()
@@ -212,7 +216,9 @@ def run_evaluation(
         ),
         "config": {
             "patchcore": cfg.patchcore.to_dict(),
-            "backbone": BACKBONE_ID,
+            "backbone": BACKBONE_ID
+            if backbone == "wrn50"
+            else f"torchvision {backbone}_2 IMAGENET1K_V1, layer2+layer3",
             "alphas": list(cfg.alphas),
             "cal_fraction": cfg.cal_fraction,
             "min_cal": cfg.min_cal,

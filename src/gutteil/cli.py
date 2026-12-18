@@ -72,7 +72,8 @@ def cmd_exp001(args: argparse.Namespace) -> int:
     categories = tuple(args.categories) if args.categories else CATEGORIES
     fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
     run_evaluation(
-        experiment="EXP-001",
+        experiment=args.experiment,
+        backbone=args.backbone,
         categories=categories,
         seeds=tuple(args.seeds),
         coreset_ratio=args.coreset_ratio,
@@ -87,7 +88,7 @@ def cmd_exp001(args: argparse.Namespace) -> int:
         data_fingerprint=fp,
         command=_command_line(),
         n_boot=args.n_boot,
-        cache_dir=DATA_DIR / "cache" / "exp001",
+        cache_dir=DATA_DIR / "cache" / args.experiment.lower().replace("-", ""),
         max_patches=args.max_patches,
     )
     return 0
@@ -241,6 +242,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_data)
 
     p = sub.add_parser("exp001", help="PatchCore + conformal thresholds on VisA")
+    p.add_argument("--experiment", default="EXP-001", help="id written to the results file")
+    p.add_argument("--backbone", default="wrn50", choices=["wrn50", "wrn101"])
     p.add_argument("--categories", nargs="*", default=None)
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     p.add_argument("--coreset-ratio", type=float, default=0.10)

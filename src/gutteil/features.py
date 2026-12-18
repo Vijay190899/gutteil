@@ -18,19 +18,36 @@ import numpy as np
 import torch
 import torch.nn.functional as F  # noqa: N812
 from torch import Tensor, nn
-from torchvision.models import Wide_ResNet50_2_Weights, wide_resnet50_2
+from torchvision.models import (
+    Wide_ResNet50_2_Weights,
+    Wide_ResNet101_2_Weights,
+    wide_resnet50_2,
+    wide_resnet101_2,
+)
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
 
-class WideResNetTrunk(nn.Module):
-    """WideResNet-50-2 up to ``layer3``; returns the layer2 and layer3 feature maps."""
+BACKBONES = ("wrn50", "wrn101")
 
-    def __init__(self, pretrained: bool = True) -> None:
+
+class WideResNetTrunk(nn.Module):
+    """WideResNet-50-2 (default) or -101-2 up to ``layer3``; returns layer2 and layer3 maps."""
+
+    def __init__(self, pretrained: bool = True, arch: str = "wrn50") -> None:
         super().__init__()
-        weights = Wide_ResNet50_2_Weights.IMAGENET1K_V1 if pretrained else None
-        net = wide_resnet50_2(weights=weights)
+        if arch == "wrn50":
+            net = wide_resnet50_2(
+                weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1 if pretrained else None
+            )
+        elif arch == "wrn101":
+            net = wide_resnet101_2(
+                weights=Wide_ResNet101_2_Weights.IMAGENET1K_V1 if pretrained else None
+            )
+        else:
+            raise ValueError(f"unknown backbone {arch!r}; choose from {BACKBONES}")
+        self.arch = arch
         self.stem = nn.Sequential(net.conv1, net.bn1, net.relu, net.maxpool)
         self.layer1 = net.layer1
         self.layer2 = net.layer2

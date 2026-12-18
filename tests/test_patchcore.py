@@ -195,3 +195,10 @@ def test_memory_bank_with_patch_cap_uses_fit_rows_only() -> None:
         store, fit_rows, coreset_ratio=0.5, projection_dim=4, seed=3, device=torch.device("cpu")
     )
     assert uncapped.shape == (64, 8)
+
+
+def test_wrn101_trunk_shapes_without_weights_and_unknown_arch() -> None:
+    trunk = WideResNetTrunk(pretrained=False, arch="wrn101")
+    assert PatchEmbedder(trunk)(torch.rand(1, 3, 64, 64)).shape == (1, 1024, 8, 8)
+    with pytest.raises(ValueError, match="unknown backbone"):
+        WideResNetTrunk(pretrained=False, arch="vit")
