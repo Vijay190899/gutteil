@@ -16,6 +16,7 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/EXP-004.json`](../../results/EXP-004.json) | [EXP-004](../experiments/EXP-004-part-region-roi.md) | Baseline and part-region ROI from the same banks: per category and pooled rates with CIs for both, paired ROI − baseline differences, the adoption checks, boundary cost, per-seed metrics, thresholds and ROI coverage |
 | [`results/EXP-004/scores.csv`](../../results/EXP-004/scores.csv) | EXP-004 | Per image and seed: baseline and ROI score, argmax patch and whether it lies in the ROI, brightness, part position and size, share of the defect inside the ROI |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
+| [`results/EXP-008.json`](../../results/EXP-008.json) | [EXP-008](../experiments/EXP-008-cpp-runner-parity-latency.md) | C++ runner against the Python reference on three categories, FP32 and INT8: score and verdict agreement on PNG copies and on the original JPEGs (with flipped part ids), input-tensor checks, bench rounds (model and end-to-end p50/p95, start-up, peak memory, cold single-image time, load average), package thresholds and ROI pipeline, memory-bank check against EXP-002, MLflow run ids |
 
 ## Figures
 

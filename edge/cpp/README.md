@@ -37,15 +37,15 @@ choice), `--dump-input FILE` (writes the float32 model input of a single image, 
 checks), `--version`.
 
 One JSON line per part on stdout. This is the actual output for a defective pcb1 test image
-with the seed-0 package:
+with the seed-0 package (built at `2ce9769`, part-region ROI in the graph):
 
 ```json
-{"id":"000.JPG","score":1.5900647640228271,"tau":1.9492031335830688,"alpha":0.01,"verdict":"gutteil","precision":"fp32","model":"pcb1-s0@85b952352287","calibration_n":181,"latency_ms":{"decode":18.034583,"preprocess":4.587416,"inference":437.102042,"total":459.726875}}
+{"id":"000.JPG","score":1.5900647640228271,"tau":1.9492031335830688,"alpha":0.01,"verdict":"gutteil","precision":"fp32","model":"pcb1-s0@6ad2e8356f9b","calibration_n":181,"latency_ms":{"decode":6.761708,"preprocess":1.34775,"inference":135.090333,"total":143.200708}}
 ```
 
 The defect escapes at α = 1 %: its score is below τ, the largest of 181 calibration scores.
-The latency is that of a first call in a fresh process on a busy laptop, which includes ONNX
-Runtime's one-off initialisation. Measured latencies are in EXP-008. The verdict is
+The latency is that of a first call in a fresh process on a laptop busy with another job, and
+it includes ONNX Runtime's one-off initialisation. Measured latencies are in EXP-008. The verdict is
 `ausschuss` when `score > tau`, otherwise `gutteil`, as in `gutteil.decision`. `--bench`
 prints one summary line instead: model-only and end-to-end p50, p95 and mean, start-up time
 and peak memory.
