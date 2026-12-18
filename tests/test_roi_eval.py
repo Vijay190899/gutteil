@@ -99,3 +99,29 @@ def test_adoption_decision_logic() -> None:
     assert adoption_decision(paired, roi_overall)["adopt"]
     paired["alpha_a01"]["escape_micro_diff"] = iv(-0.05, 0.01)
     assert not adoption_decision(paired, roi_overall)["adopt"]
+
+
+def test_gate_report_script(roi_run: tuple[dict, Path], tmp_path: Path) -> None:
+    from tests.test_scripts import _run
+
+    _, out = roi_run
+    target = tmp_path / "EXP-005.json"
+    text = _run(
+        "scripts/gate_report.py",
+        str(out / "scores.csv"),
+        "--results",
+        str(out / "EXP-004.json"),
+        "--variant",
+        "roi",
+        "--out",
+        str(target),
+        "--diagnose",
+        "candle",
+    )
+    assert "| candle | 1 % | marginal |" in text
+    report = json.loads(target.read_text())
+    entry = report["categories"]["candle"]
+    assert "not certifiable" in entry["a01_pac"]["verdict"]["reason"]  # 100 < 230
+    assert "frr" in entry["a05_marginal"]
+    assert report["meta"]["experiment"] == "EXP-005"
+    assert "brightness" in report["diagnosis"]["candle"]
