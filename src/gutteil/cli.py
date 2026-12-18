@@ -164,6 +164,32 @@ def cmd_exp004(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_exp006(args: argparse.Namespace) -> int:
+    """INT8 against FP32 on all categories and seeds, paired (EXP-006)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.data.visa import CATEGORIES  # noqa: PLC0415
+    from gutteil.int8_eval import run_int8_accuracy  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    payload = run_int8_accuracy(
+        categories=tuple(args.categories) if args.categories else CATEGORIES,
+        seeds=tuple(args.seeds),
+        use_roi=args.roi,
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        work_dir=DATA_DIR / "onnx" / "exp006",
+        out_json=Path(args.out),
+        scores_csv=Path(args.scores_csv),
+        data_fingerprint=fp,
+        command=_command_line(),
+        coreset_ratio=args.coreset_ratio,
+        cache_dir=DATA_DIR / "cache" / "exp006",
+    )
+    log.info("stage2_gate", extra=payload["stage2_gate"])
+    return 0
+
+
 def cmd_cases(args: argparse.Namespace) -> int:
     """Rebuild per-case images, masks and maps for the failure-case figure."""
     from gutteil.cases import export_cases  # noqa: PLC0415
@@ -257,6 +283,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default=str(RESULTS / "EXP-004.json"))
     p.add_argument("--scores-csv", default=str(RESULTS / "EXP-004" / "scores.csv"))
     p.set_defaults(func=cmd_exp004)
+
+    p = sub.add_parser("exp006", help="INT8 vs FP32 accuracy on all categories, paired")
+    p.add_argument("--categories", nargs="*", default=None)
+    p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
+    p.add_argument("--coreset-ratio", type=float, default=0.01)
+    p.add_argument("--roi", action="store_true", help="apply the part-region ROI (EXP-004)")
+    p.add_argument("--out", default=str(RESULTS / "EXP-006.json"))
+    p.add_argument("--scores-csv", default=str(RESULTS / "EXP-006" / "scores.csv"))
+    p.set_defaults(func=cmd_exp006)
 
     p = sub.add_parser("cases", help="per-case maps for the failure-case figure (EXP-001 seed 0)")
     p.set_defaults(func=cmd_cases)
