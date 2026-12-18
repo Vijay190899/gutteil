@@ -1,6 +1,6 @@
 # ADR-0011: A C++ inference runner with a small Python station agent
 
-- **Status:** Proposed (stage 2)
+- **Status:** Accepted for the runner (built: [ADR-0019](0019-cpp-runner-implementation.md), measured in [EXP-008](../experiments/EXP-008-cpp-runner-parity-latency.md)); the gRPC link and the Python station agent remain Proposed (stage 3)
 - **Date:** 2026-12-17
 
 ## Context
@@ -21,7 +21,8 @@ inspection vendors ship.
   statistics and the OTA client ([ADR-0013](0013-ota-rollout-policy.md)). Runner and agent talk
   over gRPC on localhost.
 - **Parity test:** the C++ runner and the Python reference must agree on scores for a fixed image
-  set within 1e-4 relative, in CI.
+  set within 1e-4 relative, in CI. *(As built, the CI test is stricter: 1e-5 absolute, identical
+  verdicts and bit-identical input tensors; see ADR-0019.)*
 
 ## Alternatives considered
 
