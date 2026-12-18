@@ -13,6 +13,8 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/EXP-002.json`](../../results/EXP-002.json) | [EXP-002](../experiments/EXP-002-onnx-latency-int8.md) | ONNX parity, batch-1 latency (p50/p95) for PyTorch on MPS and ONNX Runtime CPU FP32/INT8, accuracy per precision with its own threshold (1 % memory bank, three categories) |
 | [`results/EXP-002-bank10.json`](../../results/EXP-002-bank10.json) | EXP-002 | The same for the 10 % memory bank of EXP-001 on pcb1 |
 | [`results/EXP-003.json`](../../results/EXP-003.json) | [EXP-003](../experiments/EXP-003-aupro-resolution.md) | AU-PRO at 256 px (exact and binned) and at native resolution for three categories |
+| [`results/EXP-004.json`](../../results/EXP-004.json) | [EXP-004](../experiments/EXP-004-part-region-roi.md) | Baseline and part-region ROI from the same banks: per category and pooled rates with CIs for both, paired ROI − baseline differences, the adoption checks, boundary cost, per-seed metrics, thresholds and ROI coverage |
+| [`results/EXP-004/scores.csv`](../../results/EXP-004/scores.csv) | EXP-004 | Per image and seed: baseline and ROI score, argmax patch and whether it lies in the ROI, brightness, part position and size, share of the defect inside the ROI |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
 
 ## Figures

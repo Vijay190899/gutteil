@@ -26,3 +26,4 @@ built.
 | [0018](0018-model-package-format.md) | Model package: ONNX files plus a manifest with preprocessing, thresholds per precision, provenance and checksums | Accepted | 2 |
 | [0019](0019-cpp-runner-implementation.md) | C++ runner: pinned ONNX Runtime, stb_image, a port of Pillow's resize, JSON lines, parity in CI | Accepted | 2 |
 | [0020](0020-own-part-capture-and-split.md) | Own-part captures: lossless PNG, append-only log, placement-grouped split | Accepted | 3 |
+| [0021](0021-part-region-roi-in-the-graph.md) | Score only the part region; the region is a constant inside the ONNX graph | Accepted | 1–2 |
