@@ -53,5 +53,29 @@ DINOv2 ViT-S/14 (facebook/dinov2-small), teacher for the distilled student
   model.safetensors, SHA-256 checked), stored under data/models/ (git-ignored); not
   redistributed. The student networks trained from its features are not committed either.
 
+Edge runner (edge/cpp)
+----------------------
+
+stb_image.h v2.34 (edge/cpp/vendor/stb_image.h), Copyright (c) 2017 Sean Barrett
+  https://github.com/nothings/stb, file at commit 1da9ade1e66195252114f5da497f244704a6c58d,
+  SHA-256 dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020.
+  Dual-licensed: MIT License or public domain (Unlicense); the full text is at the end of the
+  file. Vendored unchanged; only its PNG and JPEG decoders are compiled.
+
+ONNX Runtime 1.32.0 C/C++ release (Microsoft, MIT License)
+  Downloaded by edge/cpp/fetch_onnxruntime.sh into edge/cpp/third_party/ (git-ignored) and
+  checked against a pinned SHA-256; not redistributed in this repository. Its own
+  ThirdPartyNotices.txt ships inside the downloaded archive.
+
+The resize in edge/cpp/src/image.cpp is a port of the bilinear resampling in Pillow
+(libImaging/Resample.c, Pillow 13), which is under the MIT-CMU licence
+(https://github.com/python-pillow/Pillow/blob/main/LICENSE).
+
+Capture station
+---------------
+
+OpenCV (opencv-python, Apache-2.0) provides the camera access and preview window of
+`gutteil capture`; it is installed from PyPI by `uv sync` (dependency group "station").
+
 Python dependencies are installed from PyPI and the PyTorch wheel index under their own
 licences (BSD, MIT, Apache-2.0); see uv.lock for the exact versions.

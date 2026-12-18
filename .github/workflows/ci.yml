@@ -45,3 +45,41 @@ jobs:
 
       - name: Charts are fresh (re-rendered from results/ and compared with assets/)
         run: uv run gutteil figures --check
+
+  cpp-runner:
+    # The C++ runner (edge/cpp) built on Linux against the pinned ONNX Runtime release, then
+    # checked against the Python reference on a tiny synthetic package exported in this job.
+    # No VisA data and no pretrained weights are used here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies and project-local CMake (uv group "cpp")
+        run: uv sync --frozen --group cpp
+
+      - name: Fetch the pinned ONNX Runtime release (SHA-256 checked)
+        run: edge/cpp/fetch_onnxruntime.sh
+
+      - name: Build the runner
+        run: |
+          uv run --frozen --group cpp cmake -S edge/cpp -B edge/cpp/build -DCMAKE_BUILD_TYPE=Release
+          uv run --frozen --group cpp cmake --build edge/cpp/build -j 4
+
+      - name: C++ unit tests
+        run: uv run --frozen --group cpp ctest --test-dir edge/cpp/build --output-on-failure
+
+      - name: Parity with the Python reference (tiny synthetic model exported in CI)
+        env:
+          GUTTEIL_RUNNER: edge/cpp/build/gutteil-runner
+        run: uv run --frozen pytest tests/test_cpp_runner.py -ra

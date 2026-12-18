@@ -30,3 +30,7 @@ build/
 .DS_Store
 .idea/
 .vscode/
+
+# C++ runner: downloaded ONNX Runtime and build output
+/edge/cpp/third_party/
+/edge/cpp/build/

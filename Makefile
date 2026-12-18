@@ -1,5 +1,5 @@
 # Reproduce everything from a clean checkout. Results land in results/, data in data/ (git-ignored).
-.PHONY: setup lint format typecheck test data eval edge distill figures figures-check all clean-cache
+.PHONY: setup lint format typecheck test data eval edge distill figures figures-check all clean-cache runner runner-test exp008
 
 export MLFLOW_DISABLE_AGENT_HINT := 1
 
@@ -39,6 +39,18 @@ distill:          ## EXP-009: DINOv2 teacher, feature cache, two students, laten
 	uv run gutteil distill train --seed 1 --epochs 40 --lr 0.003
 	uv run gutteil distill latency
 	uv run gutteil distill exp009
+
+runner:           ## C++ runner: pinned ONNX Runtime (SHA-256 checked), CMake from the uv "cpp" group
+	edge/cpp/fetch_onnxruntime.sh
+	uv run --group cpp cmake -S edge/cpp -B edge/cpp/build -DCMAKE_BUILD_TYPE=Release
+	uv run --group cpp cmake --build edge/cpp/build -j 4
+
+runner-test: runner  ## C++ unit tests, then C++ vs Python parity on a tiny synthetic package
+	uv run --group cpp ctest --test-dir edge/cpp/build --output-on-failure
+	uv run pytest tests/test_cpp_runner.py -q
+
+exp008: runner    ## EXP-008: C++ runner vs Python ONNX Runtime on VisA, parity and latency
+	uv run gutteil exp008 --categories pcb1 macaroni2 cashew
 
 figures:          ## charts in assets/ from the committed results files (CI checks they are fresh)
 	uv run gutteil figures

@@ -26,6 +26,7 @@ SPLIT_CSV = DATA_DIR / "split_csv" / "1cls.csv"
 FINGERPRINT = DATA_DIR / "fingerprint.json"
 RESULTS = Path("results")
 OWN_DIR = DATA_DIR / "own"
+PACKAGES_DIR = DATA_DIR / "packages"
 
 
 def _command_line() -> str:
@@ -307,6 +308,99 @@ def cmd_own_split(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_package(args: argparse.Namespace) -> int:
+    """Build a model package (ONNX, optional INT8, manifest with thresholds) for one category."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.package_build import build_package  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    out = Path(args.out) if args.out else PACKAGES_DIR / f"{args.category}-s{args.seed}"
+    build_package(
+        category=args.category,
+        seed=args.seed,
+        coreset_ratio=args.coreset_ratio,
+        image_size=args.image_size,
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        out_dir=out,
+        alphas=tuple(args.alphas),
+        int8=not args.no_int8,
+        data_fingerprint=fp,
+        command=_command_line(),
+        device_name=args.device,
+    )
+    print(out)
+    return 0
+
+
+def cmd_exp008(args: argparse.Namespace) -> int:
+    """C++ runner against the Python ONNX Runtime reference: parity and latency (EXP-008)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.exp008 import run_exp008  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    runner = Path(args.runner)
+    if not runner.is_file():
+        print(f"no runner at {runner}; build it with `make runner`")
+        return 1
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    run_exp008(
+        runner=runner,
+        categories=tuple(args.categories),
+        seed=args.seed,
+        coreset_ratio=args.coreset_ratio,
+        image_size=args.image_size,
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        packages_dir=PACKAGES_DIR,
+        work_dir=DATA_DIR / "cache" / "exp008",
+        out_json=Path(args.out),
+        data_fingerprint=fp,
+        command=_command_line(),
+        bench_runs=args.runs,
+        rounds=args.rounds,
+        exp002_onnx_dir=DATA_DIR / "onnx",
+        tracking=not args.no_mlflow,
+    )
+    return 0
+
+
+def cmd_judge(args: argparse.Namespace) -> int:
+    """Python reference runner: the same JSON lines as the C++ gutteil-runner."""
+    import json  # noqa: PLC0415
+
+    from gutteil.package import (  # noqa: PLC0415
+        PackageError,
+        PackageRunner,
+        bench,
+        judge_files,
+        list_images,
+        load_package,
+    )
+
+    t0 = time.perf_counter()
+    try:
+        package = load_package(Path(args.package))
+        runner = PackageRunner(package, args.precision, args.threads)
+        package.threshold(args.precision, args.alpha)
+    except PackageError as exc:
+        print(json.dumps({"error": exc.code, "message": str(exc)}), file=sys.stderr)
+        return 2
+    startup_ms = (time.perf_counter() - t0) * 1e3
+    if args.bench:
+        if len(args.images) != 1:
+            print("--bench takes exactly one image", file=sys.stderr)
+            return 64
+        print(json.dumps(bench(runner, Path(args.images[0]), args.bench, startup_ms)))
+        return 0
+    paths = list_images(Path(args.dir)) if args.dir else [Path(p) for p in args.images]
+    if not paths:
+        print("no images given", file=sys.stderr)
+        return 64
+    return judge_files(runner, paths, args.alpha, print)
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Argument parser for all subcommands."""
     parser = argparse.ArgumentParser(prog="gutteil", description=__doc__)
@@ -407,6 +501,39 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_own_split)
 
     register_distill(sub)
+
+    p = sub.add_parser("package", help="build a model package (ONNX, INT8, manifest) for VisA")
+    p.add_argument("--category", required=True)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--coreset-ratio", type=float, default=0.01)
+    p.add_argument("--image-size", type=int, default=256)
+    p.add_argument("--alphas", nargs="+", type=float, default=[0.01, 0.05])
+    p.add_argument("--no-int8", action="store_true", help="FP32 only")
+    p.add_argument("--device", default="auto", choices=["auto", "mps", "cpu"])
+    p.add_argument("--out", default=None, help="default: data/packages/<category>-s<seed>")
+    p.set_defaults(func=cmd_package)
+
+    p = sub.add_parser("exp008", help="C++ runner vs Python ONNX Runtime: parity, latency")
+    p.add_argument("--runner", default="edge/cpp/build/gutteil-runner")
+    p.add_argument("--categories", nargs="+", default=["pcb1", "macaroni2", "cashew"])
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--coreset-ratio", type=float, default=0.01)
+    p.add_argument("--image-size", type=int, default=256)
+    p.add_argument("--runs", type=int, default=100, help="bench calls per round")
+    p.add_argument("--rounds", type=int, default=3, help="alternating C++/Python bench rounds")
+    p.add_argument("--no-mlflow", action="store_true")
+    p.add_argument("--out", default=str(RESULTS / "EXP-008.json"))
+    p.set_defaults(func=cmd_exp008)
+
+    p = sub.add_parser("judge", help="Python reference runner for a package (gutteil-runner JSON)")
+    p.add_argument("--package", required=True)
+    p.add_argument("--alpha", type=float, required=True)
+    p.add_argument("--precision", default="fp32")
+    p.add_argument("--threads", type=int, default=0, help="0 = ONNX Runtime default")
+    p.add_argument("--dir", default=None, help="judge every PNG/JPEG in this directory")
+    p.add_argument("--bench", type=int, default=0, help="latency over this many runs, one image")
+    p.add_argument("images", nargs="*")
+    p.set_defaults(func=cmd_judge)
     return parser
 
 
