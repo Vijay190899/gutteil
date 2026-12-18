@@ -157,9 +157,13 @@ from a cluster bootstrap over test images (2,000 replicates). Code `0fe63ae`, da
 | 5 % | split conformal | **5.7 %** [4.4, 7.1] (962) | **24.5 %** [22.7, 26.5] (1,200) | **12 of 12** |
 | 5 % | calibration-conditional (PAC, δ = 10 %) | 3.4 % [2.3, 4.4] (962) | 31.6 % [29.5, 33.6] (1,200) | 12 of 12 |
 
-The gate, fixed in code before the results existed, passes a category when its calibration
-set is large enough for the method and no seed's good test parts contradict exchangeability
-with the calibration parts (exact Beta-Binomial tail test, p ≥ 0.01). Split conformal
+<p align="center"><img src="assets/results-gate.svg" alt="On the part-region pipeline 11 of 12 VisA categories pass the false-reject gate at alpha 1 % and all 12 at 5 %; pcb1 fails at 1 % because debris beside the board is scored; pooled false-reject rate 1.3 % and 5.7 %, escape rate 44 % and 25 %" width="100%"></p>
+
+The gate certifies only the false-reject guarantee; it says nothing about escapes (macaroni2
+passes with 98 % of its defects escaping at α = 1 %). Fixed in code before the results existed,
+it passes a category when its calibration set is large enough for the method and no seed's
+good test parts contradict exchangeability with the calibration parts (exact Beta-Binomial
+tail test, p ≥ 0.01). Split conformal
 guarantees the false-reject rate on average over calibration sets; PAC guarantees it for the
 calibration set at hand with 90 % probability, and pays 7 points of escapes for it at α = 5 %.
 

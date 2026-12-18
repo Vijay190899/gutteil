@@ -212,12 +212,13 @@ HERO_LAYOUT = {
 }
 GATE_LAYOUT = {
     "frr_x": 214,
-    "frr_w": 200,
-    "esc_x": 438,
-    "esc_w": 236,
-    "col_frr": 692,
-    "col_esc": 796,
-    "col_gate": 912,
+    "frr_w": 196,
+    "esc_x": 434,
+    "esc_w": 204,
+    "col_frr": 656,
+    "col_esc": 762,
+    "col_gate": WIDTH - PAD,  # right edge of the header; the mark sits under its centre
+    "gate_mark_inset": 37,
     "frr_tick_target": 5,
 }
 
@@ -259,7 +260,7 @@ def _rate_dot_plot(
         cv.text(col_frr, hy, f"FRR at 1{THIN}%", VALUE, color=INK_2)
         cv.text(col_esc, hy, f"escape at 1{THIN}%", VALUE, color=INK_2)
         if col_gate is not None:
-            cv.text(col_gate, hy, "gate", VALUE, color=INK_2, ha="center")
+            cv.text(col_gate, hy, f"gate at 1{THIN}%", VALUE, color=INK_2, ha="right")
         frr_hi = max(
             8.0,
             max(r[t]["frr"]["ci_high"] for r in rows for t in ("a01", "a05")) * 100,
@@ -314,7 +315,7 @@ def _rate_dot_plot(
                 )
             if col_gate is not None and row.get("gate"):
                 cv.text(
-                    col_gate,
+                    col_gate - layout["gate_mark_inset"],
                     y + 5,
                     row["gate"],
                     LABEL,
@@ -359,10 +360,10 @@ def gate_chart(results: Path, out: Path) -> None:
     f1, e1 = pooled["a01_marginal"]["frr_micro"], pooled["a01_marginal"]["escape_micro"]
     f5, e5 = pooled["a05_marginal"]["frr_micro"], pooled["a05_marginal"]["escape_micro"]
     subtitle = [
-        f"PatchCore on the part region + split-conformal threshold, {n} VisA categories × 3 "
-        f"seeds; {f1['n']} good, {e1['n']:,} defective.",
-        "Seed means; 95 % cluster-bootstrap CIs, hidden when narrower than the point. Gate: "
-        "✓ certified, ✗ not.",
+        f"PatchCore on the part region, {n} VisA categories × 3 seeds; 95 % CIs, hidden when "
+        "narrower than the point.",
+        f"Gate at 1{THIN}%: ✓ the false-reject guarantee is certified, ✗ it is not; the gate "
+        "says nothing about escapes.",
     ]
     legend = [
         LegendItem(f"α = 1{THIN}%", INK, "o", True),
@@ -425,7 +426,8 @@ def gate_chart(results: Path, out: Path) -> None:
         f"{n} VisA categories sorted by escape rate at alpha 1 %, then the pooled result. Left "
         "panel: false-reject rate with reference lines at 1 % and 5 %; right panel: escape "
         "rate; filled circles alpha 1 %, hollow squares alpha 5 %. Last column: per-category "
-        f"gate at alpha 1 %, {len(cert['a01'])} of {n} certified; at 5 %, "
+        "gate on the false-reject guarantee (not on escapes) at alpha 1 %, "
+        f"{len(cert['a01'])} of {n} certified; at 5 %, "
         f"{len(cert['a05'])} of {n}. Pooled: false-reject rate {pct(f1['estimate'])} % at "
         f"alpha 1 % and {pct(f5['estimate'])} % at 5 %; escape rate {pct(e1['estimate'])} % "
         f"and {pct(e5['estimate'])} %."

@@ -150,10 +150,13 @@ Fit/Kalibrier-Aufteilung; 95-%-Intervalle aus einem Cluster-Bootstrap über Test
 | 5 % | split-konform | **5,7 %** [4,4; 7,1] (962) | **24,5 %** [22,7; 26,5] (1.200) | **12 von 12** |
 | 5 % | kalibrierbedingt (PAC, δ = 10 %) | 3,4 % [2,3; 4,4] (962) | 31,6 % [29,5; 33,6] (1.200) | 12 von 12 |
 
-Die Prüfung, vor den Ergebnissen im Code festgelegt, lässt eine Kategorie bestehen, wenn ihr
-Kalibrierset für die Methode groß genug ist und die guten Testteile keines Seeds der
-Austauschbarkeit mit den Kalibrierteilen widersprechen (exakter Beta-Binomial-Randtest,
-p ≥ 0,01). Split-konform garantiert die Pseudoausschussrate im Mittel über Kalibriersets; PAC
+<p align="center"><img src="assets/results-gate.svg" alt="Mit Teilbereich bestehen 11 von 12 VisA-Kategorien die Prüfung des Pseudoausschusses bei 1 % und alle 12 bei 5 %; pcb1 scheitert bei 1 %, weil Schmutz neben der Platine bewertet wird" width="100%"></p>
+
+Die Prüfung bestätigt nur die Garantie für den Pseudoausschuss; über den Schlupf sagt sie
+nichts (macaroni2 besteht, obwohl bei α = 1 % 98 % der Fehler durchrutschen). Vor den
+Ergebnissen im Code festgelegt, lässt sie eine Kategorie bestehen, wenn ihr Kalibrierset für
+die Methode groß genug ist und die guten Testteile keines Seeds der Austauschbarkeit mit den
+Kalibrierteilen widersprechen (exakter Beta-Binomial-Randtest, p ≥ 0,01). Split-konform garantiert die Pseudoausschussrate im Mittel über Kalibriersets; PAC
 garantiert sie für das vorliegende Kalibrierset mit 90 % Wahrscheinlichkeit und zahlt dafür bei
 α = 5 % sieben Punkte Schlupf.
 
