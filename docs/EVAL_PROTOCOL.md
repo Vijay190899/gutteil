@@ -92,8 +92,9 @@ Resulting sizes (identical for all seeds):
   brute-force per-threshold implementation (`tests/test_metrics.py`).
 
 Pixel metrics are computed at the model's working resolution (256 × 256), not at VisA's native
-resolution (about 1,500 × 1,000). This is cheaper and common, but it smooths small defects; it
-is one reason published numbers can differ.
+resolution (about 1,500 × 1,000). This is cheaper and common. EXP-003 measured what it changes:
+AU-PRO at native resolution differs by −1.4 to +2.5 points on three categories
+([EXP-003](experiments/EXP-003-aupro-resolution.md); `gutteil exp003` reproduces it).
 
 ## 6. Aggregation and uncertainty
 
