@@ -80,6 +80,28 @@ def tail_p_value(good_rejected: int, n_good: int, n_cal: int, rank: int) -> floa
     return float(stats.betabinom.sf(good_rejected - 1, n_good, n_cal - rank + 1, rank))
 
 
+def min_flagged(n_good: int, n_cal: int, rank: int, p_floor: float = 0.01) -> int | None:
+    """Fewest good test parts above the threshold that the tail test flags (p < ``p_floor``)."""
+    for x in range(1, n_good + 1):
+        if tail_p_value(x, n_good, n_cal, rank) < p_floor:
+            return x
+    return None
+
+
+def flag_probability(
+    true_frr: float, n_good: int, n_cal: int, rank: int, p_floor: float = 0.01
+) -> float:
+    """Chance that one seed is flagged if good parts are rejected at ``true_frr``.
+
+    Treats the number of rejected good test parts as Binomial(n_good, true_frr): the power of
+    the gate against a category whose real false-reject rate is ``true_frr``.
+    """
+    x = min_flagged(n_good, n_cal, rank, p_floor)
+    if x is None:
+        return 0.0
+    return float(stats.binom.sf(x - 1, n_good, true_frr))
+
+
 def _threshold(cal: FloatArray, alpha: float, method: Method, delta: float) -> ConformalThreshold:
     if method == "marginal":
         return split_conformal_threshold(cal, alpha)

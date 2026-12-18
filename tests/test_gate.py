@@ -49,3 +49,17 @@ def test_too_few_calibration_images() -> None:
     assert ok.method == "pac"
     with pytest.raises(ValueError, match="per seed"):
         gate_category("x", [_draw(rng, 10)], [], [0], 0.05)
+
+
+def test_min_flagged_and_power() -> None:
+    from gutteil.gate import flag_probability, min_flagged
+
+    # 100 good test parts against the maximum of 181 calibration parts (alpha = 1 %).
+    x = min_flagged(100, 181, 181)
+    assert x == 5
+    assert tail_p_value(x, 100, 181, 181) < 0.01 <= tail_p_value(x - 1, 100, 181, 181)
+    assert flag_probability(0.0, 100, 181, 181) == 0.0
+    low, high = flag_probability(0.02, 100, 181, 181), flag_probability(0.03, 100, 181, 181)
+    assert 0.0 < low < high < 1.0
+    assert min_flagged(1, 1000, 10) is None  # one test part can never be flagged here
+    assert flag_probability(0.5, 1, 1000, 10) == 0.0

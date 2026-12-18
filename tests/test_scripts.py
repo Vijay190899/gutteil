@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from gutteil.features import PatchEmbedder
@@ -93,3 +94,30 @@ def test_derived_results_files(results: Path, tmp_path: Path) -> None:
     tr = json.loads((tmp_path / "t.json").read_text())
     assert [c["role"] for c in tr["categories"]] == ["best", "median", "worst"]
     assert tr["categories"][0]["curve"]["frr"][0] == 1.0  # threshold below every score
+
+
+def _board(pins: str) -> np.ndarray:
+    """A 256 px pcb1-like image: grey background, blue board, light pins above or below."""
+    img = np.full((256, 256, 3), 60, dtype=np.uint8)
+    img[80:180, 40:210] = (20, 110, 200)
+    rows = slice(55, 78) if pins == "up" else slice(182, 205)
+    for c in (110, 120, 130, 140):
+        img[rows, c : c + 3] = 200
+    return img
+
+
+def test_pcb1_board_orientation() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "pcb1_diagnosis", ROOT / "scripts" / "pcb1_diagnosis.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.board_orientation(_board("up")) == "up"
+    assert mod.board_orientation(_board("down")) == "down"
+    assert mod.board_orientation(np.rot90(_board("up"), 2).copy()) == "down"
+    with pytest.raises(ValueError, match="no blue board"):
+        mod.board_orientation(np.full((256, 256, 3), 60, dtype=np.uint8))

@@ -28,7 +28,7 @@ from scipy import stats
 from gutteil.bootstrap import pooled_rate_interval, rate_interval
 from gutteil.calibration import alpha_tag, pac_threshold, split_conformal_threshold
 from gutteil.errors import InsufficientCalibrationError
-from gutteil.gate import gate_category
+from gutteil.gate import flag_probability, gate_category, min_flagged
 from gutteil.tracking import derived_meta, write_json
 
 ALPHAS = (0.01, 0.05)
@@ -66,6 +66,17 @@ def evaluate(data: dict[str, Any], alpha: float, method: str, delta: float) -> d
         delta=delta,  # type: ignore[arg-type]
     )
     out: dict[str, Any] = {"verdict": verdict.to_dict()}
+    if verdict.seeds:
+        s0 = verdict.seeds[0]
+        out["power"] = {
+            "min_flagged": min_flagged(s0.n_good, s0.n_cal, s0.rank),
+            **{
+                f"flag_probability_at_{m}x_alpha": flag_probability(
+                    m * alpha, s0.n_good, s0.n_cal, s0.rank
+                )
+                for m in (2, 3)
+            },
+        }
     try:
         thr = np.array(
             [

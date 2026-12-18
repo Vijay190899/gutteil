@@ -123,5 +123,7 @@ def test_gate_report_script(roi_run: tuple[dict, Path], tmp_path: Path) -> None:
     entry = report["categories"]["candle"]
     assert "not certifiable" in entry["a01_pac"]["verdict"]["reason"]  # 100 < 230
     assert "frr" in entry["a05_marginal"]
+    assert entry["a05_marginal"]["power"]["min_flagged"] >= 1
+    assert "power" not in entry["a01_pac"]  # not certifiable: no threshold, no power
     assert report["meta"]["experiment"] == "EXP-005"
     assert "brightness" in report["diagnosis"]["candle"]
