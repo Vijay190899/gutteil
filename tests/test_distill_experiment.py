@@ -22,43 +22,50 @@ from gutteil.paired import (
     paired_auroc_difference,
     paired_rate_difference,
 )
+from gutteil.roi_eval import run_roi_experiment
 from gutteil.runner import run_evaluation
 from tests.conftest import SyntheticVisa, TinyTrunk, make_synthetic_visa
-from tests.distill_helpers import STUDENT_SIZE, tiny_cache, tiny_student_config, tiny_teacher
+from tests.distill_helpers import tiny_cache, tiny_student_config, tiny_teacher
 
 SEEDS = (0, 1)
-ALPHAS = (0.05, 0.1)  # 20 calibration images cannot certify 1 %
+SIZE = 64  # 8 x 8 grid at stride 8
+TEACHER = 112  # 8 x 8 patches of 14 px
 
 
 @pytest.fixture(scope="module")
 def pipeline(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
-    """Synthetic data, a PatchCore baseline run, two tiny students and their evaluation."""
+    """Synthetic data, PatchCore baselines (EXP-001 and EXP-004 formats), two tiny students."""
     root = tmp_path_factory.mktemp("exp009")
+    # 100 calibration images certify alpha = 1 %, as in the real run.
     visa: SyntheticVisa = make_synthetic_visa(
-        root / "visa", n_train=60, n_test_good=12, n_test_bad=12, seed=11
+        root / "visa", n_train=130, n_test_good=12, n_test_bad=12, seed=11
     )
     samples = read_split_csv(visa.csv)
-    tiny_cache(visa, root / "cache")
+    tiny_cache(visa, root / "cache", SIZE, TEACHER)
+    common: dict[str, Any] = {
+        "categories": ("candle",),
+        "seeds": SEEDS,
+        "image_size": SIZE,
+        "device_name": "cpu",
+        "tracking": False,
+        "data_root": visa.root,
+        "split_csv": visa.csv,
+        "data_fingerprint": {"combined": "synthetic"},
+        "command": "pytest",
+        "n_boot": 50,
+        "cache_dir": None,
+        "embedder": PatchEmbedder(TinyTrunk()),
+    }
     baseline = run_evaluation(
         experiment="EXP-BASE",
-        categories=("candle",),
-        seeds=SEEDS,
         coreset_ratio=0.1,
-        image_size=STUDENT_SIZE,
-        device_name="cpu",
-        tracking=False,
         out_json=root / "EXP-001.json",
         scores_csv=root / "base_scores.csv",
         figures_dir=root / "fig",
-        data_root=visa.root,
-        split_csv=visa.csv,
-        data_fingerprint={"combined": "synthetic"},
-        command="pytest",
-        n_boot=50,
-        cache_dir=None,
-        embedder=PatchEmbedder(TinyTrunk()),
-        min_cal=20,
-        alphas=ALPHAS,
+        **common,
+    )
+    roi_baseline = run_roi_experiment(
+        out_json=root / "EXP-004.json", scores_csv=root / "EXP-004" / "scores.csv", **common
     )
     for seed in SEEDS:
         cfg = TrainConfig(
@@ -68,41 +75,49 @@ def pipeline(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
             seed=seed,
             epochs=2,
             batch_size=4,
-            min_cal=20,
             student=tiny_student_config(),
         )
         summary = train_student(cfg, samples, device=torch.device("cpu"))
         (root / "students" / f"train-seed{seed}.json").write_text(json.dumps(summary))
+    kw: dict[str, Any] = {
+        "experiment": "EXP-TEST",
+        "categories": ("candle",),
+        "seeds": SEEDS,
+        "students_dir": root / "students",
+        "teacher_dir": root / "unused",
+        "cache_dir": root / "cache",
+        "data_root": visa.root,
+        "split_csv": visa.csv,
+        "baseline_json": root / "EXP-001.json",
+        "baseline_scores": root / "base_scores.csv",
+        "work_dir": root / "work",
+        "data_fingerprint": {"combined": "synthetic"},
+        "command": "pytest",
+        "device_name": "cpu",
+        "n_boot": 50,
+        "teacher_knn_seeds": (0,),
+        "samples": samples,
+        "teacher": tiny_teacher(),
+        "image_size": SIZE,
+        "teacher_size": TEACHER,
+    }
     payload = exp.run_distill_evaluation(
-        experiment="EXP-TEST",
-        categories=("candle",),
-        seeds=SEEDS,
-        students_dir=root / "students",
-        teacher_dir=root / "unused",
-        cache_dir=root / "cache",
-        data_root=visa.root,
-        split_csv=visa.csv,
-        baseline_json=root / "EXP-001.json",
-        baseline_scores=root / "base_scores.csv",
         out_json=root / "EXP-009.json",
         scores_csv=root / "EXP-009" / "scores.csv",
-        work_dir=root / "work",
-        data_fingerprint={"combined": "synthetic"},
-        command="pytest",
-        device_name="cpu",
         tracking=True,
         tracking_uri=f"sqlite:///{root / 'mlflow.db'}",
-        n_boot=50,
-        teacher_knn_seeds=(0,),
-        samples=samples,
-        teacher=tiny_teacher(),
-        min_cal=20,
-        image_size=STUDENT_SIZE,
-        teacher_size=56,
-        alphas=ALPHAS,
-        gate_alpha=ALPHAS[0],
+        roi_baseline_json=root / "EXP-004.json",
+        roi_baseline_scores=root / "EXP-004" / "scores.csv",
+        **kw,
     )
-    return {"root": root, "visa": visa, "payload": payload, "baseline": baseline}
+    return {
+        "root": root,
+        "visa": visa,
+        "payload": payload,
+        "baseline": baseline,
+        "roi_baseline": roi_baseline,
+        "kw": kw,
+    }
 
 
 def test_results_file_has_every_variant_and_the_baseline(pipeline: dict[str, Any]) -> None:
@@ -111,10 +126,14 @@ def test_results_file_has_every_variant_and_the_baseline(pipeline: dict[str, Any
     assert on_disk["meta"]["experiment"] == "EXP-TEST"
     assert set(payload["variants"]) == {
         "student_knn",
+        "student_knn_roi",
         "student_teacher_gap",
         "teacher_knn",
         "patchcore_exp001",
+        "patchcore_roi_exp004",
     }
+    assert payload["config"]["primary_variant"] == "student_knn_roi"
+    assert 0 < payload["roi_coverage"]["candle"][0] <= 1
     assert payload["variants"]["student_knn"]["seeds"] == [0, 1]
     assert payload["variants"]["teacher_knn"]["seeds"] == [0]
     cat = payload["variants"]["student_knn"]["categories"][0]
@@ -125,10 +144,16 @@ def test_results_file_has_every_variant_and_the_baseline(pipeline: dict[str, Any
     assert payload["per_seed"]["student_knn"][0]["mlflow_run_id"]
 
 
-def test_baseline_is_rebuilt_from_scores(pipeline: dict[str, Any]) -> None:
+def test_baselines_are_rebuilt_from_scores(pipeline: dict[str, Any]) -> None:
+    rebuilt = pipeline["payload"]["variants"]["patchcore_roi_exp004"]["overall"]
+    original = pipeline["roi_baseline"]["overall"]["roi"]
+    for tag in ("alpha_a01", "alpha_a05"):
+        assert rebuilt[tag]["escape_micro"]["estimate"] == pytest.approx(
+            original[tag]["escape_micro"]["estimate"]
+        )
     rebuilt = pipeline["payload"]["variants"]["patchcore_exp001"]["overall"]
     original = pipeline["baseline"]["overall"]
-    for tag in ("alpha_a05", "alpha_a10"):
+    for tag in ("alpha_a01", "alpha_a05"):
         assert rebuilt[tag]["frr_micro"]["estimate"] == pytest.approx(
             original[tag]["frr_micro"]["estimate"]
         )
@@ -140,9 +165,9 @@ def test_baseline_is_rebuilt_from_scores(pipeline: dict[str, Any]) -> None:
 def test_paired_differences_match_the_two_summaries(pipeline: dict[str, Any]) -> None:
     payload = pipeline["payload"]
     paired = payload["paired_vs_patchcore"]["student_knn"]
-    s = payload["variants"]["student_knn"]["overall"]["alpha_a10"]
-    b = payload["variants"]["patchcore_exp001"]["overall"]["alpha_a10"]
-    diff = paired["alpha_a10"]["escape_diff_micro"]
+    s = payload["variants"]["student_knn"]["overall"]["alpha_a05"]
+    b = payload["variants"]["patchcore_exp001"]["overall"]["alpha_a05"]
+    diff = paired["alpha_a05"]["escape_diff_micro"]
     expected = s["escape_micro"]["estimate"] - b["escape_micro"]["estimate"]
     assert diff["estimate"] == pytest.approx(expected)
     assert diff["ci_low"] <= diff["estimate"] <= diff["ci_high"]
@@ -150,13 +175,23 @@ def test_paired_differences_match_the_two_summaries(pipeline: dict[str, Any]) ->
     assert auc["diff"]["estimate"] == pytest.approx(auc["variant"] - auc["baseline"])
     # The teacher-kNN reference is paired with the baseline's seed 0 only.
     assert payload["paired_vs_patchcore"]["teacher_knn"]["baseline_seeds"] == [0]
+    # ROI against ROI, no ROI against no ROI.
+    assert payload["paired_vs_patchcore"]["student_knn_roi"]["baseline"] == "patchcore_roi_exp004"
+    assert paired["baseline"] == "patchcore_exp001"
+    assert "ROI" in payload["gate"]["comparison"]
+    assert "no ROI" in payload["gate_no_roi"]["comparison"]
 
 
 def test_scores_csv_and_resume(pipeline: dict[str, Any]) -> None:
     root = pipeline["root"]
     with (root / "EXP-009" / "scores.csv").open() as handle:
         rows = list(csv.DictReader(handle))
-    assert {r["variant"] for r in rows} == {"student_knn", "student_teacher_gap", "teacher_knn"}
+    assert {r["variant"] for r in rows} == {
+        "student_knn",
+        "student_knn_roi",
+        "student_teacher_gap",
+        "teacher_knn",
+    }
     # Every finished (variant, category, seed) is checkpointed for a resumed run.
     assert len(list((root / "work").glob("*.json"))) == 5
 
@@ -223,10 +258,8 @@ def test_latency_end_to_end(pipeline: dict[str, Any], tmp_path: Path) -> None:
         samples=read_split_csv(visa.csv),
         patchcore_embedder=PatchEmbedder(TinyTrunk()),
         teacher=tiny_teacher(),
-        image_size=STUDENT_SIZE,
-        teacher_size=56,
-        min_cal=20,
-        alphas=ALPHAS,
+        image_size=SIZE,
+        teacher_size=TEACHER,
     )
     assert set(payload["graphs"]) == {"student-0.1", "patchcore-0.1"}
     for graph in payload["graphs"].values():
@@ -238,7 +271,6 @@ def test_latency_end_to_end(pipeline: dict[str, Any], tmp_path: Path) -> None:
         pipeline["payload"]["variants"]["student_knn"]["overall"],
         pipeline["baseline"]["overall"],
         payload,
-        alpha=ALPHAS[0],
     )
     assert gate["checks"]["latency"]["coreset_ratio"] == 0.1
     assert json.loads(out.read_text())["meta"]["experiment"] == "EXP-009"
@@ -339,7 +371,21 @@ def test_tables_script(pipeline: dict[str, Any], tmp_path: Path) -> None:
         text=True,
         check=True,
     ).stdout
-    assert "Stage-1 gate at α = 5 %" in out
+    assert "Stage-1 gate at α = 1 %" in out
     assert "| candle |" in out
-    assert "Student, kNN (primary)" in out
-    assert "DINOv2 teacher, kNN" in out
+    assert "Student + ROI, kNN (primary)" in out
+    assert "PatchCore WRN-50 + ROI (EXP-004)" in out
+    assert "DINOv2 teacher, kNN, no ROI" in out
+
+
+def test_without_roi_baseline_the_primary_is_plain_knn(pipeline: dict[str, Any]) -> None:
+    root = pipeline["root"]
+    payload = exp.run_distill_evaluation(
+        out_json=root / "no-roi.json",
+        scores_csv=root / "no-roi.csv",
+        tracking=False,
+        **pipeline["kw"],
+    )  # every outcome resumes from the checkpoints of the first run
+    assert payload["config"]["primary_variant"] == "student_knn"
+    assert "student_knn_roi" not in payload["variants"]
+    assert payload["gate"] == payload["gate_no_roi"]

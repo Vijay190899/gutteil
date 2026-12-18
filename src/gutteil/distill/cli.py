@@ -170,6 +170,8 @@ def cmd_exp009(args: argparse.Namespace) -> int:
         coreset_ratio=args.coreset_ratio,
         teacher_knn_seeds=tuple(args.teacher_knn_seeds),
         latency_json=Path(args.latency) if args.latency else None,
+        roi_baseline_json=None if args.no_roi else Path(args.roi_baseline),
+        roi_baseline_scores=None if args.no_roi else Path(args.roi_baseline_scores),
     )
     return 0
 
@@ -240,6 +242,9 @@ def register(sub: Any) -> None:
     p.add_argument("--cache-dir", default=str(CACHE_DIR))
     p.add_argument("--baseline", default=str(RESULTS / "EXP-001.json"))
     p.add_argument("--baseline-scores", default=str(RESULTS / "EXP-001" / "scores.csv"))
+    p.add_argument("--roi-baseline", default=str(RESULTS / "EXP-004.json"))
+    p.add_argument("--roi-baseline-scores", default=str(RESULTS / "EXP-004" / "scores.csv"))
+    p.add_argument("--no-roi", action="store_true", help="skip the part-region ROI pair (EXP-004)")
     p.add_argument("--experiment", default="EXP-009")
     p.add_argument("--out", default=str(RESULTS / "EXP-009.json"))
     p.add_argument("--scores-csv", default=str(RESULTS / "EXP-009" / "scores.csv"))

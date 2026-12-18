@@ -41,7 +41,12 @@ def tiny_student_config() -> StudentConfig:
     )
 
 
-def tiny_cache(visa: SyntheticVisa, cache_dir: Path) -> dict[str, CategoryCache]:
+def tiny_cache(
+    visa: SyntheticVisa,
+    cache_dir: Path,
+    image_size: int = STUDENT_SIZE,
+    teacher_size: int = TEACHER_SIZE,
+) -> dict[str, CategoryCache]:
     """Cache of the synthetic dataset's train-good images, encoded by the tiny teacher."""
     samples = read_split_csv(visa.csv)
     return build_cache(
@@ -51,8 +56,8 @@ def tiny_cache(visa: SyntheticVisa, cache_dir: Path) -> dict[str, CategoryCache]
         cache_dir=cache_dir,
         teacher=tiny_teacher(),
         device=torch.device("cpu"),
-        image_size=STUDENT_SIZE,
-        teacher_size=TEACHER_SIZE,
+        image_size=image_size,
+        teacher_size=teacher_size,
         teacher_id="tiny-random",
         data_fingerprint="synthetic",
         batch_size=8,

@@ -1,10 +1,13 @@
 """EXP-009: the distilled student, scored and calibrated exactly like the PatchCore baseline.
 
 For every seed the student trained on that seed's fit images replaces WideResNet-50 as the
-patch embedder; everything after the embedder is EXP-001's code (``evaluate_category``):
-the same fit / calibration / test images, a 10 % greedy coreset of the fit images' student
-features, nearest-neighbour image scores, split-conformal thresholds at alpha = 1 % and 5 %,
-and the same metrics. This is the primary score (``student_knn``).
+patch embedder; everything after the embedder is the PatchCore code of EXP-001 and EXP-004
+(``gutteil.roi_eval.evaluate_category_roi``): the same fit / calibration / test images, a 10 %
+greedy coreset of the fit images' student features, nearest-neighbour patch scores, and from
+the same memory bank two variants, without and with the part-region ROI (adopted in EXP-004,
+ADR-0021), each with its own split-conformal thresholds at alpha = 1 % and 5 %. The primary
+score is ``student_knn_roi``, compared with PatchCore + ROI (EXP-004); ``student_knn`` is
+compared with EXP-001.
 
 Two secondary scores are computed on the same images, for the anomaly-score decision:
 
@@ -49,9 +52,7 @@ from gutteil.distill.teacher import TEACHER_ID, TEACHER_IMAGE_SIZE, DinoTeacher
 from gutteil.distill.train import load_student, resolve_device
 from gutteil.evaluate import (
     CategoryOutcome,
-    EvalConfig,
     SeedOutcome,
-    evaluate_category,
     load_catalogue,
     score_store,
     seed_metrics,  # the metric bundle of EXP-001, reused so the definitions are identical
@@ -61,13 +62,22 @@ from gutteil.evaluate import (
 from gutteil.logs import current_run_id, get_logger
 from gutteil.paired import paired_auroc_difference, paired_rate_difference
 from gutteil.patchcore import PatchCoreConfig, PatchCoreScorer, build_memory_bank, gaussian_kernel1d
+from gutteil.roi import DEFAULT_ROI
+from gutteil.roi_eval import evaluate_category_roi
 from gutteil.runner import outcome_from_dict, outcome_to_dict, per_seed_records
 from gutteil.tracking import Tracker, git_sha, run_metadata, write_json
 
 log = get_logger(__name__)
 
 FloatArray = npt.NDArray[np.float32]
-PRIMARY = "student_knn"
+PRIMARY = "student_knn_roi"  # with the part-region ROI adopted in EXP-004 (ADR-0021)
+PRIMARY_NO_ROI = "student_knn"
+BASELINE_FOR = {
+    "student_knn": "patchcore_exp001",
+    "student_knn_roi": "patchcore_roi_exp004",
+    "student_teacher_gap": "patchcore_exp001",
+    "teacher_knn": "patchcore_exp001",
+}
 ALPHAS = (0.01, 0.05)
 GATE_ALPHA = 0.01
 
@@ -217,6 +227,51 @@ def _checkpointed(path: Path, compute: Any, *args: Any, **kwargs: Any) -> Catego
     return outcome
 
 
+def _student_knn(
+    path: Path,
+    category: str,
+    catalogue: Sequence[Sample],
+    seed: int,
+    pc: PatchCoreConfig,
+    alphas: Sequence[float],
+    data_root: Path,
+    min_cal: int,
+    model: torch.nn.Module,
+    device: torch.device,
+    tracker: Tracker,
+    tags: Mapping[str, str],
+) -> tuple[dict[str, CategoryOutcome], float]:
+    """kNN on student features without and with the part-region ROI, from one memory bank.
+
+    EXP-004's evaluator with the student as the embedder: the ROI comes from this seed's fit
+    images (``gutteil.roi``, the pre-registered settings) and multiplies the patch scores; each
+    variant gets its own conformal thresholds. Returns the outcomes and the ROI's image share.
+    """
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        log.info("outcome_resumed", extra={"path": path.name})
+        return {v: outcome_from_dict(raw[v]) for v in ("base", "roi")}, raw["roi_coverage"]
+    res = evaluate_category_roi(
+        category,
+        catalogue,
+        seeds=(seed,),
+        pc=pc,
+        roi_cfg=DEFAULT_ROI,
+        alphas=alphas,
+        data_root=data_root,
+        min_cal=min_cal,
+        embedder=model,
+        device=device,
+        tracker=tracker,
+        tags=tags,
+    )
+    coverage = float(res.roi_coverage[0])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = {v: outcome_to_dict(res.outcomes[v]) for v in ("base", "roi")}
+    path.write_text(json.dumps({**raw, "roi_coverage": coverage}), encoding="utf-8")
+    return dict(res.outcomes), coverage
+
+
 @dataclass
 class _CategoryData:
     """Images, masks and teacher features of one category, shared by seeds and variants."""
@@ -345,20 +400,25 @@ def baseline_outcomes(
     categories: Sequence[str],
     seeds: Sequence[int],
     alphas: Sequence[float] = ALPHAS,
+    variant: str | None = None,
 ) -> dict[str, CategoryOutcome]:
-    """EXP-001 outcomes for ``seeds``, rebuilt from its per-image scores.
+    """PatchCore outcomes for ``seeds``, rebuilt from a committed run's per-image scores.
 
+    ``variant`` is ``None`` for EXP-001's format (one ``score`` column) or the name of one of
+    EXP-004's variants (``"base"`` or ``"roi"``; columns ``score_base`` and ``score_roi``).
     Thresholds are recomputed from the stored calibration scores and must equal the ones the
     run recorded; the literature metrics come from the results file.
     """
     meta = json.loads(baseline_json.read_text(encoding="utf-8"))
+    run = meta["meta"]["experiment"]
     per_seed = {(r["category"], r["seed"]): r for r in meta["per_seed"]}
     cats = {m["category"]: m for m in meta["categories"]}
+    column = "score" if variant is None else f"score_{variant}"
     rows: dict[tuple[str, int, str], list[tuple[str, int, float]]] = {}
     with scores_csv.open(newline="", encoding="utf-8") as handle:
         for r in csv.DictReader(handle):
             key = (r["category"], int(r["seed"]), r["set"])
-            rows.setdefault(key, []).append((r["image"], int(r["label"]), float(r["score"])))
+            rows.setdefault(key, []).append((r["image"], int(r["label"]), float(r[column])))
     out: dict[str, CategoryOutcome] = {}
     for c in categories:
         seed_outcomes = []
@@ -369,19 +429,19 @@ def baseline_outcomes(
             test = rows[(c, s, "test")]
             cal_scores = np.array([x[2] for x in cal], dtype=np.float32)
             thresholds = _thresholds(cal_scores, alphas)
-            recorded = per_seed[(c, s)]["thresholds"]
+            rec = per_seed[(c, s)] if variant is None else per_seed[(c, s)][variant]
             for a, th in thresholds.items():
-                if abs(th.threshold - recorded[str(a)]["threshold"]) > 1e-5:
-                    raise ValueError(f"{c} seed {s}: recomputed EXP-001 threshold differs")
+                if abs(th.threshold - rec["thresholds"][str(a)]["threshold"]) > 1e-5:
+                    raise ValueError(f"{c} seed {s}: recomputed {run} threshold differs")
             if test_keys and [x[0] for x in test] != test_keys:
-                raise ValueError(f"{c}: EXP-001 test order differs between seeds")
+                raise ValueError(f"{c}: {run} test order differs between seeds")
             test_keys = [x[0] for x in test]
             labels = np.array([x[1] for x in test], dtype=np.int64)
-            m = dict(per_seed[(c, s)]["metrics"])
+            m = dict(rec["metrics"])
             seed_outcomes.append(
                 SeedOutcome(
                     seed=s,
-                    bank_size=int(per_seed[(c, s)]["bank_size"]),
+                    bank_size=int(m["bank_size"]),
                     cal_keys=[x[0] for x in cal],
                     cal_scores=cal_scores,
                     test_scores=np.array([x[2] for x in test], dtype=np.float32),
@@ -391,7 +451,7 @@ def baseline_outcomes(
                     timings_s={},
                 )
             )
-        info = cats[c]
+        info = cats[c] if variant is None else cats[c][variant]
         out[c] = CategoryOutcome(
             category=c,
             n_train_good=info["n_train_good"],
@@ -569,8 +629,15 @@ def run_distill_evaluation(
     min_cal: int = DEFAULT_MIN_CAL,
     alphas: Sequence[float] = ALPHAS,
     gate_alpha: float = GATE_ALPHA,
+    roi_baseline_json: Path | None = None,
+    roi_baseline_scores: Path | None = None,
 ) -> dict[str, Any]:
-    """Run EXP-009 (or EXP-010 on other hardware) and write its results file."""
+    """Run EXP-009 (or EXP-010 on other hardware) and write its results file.
+
+    With ``roi_baseline_*`` (EXP-004's results and per-image scores) the headline pair is
+    student + ROI against PatchCore + ROI; the pair without the ROI is reported as well.
+    """
+    use_roi = roi_baseline_json is not None and roi_baseline_scores is not None
     start = time.perf_counter()
     code_version = git_sha()
     catalogue = list(samples) if samples is not None else load_catalogue(split_csv)
@@ -592,9 +659,11 @@ def run_distill_evaluation(
     pc = PatchCoreConfig(image_size=image_size, coreset_ratio=coreset_ratio)
     variants: dict[str, dict[str, list[CategoryOutcome]]] = {
         "student_knn": {},
+        "student_knn_roi": {},
         "student_teacher_gap": {},
         "teacher_knn": {},
     }
+    roi_coverage: dict[str, list[float]] = {}
     for category in categories:
         cache = open_category(cache_dir, category)
         split0 = make_split(catalogue, category, seeds[0], min_cal=min_cal)
@@ -619,31 +688,24 @@ def run_distill_evaluation(
             st = students[seed]
             split = make_split(catalogue, category, seed, min_cal=min_cal)
             key = _run_hash({"student": st.checkpoint_sha256, "coreset": coreset_ratio, "data": fp})
-            cfg = EvalConfig(
-                data_root=data_root,
-                split_csv=split_csv,
-                categories=(category,),
-                seeds=(seed,),
-                patchcore=pc,
-                n_boot=n_boot,
-                figures_dir=None,
-                min_cal=min_cal,
-                alphas=tuple(alphas),
-            )
             model = st.model.to(device).eval()
-            variants["student_knn"].setdefault(category, []).append(
-                _checkpointed(
-                    work_dir / f"student_knn-{category}-seed{seed}-{key}.json",
-                    evaluate_category,
-                    cfg,
-                    category,
-                    catalogue,
-                    model,
-                    device,
-                    tracker,
-                    tags,
-                )
+            knn, coverage = _student_knn(
+                work_dir / f"student_knn-{category}-seed{seed}-{key}.json",
+                category,
+                catalogue,
+                seed,
+                pc,
+                alphas,
+                data_root,
+                min_cal,
+                model,
+                device,
+                tracker,
+                tags,
             )
+            variants["student_knn"].setdefault(category, []).append(knn["base"])
+            variants["student_knn_roi"].setdefault(category, []).append(knn["roi"])
+            roi_coverage.setdefault(category, []).append(coverage)
             variants["student_teacher_gap"].setdefault(category, []).append(
                 _checkpointed(
                     work_dir / f"gap-{category}-seed{seed}-{key}.json",
@@ -682,10 +744,22 @@ def run_distill_evaluation(
         for name, by_cat in variants.items()
         if by_cat
     }
-    baseline = baseline_outcomes(baseline_json, baseline_scores, categories, seeds, alphas)
+    baselines = {
+        "patchcore_exp001": baseline_outcomes(
+            baseline_json, baseline_scores, categories, seeds, alphas
+        )
+    }
     exp001 = json.loads(baseline_json.read_text(encoding="utf-8"))
+    exp004: dict[str, Any] = {}
+    if roi_baseline_json is not None and roi_baseline_scores is not None:
+        baselines["patchcore_roi_exp004"] = baseline_outcomes(
+            roi_baseline_json, roi_baseline_scores, categories, seeds, alphas, variant="roi"
+        )
+        exp004 = json.loads(roi_baseline_json.read_text(encoding="utf-8"))
+    else:
+        merged.pop("student_knn_roi", None)
     results: dict[str, Any] = {}
-    for name, by_cat in {**merged, "patchcore_exp001": baseline}.items():
+    for name, by_cat in {**merged, **baselines}.items():
         outs = [by_cat[c] for c in categories]
         results[name] = {
             "seeds": sorted({s.seed for co in outs for s in co.seeds}),
@@ -693,7 +767,10 @@ def run_distill_evaluation(
             "overall": summarise_overall(outs, alphas, n_boot),
         }
     paired = {
-        name: compare_with_baseline(by_cat, baseline, n_boot, alphas)
+        name: {
+            "baseline": BASELINE_FOR[name],
+            **compare_with_baseline(by_cat, baselines[BASELINE_FOR[name]], n_boot, alphas),
+        }
         for name, by_cat in merged.items()
     }
     latency = (
@@ -701,7 +778,17 @@ def run_distill_evaluation(
         if latency_json is not None and latency_json.exists()
         else None
     )
-    gate = stage1_gate(results[PRIMARY]["overall"], exp001["overall"], latency, gate_alpha)
+    gate_no_roi = stage1_gate(
+        results[PRIMARY_NO_ROI]["overall"], exp001["overall"], latency, gate_alpha
+    )
+    gate_no_roi["comparison"] = "student kNN vs EXP-001 (no ROI), as first pre-registered"
+    if use_roi:
+        gate = stage1_gate(
+            results[PRIMARY]["overall"], exp004["overall"]["roi"], latency, gate_alpha
+        )
+        gate["comparison"] = "student kNN + ROI vs EXP-004 PatchCore + ROI (amended headline)"
+    else:
+        gate = gate_no_roi
     write_variant_scores(
         scores_csv, {name: [by_cat[c] for c in categories] for name, by_cat in merged.items()}
     )
@@ -716,7 +803,13 @@ def run_distill_evaluation(
             code_version=code_version,
         ),
         "config": {
-            "primary_variant": PRIMARY,
+            "primary_variant": PRIMARY if use_roi else PRIMARY_NO_ROI,
+            "roi": DEFAULT_ROI.to_dict() if use_roi else None,
+            "roi_baseline": (
+                {"results": str(roi_baseline_json), "scores": str(roi_baseline_scores)}
+                if use_roi
+                else None
+            ),
             "teacher": TEACHER_ID,
             "teacher_image_size": teacher_size,
             "student_image_size": image_size,
@@ -739,6 +832,8 @@ def run_distill_evaluation(
         "variants": results,
         "paired_vs_patchcore": paired,
         "gate": gate,
+        "gate_no_roi": gate_no_roi,
+        "roi_coverage": roi_coverage,
         "latency_results": str(latency_json) if latency is not None else None,
         "per_seed": {
             name: per_seed_records(list(by_cat.values())) for name, by_cat in merged.items()

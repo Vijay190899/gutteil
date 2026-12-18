@@ -1,7 +1,8 @@
 """EXP-009 latency: the student graph against the PatchCore graph, same machine, same session.
 
 Both graphs are built the same way (``PatchCoreModel``: embedder -> nearest-neighbour distances
-to a coreset memory bank stored in the graph -> score and map), from the same fit images of
+to a coreset memory bank stored in the graph -> part-region ROI mask (EXP-004) -> score and
+map), from the same fit images of
 the same category and seed, at the same bank ratios; only the embedder differs (the trained
 student, 384-d features, or WideResNet-50, 1,024-d). Each graph is exported to ONNX (FP32) and
 statically quantised (INT8 convolutions, calibrated on 64 fit images, as in EXP-002), timed at
@@ -49,6 +50,7 @@ from gutteil.evaluate import embed_samples, load_catalogue
 from gutteil.features import PatchEmbedder, WideResNetTrunk
 from gutteil.logs import get_logger
 from gutteil.patchcore import PatchCoreModel, PatchCoreScorer, build_memory_bank
+from gutteil.roi import DEFAULT_ROI, category_roi, patch_mask
 from gutteil.tracking import Tracker, git_sha, run_metadata, write_json
 
 log = get_logger(__name__)
@@ -178,13 +180,19 @@ def run_latency(
             data_root, list(split.fit[:n_quant_calibration]), image_size, pool
         )
         masks = np.stack(list(pool.map(lambda s: load_mask(data_root, s, image_size), test)))
+        # The part-region ROI (EXP-004, ADR-0021) from this seed's fit images; it multiplies
+        # the patch scores inside both graphs, as on a station.
+        fit_imgs = list(pool.map(lambda s: load_image(data_root, s, image_size), split.fit))
+        roi = category_roi(fit_imgs, DEFAULT_ROI)
+        del fit_imgs
         graphs: dict[str, Any] = {}
         for name, embedder in embedders.items():
             emb = embedder.eval()
-            store, _ = embed_samples(
+            store, grid = embed_samples(
                 emb.to(device), data_root, list(split.fit), image_size, 16, device, pool
             )
             emb.cpu()
+            roi_patch = torch.from_numpy(patch_mask(roi, grid))
             # All banks first, then free the fit-image store (1.5 GB for WideResNet on pcb1)
             # before export and INT8 calibration, which need the most memory.
             banks = {
@@ -200,7 +208,8 @@ def run_latency(
             }
             del store
             for ratio, bank in banks.items():
-                model = PatchCoreModel(emb, PatchCoreScorer(bank, image_size)).eval()
+                scorer = PatchCoreScorer(bank, image_size, roi=roi_patch)
+                model = PatchCoreModel(emb, scorer).eval()
                 key = f"{name}-{ratio}"
                 graphs[key] = {
                     "embedder": name,
@@ -271,6 +280,8 @@ def run_latency(
             ),
             "ort_threads": "ONNX Runtime default (one intra-op thread per physical core)",
             "student_checkpoint_items_sha256": raw.get("items_sha256"),
+            "roi": DEFAULT_ROI.to_dict(),
+            "roi_coverage": float(roi.mean()),
         },
         "gate_coreset_ratio": GATE_CORESET_RATIO,
         "graphs": graphs,

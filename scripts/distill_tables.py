@@ -16,10 +16,12 @@ from pathlib import Path
 from typing import Any
 
 NAMES = {
-    "student_knn": "Student, kNN (primary)",
-    "student_teacher_gap": "Student–teacher gap",
-    "teacher_knn": "DINOv2 teacher, kNN",
-    "patchcore_exp001": "PatchCore WRN-50 (EXP-001)",
+    "student_knn_roi": "Student + ROI, kNN (primary)",
+    "patchcore_roi_exp004": "PatchCore WRN-50 + ROI (EXP-004)",
+    "student_knn": "Student, kNN, no ROI",
+    "patchcore_exp001": "PatchCore WRN-50, no ROI (EXP-001)",
+    "student_teacher_gap": "Student–teacher gap, no ROI",
+    "teacher_knn": "DINOv2 teacher, kNN, no ROI",
 }
 
 
@@ -33,7 +35,8 @@ def pts(iv: dict[str, Any], digits: int = 1) -> str:
     """Signed difference in points: '+3.2 [−1.0, +7.5]' (fractions in, points out)."""
 
     def f(x: float) -> str:
-        return f"{x * 100:+.{digits}f}".replace("-", "−")
+        v = round(x * 100, digits)
+        return f"{0:.{digits}f}" if v == 0 else f"{v:+.{digits}f}".replace("-", "−")
 
     return f"{f(iv['estimate'])} [{f(iv['ci_low'])}, {f(iv['ci_high'])}]"
 
@@ -56,6 +59,9 @@ def training(data: dict[str, Any]) -> None:
     )
     print("|---|---|---|---|---|---|---|")
     for seed, t in sorted(data["training"].items()):
+        if not t.get("history"):
+            print(f"| {seed} | no training summary in the results file | | | | | |")
+            continue
         rate = statistics.median(h["images_per_s"] for h in t["history"])
         print(
             f"| {seed} | {t['n_train']:,} / {t['n_val']:,} | {t['epochs_run']} ({t['steps']:,}) | "
@@ -74,19 +80,20 @@ def decisions(data: dict[str, Any]) -> None:
         "Image AUROC (mean) | AU-PRO (mean) |"
     )
     print("|---|---|---|---|---|---|---|---|")
-    for key in ("student_knn", "student_teacher_gap", "teacher_knn", "patchcore_exp001"):
+    for key, name in NAMES.items():
         if key not in v:
             continue
         ov = v[key]["overall"]
         a1, a5 = ov[f"alpha_{t1}"], ov[f"alpha_{t2}"]
         seeds = ", ".join(str(s) for s in v[key]["seeds"])
         print(
-            f"| {NAMES[key]} | {seeds} | {pct(a1['frr_micro'])} | {pct(a1['escape_micro'])} | "
+            f"| {name} | {seeds} | {pct(a1['frr_micro'])} | {pct(a1['escape_micro'])} | "
             f"{pct(a5['frr_micro'])} | {pct(a5['escape_micro'])} | "
             f"{auc(ov['image_auroc_mean'])} | {ov['au_pro_mean']['mean']:.3f} |"
         )
-    n_good = v["student_knn"]["overall"][f"alpha_{t1}"]["frr_micro"]["n"]
-    n_bad = v["student_knn"]["overall"][f"alpha_{t1}"]["escape_micro"]["n"]
+    primary = data["config"]["primary_variant"]
+    n_good = v[primary]["overall"][f"alpha_{t1}"]["frr_micro"]["n"]
+    n_bad = v[primary]["overall"][f"alpha_{t1}"]["escape_micro"]["n"]
     print(f"\nPooled over {n_good} good and {n_bad} defective test images.\n")
 
 
@@ -97,12 +104,12 @@ def paired(data: dict[str, Any]) -> None:
         f"| Score | Baseline seeds | Δ escape {l1} | Δ FRR {l1} | Δ escape {l2} | "
         f"Δ FRR {l2} | Δ image AUROC (mean) |"
     )
-    print("|---|---|---|---|---|---|---|")
+    print("|---|---|---|---|---|---|---|---|")
     for key, p in data["paired_vs_patchcore"].items():
         a1, a5 = p[f"alpha_{t1}"], p[f"alpha_{t2}"]
         seeds = ", ".join(str(s) for s in p["baseline_seeds"])
         print(
-            f"| {NAMES[key]} | {seeds} | {pts(a1['escape_diff_micro'])} | "
+            f"| {NAMES[key]} | {NAMES[p['baseline']]} | {seeds} | {pts(a1['escape_diff_micro'])} | "
             f"{pts(a1['frr_diff_micro'])} | {pts(a5['escape_diff_micro'])} | "
             f"{pts(a5['frr_diff_micro'])} | {pts(p['image_auroc_mean_diff'])} |"
         )
@@ -111,16 +118,18 @@ def paired(data: dict[str, Any]) -> None:
 
 def per_category(data: dict[str, Any]) -> None:
     (t1, l1), (t2, l2) = budgets(data)[:2]
-    s = {c["category"]: c for c in data["variants"]["student_knn"]["categories"]}
-    b = {c["category"]: c for c in data["variants"]["patchcore_exp001"]["categories"]}
-    p = data["paired_vs_patchcore"]["student_knn"]["per_category"]
+    primary = data["config"]["primary_variant"]
+    base = data["paired_vs_patchcore"][primary]["baseline"]
+    s = {c["category"]: c for c in data["variants"][primary]["categories"]}
+    b = {c["category"]: c for c in data["variants"][base]["categories"]}
+    p = data["paired_vs_patchcore"][primary]["per_category"]
     order = sorted(s, key=lambda c: -s[c][f"alpha_{t1}"]["escape"]["estimate"])
 
     def r(iv: dict[str, Any]) -> str:
         e, lo, hi = (round(iv[k] * 100) for k in ("estimate", "ci_low", "ci_high"))
         return f"{e} % [{lo}, {hi}]"
 
-    print("### Per category, student (kNN) against PatchCore, worst student escape first\n")
+    print(f"### Per category, {NAMES[primary]} against {NAMES[base]}, worst escape first\n")
     print(
         f"| Category | n good / defective | Student FRR {l1} | Student escape {l1} | "
         f"PatchCore escape {l1} | Δ escape {l1} (points) | Student escape {l2} | "
@@ -141,15 +150,23 @@ def per_category(data: dict[str, Any]) -> None:
 
 
 def gate(data: dict[str, Any]) -> None:
-    g = data["gate"]
+    for key in ("gate", "gate_no_roi"):
+        if key == "gate_no_roi" and data.get("gate_no_roi") == data["gate"]:
+            continue
+        _gate(data[key])
+
+
+def _gate(g: dict[str, Any]) -> None:
     ch = g["checks"]
     print(f"### Stage-1 gate at α = {g['alpha'] * 100:g} %: passed = {g['passed']}\n")
+    if g.get("comparison"):
+        print(f"{g['comparison']}.\n")
     print("| Check | Measured | Criterion | Passed |")
     print("|---|---|---|---|")
     e = ch["escape"]
     print(
         f"| Escape, pooled | {e['student'] * 100:.1f} % | ≤ {e['limit'] * 100:.1f} % "
-        f"(upper end of EXP-001's interval) | {e['passed']} |"
+        f"(upper end of the baseline's interval) | {e['passed']} |"
     )
     f = ch["frr"]
     print(
