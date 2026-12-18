@@ -30,6 +30,18 @@ dev = [
     "ruff>=0.8",
     "mypy>=1.13",
 ]
+# Capture station: OpenCV with GUI support (not headless) for the preview window. Installed by
+# default with `uv sync`; leave it out on a headless machine with `uv sync --no-group station`.
+station = [
+    "opencv-python>=4.10",
+]
+# Build tools for the C++ runner (edge/cpp), kept project-local: `uv sync --group cpp`.
+cpp = [
+    "cmake>=3.28",
+]
+
+[tool.uv]
+default-groups = ["dev", "station"]
 
 [build-system]
 requires = ["hatchling>=1.26"]

@@ -1,4 +1,4 @@
-"""Command line: ``gutteil data | exp001 | exp002 | figures``."""
+"""Command line: ``gutteil data | exp001 | exp002 | figures | capture | own-split | ...``."""
 
 from __future__ import annotations
 
@@ -9,8 +9,12 @@ import sys
 import time
 from collections.abc import Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gutteil.logs import bind_run_id, configure_logging, get_logger, new_run_id
+
+if TYPE_CHECKING:
+    from gutteil.capture import Display
 
 log = get_logger(__name__)
 
@@ -20,6 +24,7 @@ VISA_ROOT = DATA_DIR / "visa"
 SPLIT_CSV = DATA_DIR / "split_csv" / "1cls.csv"
 FINGERPRINT = DATA_DIR / "fingerprint.json"
 RESULTS = Path("results")
+OWN_DIR = DATA_DIR / "own"
 
 
 def _command_line() -> str:
@@ -230,6 +235,77 @@ def cmd_figures(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_capture(args: argparse.Namespace) -> int:
+    """Photograph own parts: preview, quality band, labelled saves, capture log."""
+    try:
+        from gutteil import capture as cap  # noqa: PLC0415
+    except ImportError as exc:  # pragma: no cover - depends on the environment
+        print(f"OpenCV is missing ({exc}); install it with `uv sync --group station`.")
+        return 2
+    from gutteil.errors import GutteilError  # noqa: PLC0415
+
+    try:
+        size = cap.parse_size(args.size)
+        store = cap.CaptureStore(Path(args.root), args.part)
+        source: cap.FrameSource
+        if args.source:
+            source = cap.FileSource(Path(args.source))
+        else:
+            source = cap.OpenCVCamera(args.camera, size)
+        config = cap.CaptureConfig(
+            rect_fraction=args.rect_fraction,
+            brightness_tol=args.brightness_tol,
+            sharpness_factor=args.sharpness_factor,
+            warmup_frames=args.warmup,
+            baseline_frames=args.baseline,
+            lock=not args.no_lock,
+            targets=cap.Targets(args.target_good, args.target_defect),
+        )
+        display = make_display(f"gutteil capture - {args.part}")
+        summary = cap.run_capture(source, display, store, config, command=_command_line())
+    except GutteilError as exc:
+        log.error("capture_failed", extra={"code": exc.code, "error": str(exc)})
+        print(f"capture failed: {exc}")
+        return 1
+    print(cap.controls_table(summary.controls))
+    counts = ", ".join(f"{k} {v}" for k, v in sorted(summary.counts.items())) or "none"
+    print(
+        f"session {summary.session_id}: saved {summary.saved}, undone {summary.undone}; "
+        f"on disk: {counts}"
+    )
+    print(f"images in {store.raw}, log in {store.log_path}")
+    return 0
+
+
+def make_display(title: str) -> Display:  # pragma: no cover - opens a window
+    """The preview window (replaced in tests)."""
+    from gutteil.capture import WindowDisplay  # noqa: PLC0415
+
+    return WindowDisplay(title)
+
+
+def cmd_own_split(args: argparse.Namespace) -> int:
+    """Check an own-part data set and write its fit / calibration / test split."""
+    from gutteil.errors import GutteilError  # noqa: PLC0415
+    from gutteil.owndata import own_split, summary_lines  # noqa: PLC0415
+
+    try:
+        payload = own_split(
+            Path(args.root) / args.part,
+            alpha=args.alpha,
+            seed=args.seed,
+            test_good=args.test_good,
+            command=_command_line(),
+        )
+    except GutteilError as exc:
+        log.error("own_split_failed", extra={"code": exc.code, "error": str(exc)})
+        print(f"own-split failed: {exc}")
+        return 1
+    for line in summary_lines(payload):
+        print(line)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Argument parser for all subcommands."""
     parser = argparse.ArgumentParser(prog="gutteil", description=__doc__)
@@ -304,6 +380,30 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--assets", default="assets")
     p.add_argument("--check", action="store_true", help="fail if a committed chart is stale")
     p.set_defaults(func=cmd_figures)
+
+    p = sub.add_parser("capture", help="photograph own parts (preview, quality band, labels)")
+    p.add_argument("--part", required=True, help="part name: lower-case letters, digits, _ -")
+    p.add_argument("--camera", type=int, default=0, help="camera index (0 = first camera)")
+    p.add_argument("--size", default="1280x720", help="requested frame size, WIDTHxHEIGHT")
+    p.add_argument("--source", default=None, help="image folder or video file instead of a camera")
+    p.add_argument("--root", default=str(OWN_DIR), help="where parts are stored")
+    p.add_argument("--rect-fraction", type=float, default=0.8, help="placement square size")
+    p.add_argument("--brightness-tol", type=float, default=15.0, help="band, grey levels")
+    p.add_argument("--sharpness-factor", type=float, default=1.5, help="band, ratio")
+    p.add_argument("--warmup", type=int, default=30, help="frames before locking the camera")
+    p.add_argument("--baseline", type=int, default=10, help="frames that set the band")
+    p.add_argument("--no-lock", action="store_true", help="leave the camera's auto controls on")
+    p.add_argument("--target-good", type=int, default=350)
+    p.add_argument("--target-defect", type=int, default=50)
+    p.set_defaults(func=cmd_capture)
+
+    p = sub.add_parser("own-split", help="contract-check own captures; fit/calibration/test split")
+    p.add_argument("--part", required=True)
+    p.add_argument("--root", default=str(OWN_DIR))
+    p.add_argument("--alpha", type=float, default=0.01, help="false-reject budget to certify")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--test-good", type=int, default=50, help="good images held out for testing")
+    p.set_defaults(func=cmd_own_split)
     return parser
 
 
