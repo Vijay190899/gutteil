@@ -21,6 +21,7 @@ the backbone twice.
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import shutil
 import time
@@ -134,6 +135,13 @@ def roi_patches(
     with ThreadPoolExecutor(6) as pool:
         images = list(pool.map(lambda s: load_image(root, s, image_size), fit))
     return patch_mask(category_roi(images, DEFAULT_ROI), grid)
+
+
+def release_memory(device: torch.device) -> None:
+    """Collect dropped tensors and return cached device memory (MPS) to the system."""
+    gc.collect()
+    if device.type == "mps":  # pragma: no cover - Apple silicon only
+        torch.mps.empty_cache()
 
 
 def score_files(model: Path, pre: Preprocessing, paths: Sequence[Path]) -> np.ndarray:
@@ -251,6 +259,9 @@ def build_package(
             "roi_share_of_patches": float(patches.mean()),
         }
     model = PatchCoreModel(emb.cpu(), PatchCoreScorer(bank, image_size, roi=roi_mask)).eval()
+    bank_size = int(bank.shape[0])
+    del bank
+    release_memory(device)  # the backbone's device buffers are no longer needed
 
     staging = out_dir.with_name(out_dir.name + ".staging")
     shutil.rmtree(staging, ignore_errors=True)
@@ -270,7 +281,10 @@ def build_package(
     rel = float(np.max(np.abs(got - ref)) / np.max(np.abs(ref)))
     if rel > 1e-3:
         raise ExportMismatchError(f"{category}: ONNX differs from PyTorch by {rel:.2e}")
-    del sess, model
+    # From here on only ONNX files are used: drop the PyTorch model before quantisation and
+    # calibration so the two never share the peak.
+    del sess, model, emb, roi_mask
+    release_memory(device)
 
     files = {"fp32": "model.onnx"}
     if int8:
@@ -305,7 +319,7 @@ def build_package(
             "category": category,
             "seed": seed,
             "coreset_ratio": coreset_ratio,
-            "bank_size": int(bank.shape[0]),
+            "bank_size": bank_size,
             "image_size": image_size,
             "opset": 17,
             "onnx": onnx.__version__,
