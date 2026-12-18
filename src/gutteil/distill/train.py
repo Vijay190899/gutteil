@@ -14,6 +14,9 @@ gloo on the CPU) and wraps the student in ``DistributedDataParallel``:
   (``tests/test_distill_ddp.py``).
 * **Rank 0 only:** MLflow logging, the per-epoch resume checkpoint and the final checkpoint;
   the other ranks wait at a barrier.
+* **Collectives:** a forward pass through the DDP wrapper is a collective. Anything that may
+  run a different number of times on different ranks (validation on uneven shards) uses the
+  bare module instead, or the ranks deadlock (FAIL-009).
 
 Leakage rule: a student for seed ``s`` trains only on the **fit** images of seed ``s`` of every
 category (``gutteil.data.splits``). Calibration and test images are never read here, so the
@@ -47,6 +50,7 @@ from torch.utils.data.distributed import DistributedSampler
 from gutteil.data.contracts import check_disjoint
 from gutteil.data.splits import DEFAULT_CAL_FRACTION, DEFAULT_MIN_CAL, make_split
 from gutteil.data.visa import Sample
+from gutteil.device import select_device
 from gutteil.distill.cache import CategoryCache, open_category
 from gutteil.distill.student import StudentConfig, StudentNet, parameter_count
 from gutteil.errors import LeakageError
@@ -118,6 +122,21 @@ def dist_env() -> DistEnv:
         world_size=int(os.environ.get("WORLD_SIZE", "1")),
         local_rank=int(os.environ.get("LOCAL_RANK", "0")),
     )
+
+
+def resolve_device(name: str) -> torch.device:
+    """``cuda`` (this process's ``LOCAL_RANK``) when asked for or available, else MPS or CPU.
+
+    ``gutteil.device.select_device`` only knows MPS and CPU, the laptop's devices; training and
+    evaluation on Kaggle need CUDA as well.
+    """
+    if name == "cuda" or (name == "auto" and torch.cuda.is_available()):
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA was requested but no CUDA device is visible")
+        local = int(os.environ.get("LOCAL_RANK", "0"))
+        torch.cuda.set_device(local)
+        return torch.device("cuda", local)
+    return select_device(name)
 
 
 def init_distributed(env: DistEnv, device: torch.device, init_method: str = "env://") -> None:

@@ -72,15 +72,9 @@ def cmd_cache(args: argparse.Namespace) -> int:
 
 
 def _device(name: str) -> Any:
-    import torch  # noqa: PLC0415
+    from gutteil.distill.train import resolve_device  # noqa: PLC0415
 
-    from gutteil.device import select_device  # noqa: PLC0415
-
-    if name == "cuda" or (name == "auto" and torch.cuda.is_available()):
-        local = int(os.environ.get("LOCAL_RANK", "0"))
-        torch.cuda.set_device(local)
-        return torch.device("cuda", local)
-    return select_device(name)
+    return resolve_device(name)
 
 
 def cmd_train(args: argparse.Namespace) -> int:

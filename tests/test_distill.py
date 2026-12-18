@@ -291,3 +291,12 @@ def test_training_refuses_impossible_settings(
 def test_student_config_round_trip() -> None:
     cfg = StudentConfig(stem=8)
     assert StudentConfig(**cfg.to_dict()) == cfg
+
+
+def test_resolve_device_knows_cuda() -> None:
+    from gutteil.distill.train import resolve_device
+
+    assert resolve_device("cpu").type == "cpu"
+    if not torch.cuda.is_available():
+        with pytest.raises(RuntimeError, match="no CUDA device"):
+            resolve_device("cuda")

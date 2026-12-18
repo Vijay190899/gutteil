@@ -185,8 +185,10 @@ def run_latency(
                 emb.to(device), data_root, list(split.fit), image_size, 16, device, pool
             )
             emb.cpu()
-            for ratio in coreset_ratios:
-                bank = build_memory_bank(
+            # All banks first, then free the fit-image store (1.5 GB for WideResNet on pcb1)
+            # before export and INT8 calibration, which need the most memory.
+            banks = {
+                ratio: build_memory_bank(
                     store,
                     range(store.shape[0]),
                     coreset_ratio=ratio,
@@ -194,6 +196,10 @@ def run_latency(
                     seed=seed,
                     device=device,
                 )
+                for ratio in coreset_ratios
+            }
+            del store
+            for ratio, bank in banks.items():
                 model = PatchCoreModel(emb, PatchCoreScorer(bank, image_size)).eval()
                 key = f"{name}-{ratio}"
                 graphs[key] = {
@@ -215,8 +221,8 @@ def run_latency(
                         alphas=alphas,
                     ),
                 }
-                del model, bank
-            del store
+                del model
+            del banks
     tch = teacher or DinoTeacher.from_dir(teacher_dir)
     t_path = export_features_onnx(tch, work_dir / "teacher-fp32.onnx", teacher_size)
     t_sess = cpu_session(t_path)

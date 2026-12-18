@@ -42,11 +42,11 @@ from gutteil.calibration import ConformalThreshold, alpha_tag, split_conformal_t
 from gutteil.data.contracts import file_sha256
 from gutteil.data.splits import DEFAULT_MIN_CAL, make_split
 from gutteil.data.visa import Sample, load_image, load_mask
-from gutteil.device import select_device, synchronize
+from gutteil.device import synchronize
 from gutteil.distill.cache import CategoryCache, open_category
 from gutteil.distill.student import StudentNet
 from gutteil.distill.teacher import TEACHER_ID, TEACHER_IMAGE_SIZE, DinoTeacher
-from gutteil.distill.train import load_student
+from gutteil.distill.train import load_student, resolve_device
 from gutteil.evaluate import (
     CategoryOutcome,
     EvalConfig,
@@ -574,7 +574,7 @@ def run_distill_evaluation(
     start = time.perf_counter()
     code_version = git_sha()
     catalogue = list(samples) if samples is not None else load_catalogue(split_csv)
-    device = select_device(device_name)
+    device = resolve_device(device_name)
     students = load_students(students_dir, seeds)
     teacher = (teacher or DinoTeacher.from_dir(teacher_dir)).to(device)
     tracker = (
