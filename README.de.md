@@ -31,19 +31,18 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 <p align="center"><img src="assets/calibration-size.svg" alt="Eine Garantie von 1 % Pseudoausschuss braucht mindestens 99 gute Kalibrierbilder; mit 30 sind bestenfalls 3,2 % garantierbar" width="100%"></p>
 
 > [!NOTE]
-> **Öffentlich im Aufbau.** Stufe 0 ist abgeschlossen, die Kalibrierhälfte von Stufe 1 ist
-> gemessen ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Auf allen 12
-> VisA-Kategorien mit drei Seeds hält ein split-konformer Schwellwert die gepoolte
-> Pseudoausschussrate bei **1,2 % [0,7; 1,7]** für ein Budget von 1 % und bei **5,1 % [3,8; 6,5]**
-> für 5 %. Der Preis ist der Schlupf: **46 %** bzw. **27 %** der fehlerhaften Teile kommen durch.
-> Wird nur der Bereich des Teils bewertet, sinkt der Schlupf um 1,8 bzw. 2,1 Punkte; das ist jetzt
-> der Standard ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Pro Kategorie besteht das
-> Budget von 5 % die Prüfung in allen 12 Kategorien; das Budget von 1 % scheitert an pcb1, wo
-> Haare und Fasern neben der Platine bewertet werden
-> ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Die Bild-AUROC liegt bei **92,0**
-> (92,3 mit Teilbereich), gegenüber 92,4 für PatchCore im VisA-Paper. Der gesamte Bewertungspfad
-> läuft als ein ONNX-Graph; auf der Laptop-CPU braucht er 34 ms pro Teil in FP32 und 28 ms mit
-> INT8-Faltungen bei unveränderter Bild-AUROC
+> **Öffentlich im Aufbau.** Stufe 0 ist abgeschlossen; die Kalibrierprüfung von Stufe 1 ist
+> gemessen. Auf allen 12 VisA-Kategorien mit drei Seeds hält PatchCore, das nur den Bereich des
+> Teils bewertet, mit einem split-konformen Schwellwert die gepoolte Pseudoausschussrate bei
+> **1,3 % [0,7; 1,9]** für ein Budget von 1 % und bei **5,7 % [4,4; 7,1]** für 5 %; der Preis ist der
+> Schlupf, **44 %** bzw. **25 %** der fehlerhaften Teile
+> ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Pro Kategorie bestehen **11 von 12**
+> die Prüfung bei 1 % und **alle 12** bei 5 %; pcb1 scheitert bei 1 %, weil Haare und Fasern neben
+> der Platine bewertet werden ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Die
+> Bild-AUROC liegt bei 92,3; die Baseline über das ganze Bild trifft mit 92,0 die 92,4, die das
+> VisA-Paper für PatchCore angibt ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)).
+> Der gesamte Bewertungspfad läuft als ein ONNX-Graph; auf der Laptop-CPU braucht er 34 ms pro
+> Teil in FP32 und 28 ms mit INT8-Faltungen bei unveränderter Bild-AUROC
 > ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch nicht
 > gemessen. Prüfplatz-Agent, OPC UA und Flotten-Rollout sind geplant, nicht gebaut; C++-Runner und
 > destilliertes Student-Modell sind in Arbeit. Jede Zahl stammt aus einer eingecheckten
@@ -133,85 +132,92 @@ Der vollständige Plan mit Zeitplan, Kürzungsreihenfolge und Budget steht in
 
 ## Ergebnisse
 
-VisA, offizielle 1-Klassen-Testaufteilung, 12 Kategorien; PatchCore (WideResNet-50, Coreset
-10 %, 256 × 256, ohne Zuschnitt) mit split-konformem Schwellwert. Drei Seeds der
+Die Pipeline in ihrem aktuellen Stand: PatchCore (WideResNet-50, Coreset 10 %, 256 × 256, ohne
+Zuschnitt), das nur den Bereich des Teils bewertet, mit einem split-konformen Schwellwert pro
+Kategorie. VisA, offizielle 1-Klassen-Testaufteilung, 12 Kategorien, drei Seeds der
 Fit/Kalibrier-Aufteilung; 95-%-Intervalle aus einem Cluster-Bootstrap über Testbilder
-(2.000 Wiederholungen). Code `44b03e9`, Datenfingerabdruck `d0e0cb68fd236138`, Apple-M5-Laptop
-(MPS), 101 Minuten, maximal 4,7 GB Arbeitsspeicher. Quelle:
-[`results/EXP-001.json`](results/EXP-001.json).
+(2.000 Wiederholungen). Code `0fe63ae`, Datenfingerabdruck `d0e0cb68fd236138`, Apple-M5-Laptop
+(MPS). Quellen: [`results/EXP-004.json`](results/EXP-004.json) (Raten) und
+[`results/EXP-005.json`](results/EXP-005.json) (Prüfurteile).
 
-**Kernergebnis: Entscheidungsraten am kalibrierten Schwellwert** ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)):
+**Kernergebnis: Entscheidungsraten und die Prüfung pro Kategorie**
+([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)):
 
-| Budget α | Pseudoausschuss, gepoolt (n Gutteile) | Schlupf, gepoolt (n fehlerhaft) | Pseudoausschuss, Mittel der Kategorien | Schlupf, Mittel der Kategorien |
+| Budget α | Schwellwert | Pseudoausschuss, gepoolt (n Gutteile) | Schlupf, gepoolt (n fehlerhaft) | Kategorien, die die Prüfung bestehen |
 |---|---|---|---|---|
-| 1 % | **1,2 %** [0,7; 1,7] (962) | **46,1 %** [44,1; 48,1] (1.200) | 1,1 % [0,6; 1,6] | 46,1 % [44,1; 48,1] |
-| 5 % | **5,1 %** [3,8; 6,5] (962) | **26,7 %** [24,6; 28,7] (1.200) | 4,9 % [3,7; 6,3] | 26,7 % [24,6; 28,7] |
+| 1 % | split-konform | **1,3 %** [0,7; 1,9] (962) | **44,4 %** [42,4; 46,4] (1.200) | **11 von 12** (pcb1 scheitert) |
+| 1 % | kalibrierbedingt (PAC, δ = 10 %) | — | — | keine: braucht 230 gute Kalibrierbilder, VisA hat höchstens 181 |
+| 5 % | split-konform | **5,7 %** [4,4; 7,1] (962) | **24,5 %** [22,7; 26,5] (1.200) | **12 von 12** |
+| 5 % | kalibrierbedingt (PAC, δ = 10 %) | 3,4 % [2,3; 4,4] (962) | 31,6 % [29,5; 33,6] (1.200) | 12 von 12 |
 
-<p align="center"><img src="assets/results-exp001.svg" alt="Gepoolt über 12 VisA-Kategorien bleibt der Pseudoausschuss im Budget (1,2 % bei 1 %, 5,1 % bei 5 %), während 46 % bzw. 27 % der Fehler durchrutschen; pcb1 verletzt das Budget" width="100%"></p>
+Die Prüfung, vor den Ergebnissen im Code festgelegt, lässt eine Kategorie bestehen, wenn ihr
+Kalibrierset für die Methode groß genug ist und die guten Testteile keines Seeds der
+Austauschbarkeit mit den Kalibrierteilen widersprechen (exakter Beta-Binomial-Randtest,
+p ≥ 0,01). Split-konform garantiert die Pseudoausschussrate im Mittel über Kalibriersets; PAC
+garantiert sie für das vorliegende Kalibrierset mit 90 % Wahrscheinlichkeit und zahlt dafür bei
+α = 5 % sieben Punkte Schlupf.
 
-**Gepoolt hält die Garantie.** Beide gepoolten Intervalle enthalten das Budget; eine Simulation
-über 20.000 synthetische Kalibrierziehungen bestätigt die Regel selbst
-(`tests/test_calibration.py`). Bei α = 1 % ist der Schwellwert in jeder Kategorie der größte
-Kalibrier-Score (k = n für n = 100–181). Ein einziges ungewöhnliches Gutteilbild legt ihn also
-fest: Bei candle springt der Schlupf zwischen den Seeds von 32 % auf 69 %.
+**Pro Kategorie, höchster Schlupf zuerst** (Mittel über Seeds; Prüfung bei α = 1 %):
 
-**Ein niedriges Budget bezahlt man mit Schlupf.** Um die durchrutschenden Fehler zu halbieren,
-braucht es ein lockereres Budget oder ein besseres Modell, keinen klügeren Schwellwert. Wie die
-Fehlentscheidungen aussehen, zeigt die
-[Grafik der Fehlerfälle](docs/experiments/EXP-001-patchcore-visa-conformal.md#failure-slices). Die
-schlechtesten Kategorien zuerst:
+| Kategorie | n Fit / Kalibrierung / Test gut / fehlerhaft | Pseudoausschuss α = 1 % | Schlupf α = 1 % | Pseudoausschuss α = 5 % | Schlupf α = 5 % | Bild-AUROC | Prüfung |
+|---|---|---|---|---|---|---|---|
+| macaroni2 | 720 / 180 / 100 / 100 | 1 % [0; 2] | 98 % [96; 100] | 6 % [2; 10] | 85 % [79; 91] | 0,642 [0,569; 0,712] | ✓ |
+| macaroni1 | 720 / 180 / 100 / 100 | 0 % [0; 0] | 89 % [84; 94] | 1 % [0; 2] | 53 % [44; 63] | 0,931 [0,895; 0,960] | ✓ |
+| capsules | 433 / 109 / 60 / 100 | 2 % [0; 6] | 61 % [52; 70] | 5 % [0; 12] | 55 % [46; 64] | 0,750 [0,678; 0,816] | ✓ |
+| cashew | 350 / 100 / 50 / 100 | 0 % [0; 0] | 50 % [42; 59] | 2 % [0; 6] | 19 % [12; 26] | 0,976 [0,953; 0,992] | ✓ |
+| candle | 720 / 180 / 100 / 100 | 1 % [0; 3] | 46 % [38; 54] | 6 % [2; 10] | 12 % [6; 18] | 0,971 [0,951; 0,987] | ✓ |
+| pcb3 | 724 / 181 / 101 / 100 | 1 % [0; 2] | 46 % [37; 54] | 6 % [2; 11] | 21 % [13; 28] | 0,958 [0,933; 0,978] | ✓ |
+| pcb1 | 723 / 181 / 100 / 100 | **3 % [1; 6]** | 38 % [31; 44] | 9 % [4; 15] | 5 % [2; 9] | 0,977 [0,958; 0,991] | **✗** |
+| pcb2 | 720 / 181 / 100 / 100 | 2 % [0; 5] | 37 % [29; 46] | 6 % [2; 10] | 19 % [12; 27] | 0,944 [0,913; 0,971] | ✓ |
+| fryum | 350 / 100 / 50 / 100 | 2 % [0; 5] | 30 % [21; 38] | 9 % [3; 17] | 17 % [11; 24] | 0,935 [0,898; 0,967] | ✓ |
+| pipe_fryum | 350 / 100 / 50 / 100 | 1 % [0; 2] | 24 % [19; 30] | 12 % [5; 21] | 1 % [0; 3] | 0,997 [0,992; 1,000] | ✓ |
+| pcb4 | 723 / 181 / 101 / 100 | 1 % [0; 4] | 8 % [3; 13] | 7 % [3; 12] | 2 % [0; 5] | 0,995 [0,990; 0,999] | ✓ |
+| chewinggum | 353 / 100 / 50 / 100 | 0 % [0; 0] | 5 % [1; 10] | 0 % [0; 0] | 5 % [1; 10] | 0,997 [0,991; 1,000] | ✓ |
 
-| Kategorie | n Fit / Kalibrierung / Test gut / fehlerhaft | Pseudoausschuss α = 1 % | Schlupf α = 1 % | Pseudoausschuss α = 5 % | Schlupf α = 5 % | Bild-AUROC |
-|---|---|---|---|---|---|---|
-| macaroni2 | 720 / 180 / 100 / 100 | 1 % [0; 2] | 98 % [96; 100] | 4 % [1; 8] | 86 % [79; 91] | 0,642 [0,569; 0,712] |
-| macaroni1 | 720 / 180 / 100 / 100 | 0 % [0; 0] | 94 % [89; 98] | 2 % [0; 5] | 57 % [48; 66] | 0,903 [0,859; 0,941] |
-| capsules | 433 / 109 / 60 / 100 | 2 % [0; 6] | 61 % [52; 70] | 5 % [0; 12] | 55 % [46; 64] | 0,750 [0,678; 0,816] |
-| cashew | 350 / 100 / 50 / 100 | 0 % [0; 0] | 50 % [42; 59] | 1 % [0; 2] | 24 % [16; 32] | 0,976 [0,953; 0,992] |
-| candle | 720 / 180 / 100 / 100 | 1 % [0; 3] | 48 % [40; 56] | 4 % [1; 8] | 17 % [10; 24] | 0,971 [0,950; 0,987] |
-| pcb3 | 724 / 181 / 101 / 100 | 1 % [0; 2] | 46 % [37; 54] | 5 % [2; 10] | 24 % [16; 32] | 0,960 [0,935; 0,980] |
-| pcb1 | 723 / 181 / 100 / 100 | **4 % [1; 6]** | 41 % [34; 48] | **10 % [5; 16]** | 8 % [4; 13] | 0,970 [0,949; 0,986] |
-| pcb2 | 720 / 181 / 100 / 100 | 2 % [0; 5] | 39 % [31; 48] | 4 % [1; 8] | 19 % [13; 27] | 0,944 [0,912; 0,972] |
-| fryum | 350 / 100 / 50 / 100 | 1 % [0; 2] | 36 % [27; 44] | 6 % [1; 13] | 23 % [15; 31] | 0,937 [0,901; 0,968] |
-| pipe_fryum | 350 / 100 / 50 / 100 | 1 % [0; 2] | 24 % [19; 29] | 9 % [3; 17] | 2 % [0; 5] | 0,997 [0,992; 1,000] |
-| pcb4 | 723 / 181 / 101 / 100 | 1 % [0; 3] | 11 % [6; 17] | 8 % [3; 13] | 2 % [0; 5] | 0,995 [0,988; 0,999] |
-| chewinggum | 353 / 100 / 50 / 100 | 0 % [0; 0] | 5 % [2; 9] | 0 % [0; 0] | 4 % [1; 8] | 0,996 [0,989; 1,000] |
-
-**Nur den Teilbereich zu bewerten hilft etwas und ist jetzt der Standard**
-([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)).
-Der Bereich wird aus den guten Fit-Bildern geschätzt, nach einer Regel, die vor jedem
-Testergebnis feststand; Patches außerhalb können den Score nicht bestimmen. Gepaart auf
-denselben Memory Banks, 12 Kategorien × 3 Seeds:
-
-| Budget α | Schlupf, Baseline → Teilbereich | Differenz (Punkte) | Pseudoausschuss mit Teilbereich |
-|---|---|---|---|
-| 1 % | 46,1 % → **44,4 %** | −1,8 [−2,2; −1,3] | 1,3 % [0,7; 1,9] |
-| 5 % | 26,7 % → **24,5 %** | −2,1 [−2,8; −1,5] | 5,7 % [4,4; 7,1] |
-
-Die Bild-AUROC steigt um 0,29 Punkte [0,06; 0,56], das AU-PRO um 2,0 Punkte. Der meiste Schlupf
-bleibt: Er ist ein Problem der Merkmale (macaroni2 lässt bei α = 1 % weiter 98 % durch), nicht des
-Hintergrunds.
-
-**Pro Kategorie hält das Budget von 5 %; 1 % scheitert an pcb1, und die Ursache ist Schmutz,
-nicht das Teil** ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Die Prüfung, vor den
-Ergebnissen im Code festgelegt, lässt eine Kategorie bestehen, wenn ihr Kalibrierset groß genug
-ist und die guten Testteile keines Seeds der Austauschbarkeit widersprechen (exakter
-Randtest, p ≥ 0,01). Auf der übernommenen Pipeline:
-
-| Budget und Schwellwert | Pseudoausschuss, gepoolt | Schlupf, gepoolt | Bestandene Kategorien |
-|---|---|---|---|
-| 1 %, split-konform | 1,3 % [0,7; 1,9] | 44,4 % [42,4; 46,4] | 11 von 12 |
-| 1 %, kalibrierbedingt (PAC, δ = 10 %) | — | — | keine: braucht 230 gute Kalibrierbilder, VisA hat höchstens 181 |
-| 5 %, split-konform | 5,7 % [4,4; 7,1] | 24,5 % [22,7; 26,5] | 12 von 12 |
-| 5 %, kalibrierbedingt (PAC, δ = 10 %) | **3,4 %** [2,3; 4,4] | 31,6 % [29,5; 33,6] | 12 von 12 |
-
-pcb1 schleust bei α = 1 % auf zwei von drei Seeds 5 von 100 guten Platinen aus (p = 0,005). Acht
-der zehn Fehlausschleusungen haben ihr Maximum auf Haaren, Fasern oder einem Schmierfleck neben
-der Platine, innerhalb des Teilbereichs; Beleuchtung, Lage, Ausrichtung der Platine und
+**pcb1 scheitert bei 1 %, und die Ursache ist Schmutz, nicht das Teil.** Auf zwei von drei Seeds
+werden 5 von 100 guten Platinen ausgeschleust (p = 0,005). Acht der zehn Fehlausschleusungen
+haben ihr Maximum auf Haaren, Fasern oder einem Schmierfleck auf dem Hintergrund neben der
+Platine, innerhalb des Teilbereichs; Beleuchtung, Lage, Ausrichtung der Platine und
 Aufnahmereihenfolge sind ausgeschlossen. Bei α = 1 % ist der Schwellwert der größte von 181
 Kalibrier-Scores; ob er hält, hängt also davon ab, ob das schlimmste Schmutzteil in der
-Kalibrierung oder im Test landet. Mit 50–101 guten Testbildern pro Kategorie erkennt die Prüfung
-nur große Verletzungen: Bei α = 5 % meldet sie eine Kategorie mit tatsächlich 10 %
-Pseudoausschuss auf einem Seed nur in 6–20 % der Fälle.
+Kalibrierung oder im Test landet. An der Linie muss genau das der Driftmonitor melden
+([ADR-0015](docs/adr/0015-drift-detection.md)); eine saubere Aufnahme beseitigt es.
+
+**Die Prüfung sieht nur große Verletzungen.** Mit 50–101 guten Testbildern pro Kategorie wird
+eine Kategorie, deren tatsächliche Pseudoausschussrate bei α = 5 % 10 % beträgt, auf einem Seed
+nur in 6–20 % der Fälle gemeldet; acht Kategorien liegen bei α = 5 % über 5 %, innerhalb von
+Intervallen, die die Prüfung nicht auflösen kann. Eng sind nur die gepoolten Zahlen.
+
+**Ein niedriges Budget bezahlt man mit Schlupf.** Bei α = 1 % kommt fast die Hälfte aller Fehler
+durch, und in den beiden Kategorien mit frei liegenden Teilen (macaroni2, capsules) die meisten:
+Das ist die Grenze der Merkmale, nicht des Schwellwerts. Wie die Fehlentscheidungen aussehen,
+zeigt die [Grafik der Fehlerfälle](docs/experiments/EXP-001-patchcore-visa-conformal.md#failure-slices).
+
+### Wie wir dahin gekommen sind
+
+**Baseline** ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)): Dasselbe PatchCore
+über das ganze Bild hielt das gepoolte Budget (1,2 % [0,7; 1,7] bei α = 1 %, 5,1 % [3,8; 6,5] bei
+5 %) und ließ 46,1 % bzw. 26,7 % der Fehler durch. Eine Simulation über 20.000 synthetische
+Kalibrierziehungen bestätigt die Regel selbst (`tests/test_calibration.py`). Bei α = 1 % ist der
+Schwellwert in jeder Kategorie der größte Kalibrier-Score (k = n für n = 100–181); ein einziges
+ungewöhnliches Gutteilbild legt ihn also fest: Bei candle springt der Schlupf zwischen den Seeds
+von 32 % auf 69 %.
+
+**Teilbereich** ([EXP-004](docs/experiments/EXP-004-part-region-roi.md),
+[ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)): Zwei der drei Fehlausschleusungen in
+der Fehlergrafik der Baseline lagen auf Partikeln neben dem Teil. Nur den Bereich zu bewerten, in
+dem Teile liegen, geschätzt aus den guten Fit-Bildern nach einer Regel, die vor jedem
+Testergebnis feststand, wurde übernommen, weil jede vorab festgelegte Bedingung erfüllt war.
+Gepaart auf denselben Memory Banks:
+
+| Budget α | EXP-001: Pseudoausschuss / Schlupf | EXP-004: Pseudoausschuss / Schlupf | Änderung des Schlupfs (Punkte, gepaart) |
+|---|---|---|---|
+| 1 % | 1,2 % / 46,1 % | 1,3 % / **44,4 %** | **−1,8** [−2,2; −1,3] |
+| 5 % | 5,1 % / 26,7 % | 5,7 % / **24,5 %** | **−2,1** [−2,8; −1,5] |
+
+Die Bild-AUROC stieg um 0,29 Punkte [0,06; 0,56] (92,0 → 92,3), das AU-PRO um 2,0 Punkte; die
+Änderung beim Pseudoausschuss liegt im Rauschen (+0,1 [−0,1; +0,3] und +0,6 [−0,1; +1,2] Punkte).
+Kein Fehler am Rand des Bereichs änderte bei α = 1 % sein Urteil.
 
 **Die Baseline reproduziert veröffentlichte PatchCore-Zahlen** (Mittel über die 12 Kategorien, %):
 
