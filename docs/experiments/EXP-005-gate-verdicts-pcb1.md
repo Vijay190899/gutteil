@@ -7,7 +7,7 @@
   orientation, position, peak location, every false reject)
 - **Input:** the per-image scores of [EXP-004](EXP-004-part-region-roi.md), ROI pipeline (the
   adopted default). No model was rebuilt.
-- **Code version:** gate rule `e1aeb3e`; report scripts `54ff20a` (`meta.derived_by` in the results files)
+- **Code version:** gate rule `e1aeb3e`; report scripts at `4640445` (`meta.derived_by` in the results files)
 
 ## Question
 

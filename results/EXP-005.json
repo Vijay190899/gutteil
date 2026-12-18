@@ -2404,7 +2404,7 @@
         "EXP-004.json": "e174d9ca6426d01791298e4ead79648f81211132dfa5f0b7e39f4fc12375b723",
         "scores.csv": "b562a1d10dc0d59e23b03d208bd842a3467f9f713a0d1d8404d3641c1fdcbe59"
       },
-      "script_git_sha": "54ff20a3def2608bff1d7484bac36619fb1210ce"
+      "script_git_sha": "4640445800d83cfd032075a7c2e6f2c4c166b23e"
     },
     "experiment": "EXP-005",
     "git_sha": "0fe63aea1eec4e0993dbb76984c6b2e2e6b60cbf",
