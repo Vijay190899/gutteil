@@ -96,7 +96,10 @@ def _disc(radius: int) -> Mask:
     return np.asarray(yy**2 + xx**2 <= radius**2, dtype=bool)
 
 
-def category_roi(fit_images: Sequence[Image], cfg: RoiConfig = RoiConfig()) -> Mask:
+DEFAULT_ROI = RoiConfig()
+
+
+def category_roi(fit_images: Sequence[Image], cfg: RoiConfig = DEFAULT_ROI) -> Mask:
     """The ROI of one category from its good fit images."""
     bg = background_colour(fit_images, cfg.border_px)
     freq = np.mean([foreground(im, bg, cfg.open_px) for im in fit_images], axis=0)

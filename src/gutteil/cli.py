@@ -139,6 +139,31 @@ def cmd_exp003(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_exp004(args: argparse.Namespace) -> int:
+    """PatchCore with and without the part-region ROI, paired (EXP-004)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.data.visa import CATEGORIES  # noqa: PLC0415
+    from gutteil.roi_eval import run_roi_experiment  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    payload = run_roi_experiment(
+        categories=tuple(args.categories) if args.categories else CATEGORIES,
+        seeds=tuple(args.seeds),
+        out_json=Path(args.out),
+        scores_csv=Path(args.scores_csv),
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        data_fingerprint=fp,
+        command=_command_line(),
+        tracking=not args.no_mlflow,
+        n_boot=args.n_boot,
+        cache_dir=DATA_DIR / "cache" / "exp004",
+    )
+    log.info("roi_decision", extra=payload["decision"])
+    return 0
+
+
 def cmd_cases(args: argparse.Namespace) -> int:
     """Rebuild per-case images, masks and maps for the failure-case figure."""
     from gutteil.cases import export_cases  # noqa: PLC0415
@@ -223,6 +248,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--image-size", type=int, default=256)
     p.add_argument("--out", default=str(RESULTS / "EXP-003.json"))
     p.set_defaults(func=cmd_exp003)
+
+    p = sub.add_parser("exp004", help="part-region ROI against the baseline, paired")
+    p.add_argument("--categories", nargs="*", default=None)
+    p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
+    p.add_argument("--n-boot", type=int, default=2000)
+    p.add_argument("--no-mlflow", action="store_true")
+    p.add_argument("--out", default=str(RESULTS / "EXP-004.json"))
+    p.add_argument("--scores-csv", default=str(RESULTS / "EXP-004" / "scores.csv"))
+    p.set_defaults(func=cmd_exp004)
 
     p = sub.add_parser("cases", help="per-case maps for the failure-case figure (EXP-001 seed 0)")
     p.set_defaults(func=cmd_cases)

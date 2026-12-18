@@ -121,10 +121,33 @@ def embed_samples(
     grid = (0, 0)
     for start in range(0, len(samples), batch_size):
         batch = load_batch(root, samples[start : start + batch_size], size, pool)
-        x = to_tensor_batch(list(batch)).to(device)
-        emb = embedder(x)
-        grid = (int(emb.shape[2]), int(emb.shape[3]))
-        chunks.append(emb.permute(0, 2, 3, 1).reshape(emb.shape[0], -1, emb.shape[1]).half().cpu())
+        emb, grid = _embed_batch(embedder, batch, device)
+        chunks.append(emb)
+    return torch.cat(chunks), grid
+
+
+def _embed_batch(
+    embedder: nn.Module, batch: Sequence[npt.NDArray[np.uint8]], device: torch.device
+) -> tuple[Tensor, tuple[int, int]]:
+    x = to_tensor_batch(list(batch)).to(device)
+    emb = embedder(x)
+    grid = (int(emb.shape[2]), int(emb.shape[3]))
+    return emb.permute(0, 2, 3, 1).reshape(emb.shape[0], -1, emb.shape[1]).half().cpu(), grid
+
+
+@torch.no_grad()
+def embed_arrays(
+    embedder: nn.Module,
+    images: npt.NDArray[np.uint8],
+    batch_size: int,
+    device: torch.device,
+) -> tuple[Tensor, tuple[int, int]]:
+    """Like ``embed_samples`` for images already decoded into an (n, H, W, 3) array."""
+    chunks: list[Tensor] = []
+    grid = (0, 0)
+    for start in range(0, len(images), batch_size):
+        emb, grid = _embed_batch(embedder, list(images[start : start + batch_size]), device)
+        chunks.append(emb)
     return torch.cat(chunks), grid
 
 
@@ -153,7 +176,7 @@ def score_store(
     return np.concatenate(scores), (np.concatenate(maps) if with_maps else None)
 
 
-def _seed_metrics(
+def seed_metrics(
     labels: npt.NDArray[np.int64],
     test_scores: FloatArray,
     masks: npt.NDArray[np.bool_],
@@ -288,7 +311,7 @@ def evaluate_category(
         t_score = time.perf_counter() - t2
         assert maps is not None
         thresholds = {a: split_conformal_threshold(cal_scores, a) for a in cfg.alphas}
-        m = _seed_metrics(labels, test_scores, masks, maps, thresholds)
+        m = seed_metrics(labels, test_scores, masks, maps, thresholds)
         m["bank_size"] = float(scorer.bank.shape[0])
         timings = {"embed_s": t_embed, "coreset_s": t_bank, "score_s": t_score}
         params = {
