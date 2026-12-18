@@ -64,7 +64,7 @@ from gutteil.patchcore import (
     random_projection,
 )
 from gutteil.roi import DEFAULT_ROI, category_roi, patch_mask
-from gutteil.tracking import git_sha, write_json
+from gutteil.tracking import git_sha, peak_rss_mb, write_json
 
 log = get_logger(__name__)
 
@@ -341,6 +341,7 @@ def build_package(
             "calibration_scores": calib,
             "export_check_max_rel_diff_vs_torch": rel,
             "build_seconds": round(time.perf_counter() - start, 1),
+            "build_peak_rss_mb": round(peak_rss_mb(), 1),
         },
     )
     load_package(staging)  # the written package must verify before it replaces anything
