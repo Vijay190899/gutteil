@@ -1,5 +1,5 @@
 # Reproduce everything from a clean checkout. Results land in results/, data in data/ (git-ignored).
-.PHONY: setup lint format typecheck test data eval edge figures figures-check all clean-cache
+.PHONY: setup lint format typecheck test data eval edge distill figures figures-check all clean-cache
 
 export MLFLOW_DISABLE_AGENT_HINT := 1
 
@@ -31,6 +31,14 @@ eval:             ## EXP-001: PatchCore + conformal thresholds, 12 categories x 
 edge:             ## EXP-002: ONNX export, batch-1 latency, static INT8 (this machine only)
 	uv run gutteil exp002 --categories pcb1 macaroni2 cashew --coreset-ratio 0.01
 	uv run gutteil exp002 --categories pcb1 --coreset-ratio 0.1 --no-int8-all --out results/EXP-002-bank10.json
+
+distill:          ## EXP-009: DINOv2 teacher, feature cache, two students, latency, evaluation (MPS, ~2.5 h)
+	uv run gutteil distill fetch-teacher
+	uv run gutteil distill cache
+	uv run gutteil distill train --seed 0 --epochs 40 --lr 0.003
+	uv run gutteil distill train --seed 1 --epochs 40 --lr 0.003
+	uv run gutteil distill latency
+	uv run gutteil distill exp009
 
 figures:          ## charts in assets/ from the committed results files (CI checks they are fresh)
 	uv run gutteil figures

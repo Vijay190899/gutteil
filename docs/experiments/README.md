@@ -9,3 +9,5 @@ Every experiment has a record here, a committed results file in `results/`, and 
 | EXP-002 | What do ONNX export and INT8 PTQ cost in latency and accuracy on this laptop? | done | [EXP-002](EXP-002-onnx-latency-int8.md) | [`results/EXP-002.json`](../../results/EXP-002.json), [`results/EXP-002-bank10.json`](../../results/EXP-002-bank10.json) |
 | EXP-003 | Does evaluating at native resolution explain our AU-PRO against the published number? | done | [EXP-003](EXP-003-aupro-resolution.md) | [`results/EXP-003.json`](../../results/EXP-003.json) |
 | EXP-004 | Does restricting the image score to the part region cut false rejects and escapes? | pre-registered | [EXP-004](EXP-004-part-region-roi.md) | — |
+| EXP-009 | Can a DINOv2-distilled 3.4 M-parameter CNN replace WideResNet-50 inside PatchCore without losing decision quality, and how much faster is it? (single-device MPS run) | pre-registered | [EXP-009](EXP-009-distilled-student-mps.md) | — |
+| EXP-010 | The same student trained with DDP on Kaggle's 2 × T4, three seeds, longer | planned, not run | [EXP-010](EXP-010-distilled-student-ddp-kaggle.md) | — |

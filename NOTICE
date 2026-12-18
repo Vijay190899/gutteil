@@ -45,5 +45,13 @@ WideResNet-50-2 ImageNet weights (torchvision `Wide_ResNet50_2_Weights.IMAGENET1
   education. Anyone deploying this commercially must clear the backbone's licence
   separately or swap in a backbone with clear commercial terms (see docs/adr/0004).
 
+DINOv2 ViT-S/14 (facebook/dinov2-small), teacher for the distilled student
+  Oquab et al.: "DINOv2: Learning Robust Visual Features without Supervision", 2023.
+  https://huggingface.co/facebook/dinov2-small, revision
+  ed25f3a31f01632728cabb09d1542f84ab7b0056. Licence: Apache License 2.0.
+  Downloaded at run time by `gutteil distill fetch-teacher` (config.json and
+  model.safetensors, SHA-256 checked), stored under data/models/ (git-ignored); not
+  redistributed. The student networks trained from its features are not committed either.
+
 Python dependencies are installed from PyPI and the PyTorch wheel index under their own
 licences (BSD, MIT, Apache-2.0); see uv.lock for the exact versions.
