@@ -53,6 +53,12 @@ All rates are means over seeds 0–2 with 95 % cluster-bootstrap intervals over 
 | 1 % | 1.2 % [0.7, 1.7] (962) | 46.1 % [44.1, 48.1] (1200) | 1.1 % [0.6, 1.6] | 46.1 % [44.1, 48.1] |
 | 5 % | 5.1 % [3.8, 6.5] (962) | 26.7 % [24.6, 28.7] (1200) | 4.9 % [3.7, 6.3] | 26.7 % [24.6, 28.7] |
 
+<p align="center"><img src="../../assets/results-exp001.svg" alt="Pooled over 12 VisA categories the false-reject rate stays at the budget (1.2 % at alpha 1 %, 5.1 % at 5 %) while 46 % and 27 % of defects escape; pcb1 breaks the budget" width="100%"></p>
+
+This is the whole-image baseline. The adopted pipeline scores only the part region
+([EXP-004](EXP-004-part-region-roi.md)); its per-category gate verdicts are in
+[EXP-005](EXP-005-gate-verdicts-pcb1.md).
+
 **Per category, worst escape rate at α = 1 % first**
 
 | Category | n fit / cal / test good / test defective | FRR α=1 % | Escape α=1 % | FRR α=5 % | Escape α=5 % | Image AUROC | AU-PRO |
