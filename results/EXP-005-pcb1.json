@@ -1,0 +1,330 @@
+{
+  "false_rejects_a01": [
+    {
+      "argmax_rc": [
+        15,
+        27
+      ],
+      "image": "pcb1/Data/Images/Normal/0306.JPG",
+      "orientation": "up",
+      "peak": "background_in_roi",
+      "score": 1.51489651,
+      "seed": 1,
+      "threshold": 1.41602576
+    },
+    {
+      "argmax_rc": [
+        24,
+        19
+      ],
+      "image": "pcb1/Data/Images/Normal/0694.JPG",
+      "orientation": "down",
+      "peak": "background_in_roi",
+      "score": 1.5604738,
+      "seed": 1,
+      "threshold": 1.41602576
+    },
+    {
+      "argmax_rc": [
+        22,
+        11
+      ],
+      "image": "pcb1/Data/Images/Normal/0333.JPG",
+      "orientation": "down",
+      "peak": "part",
+      "score": 1.49272811,
+      "seed": 1,
+      "threshold": 1.41602576
+    },
+    {
+      "argmax_rc": [
+        16,
+        2
+      ],
+      "image": "pcb1/Data/Images/Normal/0920.JPG",
+      "orientation": "up",
+      "peak": "background_in_roi",
+      "score": 1.5984422,
+      "seed": 1,
+      "threshold": 1.41602576
+    },
+    {
+      "argmax_rc": [
+        25,
+        11
+      ],
+      "image": "pcb1/Data/Images/Normal/0684.JPG",
+      "orientation": "down",
+      "peak": "background_in_roi",
+      "score": 1.42072558,
+      "seed": 1,
+      "threshold": 1.41602576
+    },
+    {
+      "argmax_rc": [
+        24,
+        19
+      ],
+      "image": "pcb1/Data/Images/Normal/0694.JPG",
+      "orientation": "down",
+      "peak": "background_in_roi",
+      "score": 1.5604738,
+      "seed": 2,
+      "threshold": 1.45308495
+    },
+    {
+      "argmax_rc": [
+        22,
+        11
+      ],
+      "image": "pcb1/Data/Images/Normal/0333.JPG",
+      "orientation": "down",
+      "peak": "part",
+      "score": 1.45713401,
+      "seed": 2,
+      "threshold": 1.45308495
+    },
+    {
+      "argmax_rc": [
+        8,
+        23
+      ],
+      "image": "pcb1/Data/Images/Normal/0261.JPG",
+      "orientation": "up",
+      "peak": "background_in_roi",
+      "score": 1.46866655,
+      "seed": 2,
+      "threshold": 1.45308495
+    },
+    {
+      "argmax_rc": [
+        16,
+        2
+      ],
+      "image": "pcb1/Data/Images/Normal/0920.JPG",
+      "orientation": "up",
+      "peak": "background_in_roi",
+      "score": 1.58043694,
+      "seed": 2,
+      "threshold": 1.45308495
+    },
+    {
+      "argmax_rc": [
+        25,
+        11
+      ],
+      "image": "pcb1/Data/Images/Normal/0684.JPG",
+      "orientation": "down",
+      "peak": "background_in_roi",
+      "score": 1.46589315,
+      "seed": 2,
+      "threshold": 1.45308495
+    }
+  ],
+  "image_auroc": {
+    "all": 0.9772000000000001,
+    "n_defective_down": 98,
+    "n_down": 136,
+    "orientation_only": 0.8,
+    "within_down": 0.9632116004296456
+  },
+  "meta": {
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "derived_by": {
+      "command": "uv run python scripts/pcb1_diagnosis.py results/EXP-004/scores.csv --results results/EXP-004.json --variant roi --out results/EXP-005-pcb1.json",
+      "inputs": {
+        "EXP-004.json": "e174d9ca6426d01791298e4ead79648f81211132dfa5f0b7e39f4fc12375b723",
+        "scores.csv": "b562a1d10dc0d59e23b03d208bd842a3467f9f713a0d1d8404d3641c1fdcbe59"
+      },
+      "script_git_sha": "54ff20a3def2608bff1d7484bac36619fb1210ce"
+    },
+    "experiment": "EXP-005",
+    "git_sha": "0fe63aea1eec4e0993dbb76984c6b2e2e6b60cbf",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "mix_test_good_vs_calibration_seed0_fisher_p": 0.14160809923947784,
+  "orientation_mix": {
+    "0": {
+      "calibration": {
+        "good_down": 52,
+        "good_up": 129
+      },
+      "fit": {
+        "good_down": 189,
+        "good_up": 534
+      },
+      "test": {
+        "defective_down": 98,
+        "defective_up": 2,
+        "good_down": 38,
+        "good_up": 62
+      }
+    },
+    "1": {
+      "calibration": {
+        "good_down": 56,
+        "good_up": 125
+      },
+      "fit": {
+        "good_down": 185,
+        "good_up": 538
+      },
+      "test": {
+        "defective_down": 98,
+        "defective_up": 2,
+        "good_down": 38,
+        "good_up": 62
+      }
+    },
+    "2": {
+      "calibration": {
+        "good_down": 51,
+        "good_up": 130
+      },
+      "fit": {
+        "good_down": 190,
+        "good_up": 533
+      },
+      "test": {
+        "defective_down": 98,
+        "defective_up": 2,
+        "good_down": 38,
+        "good_up": 62
+      }
+    }
+  },
+  "peak_location_pooled_over_seeds": {
+    "calibration": {
+      "background_in_roi": 114,
+      "outside_roi": 104,
+      "part": 325
+    },
+    "test_good": {
+      "background_in_roi": 59,
+      "outside_roi": 54,
+      "part": 187
+    }
+  },
+  "peak_location_scores_ks_seed0": {
+    "background_in_roi": {
+      "ks_p": 0.5351998596479904,
+      "n_calibration": 39,
+      "n_test_good": 22
+    },
+    "outside_roi": {
+      "ks_p": 0.8340295283467368,
+      "n_calibration": 35,
+      "n_test_good": 21
+    },
+    "part": {
+      "ks_p": 0.2989556931303099,
+      "n_calibration": 107,
+      "n_test_good": 57
+    }
+  },
+  "position_within_orientation_test_good_seed0": {
+    "down": {
+      "fg_cx": {
+        "p": 0.04752580140062298,
+        "spearman": 0.3235583761899551
+      },
+      "fg_cy": {
+        "p": 0.6238001661276891,
+        "spearman": 0.08217529270160849
+      },
+      "n": 38
+    },
+    "up": {
+      "fg_cx": {
+        "p": 0.02405431802957838,
+        "spearman": 0.28634383420211024
+      },
+      "fg_cy": {
+        "p": 0.2719489910773427,
+        "spearman": 0.14169877363954572
+      },
+      "n": 62
+    }
+  },
+  "scores_by_orientation_pooled_over_seeds": {
+    "calibration": {
+      "down": {
+        "max": 1.44913256,
+        "median": 1.19050622,
+        "n": 159,
+        "q90": 1.30999749
+      },
+      "up": {
+        "max": 1.92321706,
+        "median": 1.1252324599999999,
+        "n": 384,
+        "q90": 1.2335292
+      }
+    },
+    "test_good": {
+      "down": {
+        "max": 1.5604738,
+        "median": 1.193421185,
+        "n": 114,
+        "q90": 1.368747032
+      },
+      "up": {
+        "max": 1.77420902,
+        "median": 1.1227392,
+        "n": 186,
+        "q90": 1.2050133349999999
+      }
+    }
+  },
+  "scores_by_peak_location_pooled_over_seeds": {
+    "calibration": {
+      "background_in_roi": {
+        "max": 1.92321706,
+        "median": 1.15577549,
+        "n": 114,
+        "q90": 1.297605024
+      },
+      "outside_roi": {
+        "max": 1.3236475,
+        "median": 1.10997206,
+        "n": 104,
+        "q90": 1.2011896499999999
+      },
+      "part": {
+        "max": 1.45308495,
+        "median": 1.15072966,
+        "n": 325,
+        "q90": 1.2767264859999998
+      }
+    },
+    "test_good": {
+      "background_in_roi": {
+        "max": 1.77420902,
+        "median": 1.18292356,
+        "n": 59,
+        "q90": 1.5240119680000002
+      },
+      "outside_roi": {
+        "max": 1.39293492,
+        "median": 1.115101695,
+        "n": 54,
+        "q90": 1.154056991
+      },
+      "part": {
+        "max": 1.49272811,
+        "median": 1.15511942,
+        "n": 187,
+        "q90": 1.27093148
+      }
+    }
+  },
+  "variant": "roi"
+}

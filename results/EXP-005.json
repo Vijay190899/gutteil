@@ -1,0 +1,2471 @@
+{
+  "categories": {
+    "candle": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.5366666666666666,
+          "ci_low": 0.38000000000000006,
+          "estimate": 0.46,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.026666666666666665,
+          "ci_low": 0.0,
+          "estimate": 0.01,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05083044536950034,
+          "flag_probability_at_3x_alpha": 0.18214519392435788,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "candle",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.13)",
+          "seeds": [
+            {
+              "good_rejected": 2,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 0,
+              "tail_p": 0.1267281105991066,
+              "threshold": 1.30662346
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 1,
+              "tail_p": 0.3571428571428854,
+              "threshold": 1.33977938
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.67692673
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "candle",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 180",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.18333333333333332,
+          "ci_low": 0.06333333333333332,
+          "estimate": 0.12,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.09999999999999998,
+          "ci_low": 0.02,
+          "estimate": 0.056666666666666664,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.12387679259933056,
+          "flag_probability_at_3x_alpha": 0.6525749982325382,
+          "min_flagged": 14
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "candle",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.1)",
+          "seeds": [
+            {
+              "good_rejected": 4,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 0,
+              "tail_p": 0.676885002611471,
+              "threshold": 1.14858449
+            },
+            {
+              "good_rejected": 4,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 1,
+              "tail_p": 0.676885002611471,
+              "threshold": 1.16658962
+            },
+            {
+              "good_rejected": 9,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 2,
+              "tail_p": 0.10393548376530304,
+              "threshold": 1.12671661
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.3399999999999999,
+          "ci_low": 0.18,
+          "estimate": 0.25666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.07,
+          "ci_low": 0.0,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5487098345579952,
+          "flag_probability_at_3x_alpha": 0.9449053683077057,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "candle",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.48)",
+          "seeds": [
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 0,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.18358612
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 1,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.26646185
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 2,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.26045203
+            }
+          ]
+        }
+      }
+    },
+    "capsules": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.7033333333333335,
+          "ci_low": 0.5166666666666667,
+          "estimate": 0.6133333333333334,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.06111111111111111,
+          "ci_low": 0.0,
+          "estimate": 0.02222222222222222,
+          "level": 0.95,
+          "n": 60
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.007024641409398255,
+          "flag_probability_at_3x_alpha": 0.033996166986982046,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "capsules",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.12)",
+          "seeds": [
+            {
+              "good_rejected": 2,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 109,
+              "seed": 0,
+              "tail_p": 0.12468300929839438,
+              "threshold": 1.87093163
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 109,
+              "seed": 1,
+              "tail_p": 0.3550295857988167,
+              "threshold": 1.93567002
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 109,
+              "seed": 2,
+              "tail_p": 0.3550295857988167,
+              "threshold": 1.9564873
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "capsules",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 109",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.6433333333333333,
+          "ci_low": 0.45666666666666667,
+          "estimate": 0.55,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.11666666666666667,
+          "ci_low": 0.0,
+          "estimate": 0.05,
+          "level": 0.95,
+          "n": 60
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.073065510083699,
+          "flag_probability_at_3x_alpha": 0.4123015999003599,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "capsules",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.48)",
+          "seeds": [
+            {
+              "good_rejected": 3,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 105,
+              "seed": 0,
+              "tail_p": 0.48014793934231037,
+              "threshold": 1.81984985
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 105,
+              "seed": 1,
+              "tail_p": 0.48014793934231037,
+              "threshold": 1.84297395
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 105,
+              "seed": 2,
+              "tail_p": 0.48014793934231037,
+              "threshold": 1.82848644
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.6633333333333333,
+          "ci_low": 0.4733333333333333,
+          "estimate": 0.57,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.1,
+          "ci_low": 0.0,
+          "estimate": 0.04444444444444444,
+          "level": 0.95,
+          "n": 60
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.24844671387308173,
+          "flag_probability_at_3x_alpha": 0.6953020928076674,
+          "min_flagged": 8
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "capsules",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.24)",
+          "seeds": [
+            {
+              "good_rejected": 3,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 107,
+              "seed": 0,
+              "tail_p": 0.24027281315577687,
+              "threshold": 1.84662676
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 107,
+              "seed": 1,
+              "tail_p": 0.44628079794540143,
+              "threshold": 1.85079002
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 109,
+              "n_good": 60,
+              "rank": 107,
+              "seed": 2,
+              "tail_p": 0.24027281315577687,
+              "threshold": 1.83048868
+            }
+          ]
+        }
+      }
+    },
+    "cashew": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.5866666666666667,
+          "ci_low": 0.42,
+          "estimate": 0.5033333333333334,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.0032097420260793915,
+          "flag_probability_at_3x_alpha": 0.016810645355951295,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "cashew",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.5110631
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.76847541
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.77317345
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "cashew",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 100",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.2633333333333333,
+          "ci_low": 0.12,
+          "estimate": 0.19,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.06,
+          "ci_low": 0.0,
+          "estimate": 0.02,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05786720571809431,
+          "flag_probability_at_3x_alpha": 0.3318992753107665,
+          "min_flagged": 9
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "cashew",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.87)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 0,
+              "tail_p": 0.8727391545264123,
+              "threshold": 1.41993296
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 1,
+              "tail_p": 0.8727391545264123,
+              "threshold": 1.39789391
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 2,
+              "tail_p": 0.8727391545264123,
+              "threshold": 1.4220252
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.4666666666666666,
+          "ci_low": 0.29666666666666663,
+          "estimate": 0.37666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.3838769922757237,
+          "flag_probability_at_3x_alpha": 0.7806466645985618,
+          "min_flagged": 6
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "cashew",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.46753204
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.51878297
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.62388659
+            }
+          ]
+        }
+      }
+    },
+    "chewinggum": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.1,
+          "ci_low": 0.01,
+          "estimate": 0.05,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.0032097420260793915,
+          "flag_probability_at_3x_alpha": 0.016810645355951295,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "chewinggum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.39043403
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.4093715
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.38601542
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "chewinggum",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 100",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.1,
+          "ci_low": 0.01,
+          "estimate": 0.05,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05786720571809431,
+          "flag_probability_at_3x_alpha": 0.3318992753107665,
+          "min_flagged": 9
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "chewinggum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.33290553
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.31975734
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.31791115
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.1,
+          "ci_low": 0.01,
+          "estimate": 0.05,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.3838769922757237,
+          "flag_probability_at_3x_alpha": 0.7806466645985618,
+          "min_flagged": 6
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "chewinggum",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.38443542
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.38126683
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.37672591
+            }
+          ]
+        }
+      }
+    },
+    "fryum": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.3833333333333333,
+          "ci_low": 0.21333333333333335,
+          "estimate": 0.2966666666666667,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.05333333333333333,
+          "ci_low": 0.0,
+          "estimate": 0.02,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.0032097420260793915,
+          "flag_probability_at_3x_alpha": 0.016810645355951295,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "fryum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.11)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.46129513
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 1,
+              "tail_p": 0.10961968680089473,
+              "threshold": 1.38539076
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 2,
+              "tail_p": 0.3333333333333335,
+              "threshold": 1.37533772
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "fryum",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 100",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.23666666666666664,
+          "ci_low": 0.10666666666666666,
+          "estimate": 0.17,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.16666666666666663,
+          "ci_low": 0.03333333333333333,
+          "estimate": 0.09333333333333332,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05786720571809431,
+          "flag_probability_at_3x_alpha": 0.3318992753107665,
+          "min_flagged": 9
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "fryum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.07)",
+          "seeds": [
+            {
+              "good_rejected": 2,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 0,
+              "tail_p": 0.6533239037098819,
+              "threshold": 1.35673535
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 1,
+              "tail_p": 0.06958264586506946,
+              "threshold": 1.28471911
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 2,
+              "tail_p": 0.06958264586506946,
+              "threshold": 1.27619791
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.33666666666666667,
+          "ci_low": 0.17666666666666664,
+          "estimate": 0.25666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.09333333333333332,
+          "ci_low": 0.0,
+          "estimate": 0.04,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.3838769922757237,
+          "flag_probability_at_3x_alpha": 0.7806466645985618,
+          "min_flagged": 6
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "fryum",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.11)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 0,
+              "tail_p": 0.5570469798657716,
+              "threshold": 1.4428736
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 1,
+              "tail_p": 0.25775439869399597,
+              "threshold": 1.3530153
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 2,
+              "tail_p": 0.10810810810810811,
+              "threshold": 1.32802808
+            }
+          ]
+        }
+      }
+    },
+    "macaroni1": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.9366666666666665,
+          "ci_low": 0.8366666666666667,
+          "estimate": 0.89,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05083044536950034,
+          "flag_probability_at_3x_alpha": 0.18214519392435788,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "macaroni1",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.79041564
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.56052458
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.45548773
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "macaroni1",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 180",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.6266666666666666,
+          "ci_low": 0.44,
+          "estimate": 0.5333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.12387679259933056,
+          "flag_probability_at_3x_alpha": 0.6525749982325382,
+          "min_flagged": 14
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "macaroni1",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.98)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 0,
+              "tail_p": 0.9825746050526928,
+              "threshold": 1.26772261
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.31479263
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 2,
+              "tail_p": 0.9825746050526928,
+              "threshold": 1.28595746
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.7199999999999999,
+          "ci_low": 0.5399999999999999,
+          "estimate": 0.6333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5487098345579952,
+          "flag_probability_at_3x_alpha": 0.9449053683077057,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "macaroni1",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 1)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.30690372
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.3817693
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.36461711
+            }
+          ]
+        }
+      }
+    },
+    "macaroni2": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 1.0,
+          "ci_low": 0.96,
+          "estimate": 0.9833333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05083044536950034,
+          "flag_probability_at_3x_alpha": 0.18214519392435788,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "macaroni2",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.36)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 0,
+              "tail_p": 0.3571428571428854,
+              "threshold": 1.72338569
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 1,
+              "tail_p": 0.3571428571428854,
+              "threshold": 1.78908432
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 180,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 2.02673769
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "macaroni2",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 180",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.91,
+          "ci_low": 0.7866666666666667,
+          "estimate": 0.8533333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.09666666666666666,
+          "ci_low": 0.02,
+          "estimate": 0.056666666666666664,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.12387679259933056,
+          "flag_probability_at_3x_alpha": 0.6525749982325382,
+          "min_flagged": 14
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "macaroni2",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.26)",
+          "seeds": [
+            {
+              "good_rejected": 7,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 0,
+              "tail_p": 0.2592587676074811,
+              "threshold": 1.56849372
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 1,
+              "tail_p": 0.8186087116370837,
+              "threshold": 1.6165942
+            },
+            {
+              "good_rejected": 7,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 172,
+              "seed": 2,
+              "tail_p": 0.2592587676074811,
+              "threshold": 1.57169473
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.9433333333333332,
+          "ci_low": 0.8366666666666666,
+          "estimate": 0.8933333333333334,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.07,
+          "ci_low": 0.0,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5487098345579952,
+          "flag_probability_at_3x_alpha": 0.9449053683077057,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "macaroni2",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.48)",
+          "seeds": [
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 0,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.6091125
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 1,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.66294801
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 180,
+              "n_good": 100,
+              "rank": 176,
+              "seed": 2,
+              "tail_p": 0.48467757255145194,
+              "threshold": 1.61814022
+            }
+          ]
+        }
+      }
+    },
+    "pcb1": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.4433333333333333,
+          "ci_low": 0.3133333333333333,
+          "estimate": 0.37666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.06333333333333332,
+          "ci_low": 0.01,
+          "estimate": 0.03333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05083044536950034,
+          "flag_probability_at_3x_alpha": 0.18214519392435788,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb1",
+          "certified": false,
+          "delta": null,
+          "method": "marginal",
+          "reason": "not certified: good test parts score higher than calibration parts (5 of 100 rejected on seed 1, exact tail test p = 0.0053)",
+          "seeds": [
+            {
+              "good_rejected": 0,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 0,
+              "tail_p": 1.0,
+              "threshold": 1.92321706
+            },
+            {
+              "good_rejected": 5,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 1,
+              "tail_p": 0.005344549676709387,
+              "threshold": 1.41602576
+            },
+            {
+              "good_rejected": 5,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 2,
+              "tail_p": 0.005344549676709387,
+              "threshold": 1.45308495
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb1",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 181",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.08666666666666666,
+          "ci_low": 0.02,
+          "estimate": 0.05,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.14666666666666667,
+          "ci_low": 0.03666666666666667,
+          "estimate": 0.09,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.19817888735956732,
+          "flag_probability_at_3x_alpha": 0.7526984103169069,
+          "min_flagged": 13
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb1",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.06)",
+          "seeds": [
+            {
+              "good_rejected": 9,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 0,
+              "tail_p": 0.10185799360215175,
+              "threshold": 1.31040716
+            },
+            {
+              "good_rejected": 10,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 1,
+              "tail_p": 0.06007735809104553,
+              "threshold": 1.31523502
+            },
+            {
+              "good_rejected": 8,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 2,
+              "tail_p": 0.1653303657085472,
+              "threshold": 1.3221401
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.1400833333333329,
+          "ci_low": 0.04666666666666666,
+          "estimate": 0.09,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.13,
+          "ci_low": 0.026666666666666665,
+          "estimate": 0.07666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5487098345579952,
+          "flag_probability_at_3x_alpha": 0.9449053683077057,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb1",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.012)",
+          "seeds": [
+            {
+              "good_rejected": 9,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 0,
+              "tail_p": 0.012313958367948574,
+              "threshold": 1.35624456
+            },
+            {
+              "good_rejected": 7,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 1,
+              "tail_p": 0.05120564094666458,
+              "threshold": 1.33629584
+            },
+            {
+              "good_rejected": 7,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 2,
+              "tail_p": 0.05120564094666458,
+              "threshold": 1.36213696
+            }
+          ]
+        }
+      }
+    },
+    "pcb2": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.4566666666666667,
+          "ci_low": 0.29333333333333333,
+          "estimate": 0.37333333333333335,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.05333333333333333,
+          "ci_low": 0.0,
+          "estimate": 0.02333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05083044536950034,
+          "flag_probability_at_3x_alpha": 0.18214519392435788,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb2",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.044)",
+          "seeds": [
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 0,
+              "tail_p": 0.1258261311645158,
+              "threshold": 1.54653585
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 1,
+              "tail_p": 0.04419699230891638,
+              "threshold": 1.40730488
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 181,
+              "seed": 2,
+              "tail_p": 0.1258261311645158,
+              "threshold": 1.63947189
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb2",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 181",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.26666666666666666,
+          "ci_low": 0.12,
+          "estimate": 0.18666666666666668,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.10333333333333332,
+          "ci_low": 0.02333333333333333,
+          "estimate": 0.06,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.19817888735956732,
+          "flag_probability_at_3x_alpha": 0.7526984103169069,
+          "min_flagged": 13
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb2",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.26)",
+          "seeds": [
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 0,
+              "tail_p": 0.37518175137929166,
+              "threshold": 1.33977902
+            },
+            {
+              "good_rejected": 5,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 1,
+              "tail_p": 0.5190248711171522,
+              "threshold": 1.33462977
+            },
+            {
+              "good_rejected": 7,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 173,
+              "seed": 2,
+              "tail_p": 0.25576143349452696,
+              "threshold": 1.30307841
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.31,
+          "ci_low": 0.1499166666666668,
+          "estimate": 0.22333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.06333333333333332,
+          "ci_low": 0.003333333333333333,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5487098345579952,
+          "flag_probability_at_3x_alpha": 0.9449053683077057,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb2",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.18)",
+          "seeds": [
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 0,
+              "tail_p": 0.6943975023771793,
+              "threshold": 1.37852991
+            },
+            {
+              "good_rejected": 5,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 1,
+              "tail_p": 0.17814037296268792,
+              "threshold": 1.34506655
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 100,
+              "rank": 177,
+              "seed": 2,
+              "tail_p": 0.6943975023771793,
+              "threshold": 1.37847912
+            }
+          ]
+        }
+      }
+    },
+    "pcb3": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.5433333333333333,
+          "ci_low": 0.3733333333333333,
+          "estimate": 0.4599999999999999,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.019801980198019802,
+          "ci_low": 0.0,
+          "estimate": 0.009900990099009901,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05263460519414441,
+          "flag_probability_at_3x_alpha": 0.18726336179270636,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb3",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.13)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 0,
+              "tail_p": 0.35815602836883875,
+              "threshold": 1.55493712
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.63734066
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 2,
+              "tail_p": 0.12745766134130898,
+              "threshold": 1.45906866
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb3",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 181",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.2833333333333333,
+          "ci_low": 0.13333333333333333,
+          "estimate": 0.20666666666666667,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.10891089108910891,
+          "ci_low": 0.0231023102310231,
+          "estimate": 0.06270627062706269,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.13130700207535403,
+          "flag_probability_at_3x_alpha": 0.6675935100451935,
+          "min_flagged": 14
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb3",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.11)",
+          "seeds": [
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 0,
+              "tail_p": 0.38232289916762685,
+              "threshold": 1.37808645
+            },
+            {
+              "good_rejected": 9,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 1,
+              "tail_p": 0.10568434227515577,
+              "threshold": 1.33046234
+            },
+            {
+              "good_rejected": 4,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 2,
+              "tail_p": 0.67954715264483,
+              "threshold": 1.38041866
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.3766666666666667,
+          "ci_low": 0.20666666666666667,
+          "estimate": 0.29333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0726072607260726,
+          "ci_low": 0.0066006600660066,
+          "estimate": 0.0363036303630363,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5617514622659117,
+          "flag_probability_at_3x_alpha": 0.9490482093500032,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb3",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.18)",
+          "seeds": [
+            {
+              "good_rejected": 5,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 0,
+              "tail_p": 0.18216544558059133,
+              "threshold": 1.39642084
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 1,
+              "tail_p": 0.48701480287710974,
+              "threshold": 1.43289578
+            },
+            {
+              "good_rejected": 3,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 2,
+              "tail_p": 0.48701480287710974,
+              "threshold": 1.43887269
+            }
+          ]
+        }
+      }
+    },
+    "pcb4": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.13,
+          "ci_low": 0.03333333333333333,
+          "estimate": 0.07666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.0363036303630363,
+          "ci_low": 0.0,
+          "estimate": 0.0132013201320132,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05263460519414441,
+          "flag_probability_at_3x_alpha": 0.18726336179270636,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb4",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.13)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 0,
+              "tail_p": 0.35815602836883875,
+              "threshold": 1.50866294
+            },
+            {
+              "good_rejected": 1,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 1,
+              "tail_p": 0.35815602836883875,
+              "threshold": 1.51060367
+            },
+            {
+              "good_rejected": 2,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 181,
+              "seed": 2,
+              "tail_p": 0.12745766134130898,
+              "threshold": 1.47815669
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pcb4",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 181",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.05333333333333334,
+          "ci_low": 0.0,
+          "estimate": 0.02333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.11551155115511552,
+          "ci_low": 0.0297029702970297,
+          "estimate": 0.06930693069306931,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.13130700207535403,
+          "flag_probability_at_3x_alpha": 0.6675935100451935,
+          "min_flagged": 14
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb4",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.17)",
+          "seeds": [
+            {
+              "good_rejected": 7,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 0,
+              "tail_p": 0.26211357806280444,
+              "threshold": 1.27033961
+            },
+            {
+              "good_rejected": 8,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 1,
+              "tail_p": 0.17046120643391305,
+              "threshold": 1.29386091
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 173,
+              "seed": 2,
+              "tail_p": 0.38232289916762685,
+              "threshold": 1.31409824
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.06333333333333332,
+          "ci_low": 0.003333333333333333,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.10891089108910891,
+          "ci_low": 0.019801980198019802,
+          "estimate": 0.0594059405940594,
+          "level": 0.95,
+          "n": 101
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.5617514622659117,
+          "flag_probability_at_3x_alpha": 0.9490482093500032,
+          "min_flagged": 10
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pcb4",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.1)",
+          "seeds": [
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 0,
+              "tail_p": 0.1008589786983557,
+              "threshold": 1.30135953
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 1,
+              "tail_p": 0.1008589786983557,
+              "threshold": 1.33297026
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 181,
+              "n_good": 101,
+              "rank": 177,
+              "seed": 2,
+              "tail_p": 0.1008589786983557,
+              "threshold": 1.33231795
+            }
+          ]
+        }
+      }
+    },
+    "pipe_fryum": {
+      "a01_marginal": {
+        "escape": {
+          "ci_high": 0.29666666666666663,
+          "ci_low": 0.19333333333333333,
+          "estimate": 0.24333333333333335,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.0032097420260793915,
+          "flag_probability_at_3x_alpha": 0.016810645355951295,
+          "min_flagged": 5
+        },
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pipe_fryum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.33)",
+          "seeds": [
+            {
+              "good_rejected": 1,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 0,
+              "tail_p": 0.3333333333333335,
+              "threshold": 1.31981289
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.3994025
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 100,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.7665565
+            }
+          ]
+        }
+      },
+      "a01_pac": {
+        "verdict": {
+          "alpha": 0.01,
+          "category": "pipe_fryum",
+          "certified": false,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "not certifiable: needs at least 230 calibration images, has 100",
+          "seeds": []
+        }
+      },
+      "a05_marginal": {
+        "escape": {
+          "ci_high": 0.026666666666666665,
+          "ci_low": 0.0,
+          "estimate": 0.01,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.20683333333333243,
+          "ci_low": 0.04666666666666666,
+          "estimate": 0.12,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.05786720571809431,
+          "flag_probability_at_3x_alpha": 0.3318992753107665,
+          "min_flagged": 9
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pipe_fryum",
+          "certified": true,
+          "delta": null,
+          "method": "marginal",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.033)",
+          "seeds": [
+            {
+              "good_rejected": 5,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 0,
+              "tail_p": 0.1377779344966703,
+              "threshold": 1.24405134
+            },
+            {
+              "good_rejected": 6,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 1,
+              "tail_p": 0.06958264586506946,
+              "threshold": 1.22477329
+            },
+            {
+              "good_rejected": 7,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 96,
+              "seed": 2,
+              "tail_p": 0.0330494555267119,
+              "threshold": 1.24158311
+            }
+          ]
+        }
+      },
+      "a05_pac": {
+        "escape": {
+          "ci_high": 0.16,
+          "ci_low": 0.07666666666666666,
+          "estimate": 0.11333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "frr": {
+          "ci_high": 0.05333333333333333,
+          "ci_low": 0.006666666666666666,
+          "estimate": 0.026666666666666665,
+          "level": 0.95,
+          "n": 50
+        },
+        "power": {
+          "flag_probability_at_2x_alpha": 0.3838769922757237,
+          "flag_probability_at_3x_alpha": 0.7806466645985618,
+          "min_flagged": 6
+        },
+        "verdict": {
+          "alpha": 0.05,
+          "category": "pipe_fryum",
+          "certified": true,
+          "delta": 0.1,
+          "method": "pac",
+          "reason": "certified: no seed contradicts exchangeability (smallest p = 0.043)",
+          "seeds": [
+            {
+              "good_rejected": 4,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 0,
+              "tail_p": 0.04250973415265058,
+              "threshold": 1.27708578
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 1,
+              "tail_p": 1.0,
+              "threshold": 1.33299351
+            },
+            {
+              "good_rejected": 0,
+              "n_cal": 100,
+              "n_good": 50,
+              "rank": 99,
+              "seed": 2,
+              "tail_p": 1.0,
+              "threshold": 1.5293951
+            }
+          ]
+        }
+      }
+    }
+  },
+  "delta": 0.1,
+  "diagnosis": {
+    "pcb1": {
+      "brightness": {
+        "calibration_median": 129.023712,
+        "ks_p": 0.8170912327417494,
+        "spearman_p": 0.636820107724907,
+        "spearman_with_score_test_good": 0.04778877887788779,
+        "test_good_median": 129.1653085
+      },
+      "fg_area": {
+        "calibration_median": 0.199981689,
+        "ks_p": 0.2045248081074716,
+        "spearman_p": 0.1364377429235301,
+        "spearman_with_score_test_good": -0.1499607401740934,
+        "test_good_median": 0.1999893185
+      },
+      "fg_cx": {
+        "calibration_median": 0.464266768,
+        "ks_p": 0.6349902695884886,
+        "spearman_p": 7.466172496415274e-05,
+        "spearman_with_score_test_good": 0.38551455145514546,
+        "test_good_median": 0.46451900300000004
+      },
+      "fg_cy": {
+        "calibration_median": 0.48453001,
+        "ks_p": 0.0916698620425354,
+        "spearman_p": 1.4523994175683667e-08,
+        "spearman_with_score_test_good": 0.5297209720972097,
+        "test_good_median": 0.4874851855
+      },
+      "image_id_ranges": {
+        "calibration": [
+          0,
+          997
+        ],
+        "ks_p": 0.6152235935679521,
+        "spearman_id_with_score_test_good": 0.07047104710471047,
+        "test_good": [
+          11,
+          1000
+        ]
+      },
+      "top_test_good": [
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            15,
+            3
+          ],
+          "brightness": 129.142461,
+          "image": "pcb1/Data/Images/Normal/0920.JPG",
+          "score": 1.77420902
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            24,
+            19
+          ],
+          "brightness": 128.555929,
+          "image": "pcb1/Data/Images/Normal/0694.JPG",
+          "score": 1.5604738
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            22,
+            11
+          ],
+          "brightness": 124.19428,
+          "image": "pcb1/Data/Images/Normal/0333.JPG",
+          "score": 1.48566127
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            25,
+            11
+          ],
+          "brightness": 126.686142,
+          "image": "pcb1/Data/Images/Normal/0684.JPG",
+          "score": 1.45580745
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            16,
+            27
+          ],
+          "brightness": 129.750198,
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "score": 1.44684482
+        },
+        {
+          "argmax_in_roi": false,
+          "argmax_rc": [
+            26,
+            30
+          ],
+          "brightness": 124.431468,
+          "image": "pcb1/Data/Images/Normal/0730.JPG",
+          "score": 1.39293492
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            8,
+            23
+          ],
+          "brightness": 129.6023,
+          "image": "pcb1/Data/Images/Normal/0261.JPG",
+          "score": 1.37516296
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            15,
+            9
+          ],
+          "brightness": 129.09259,
+          "image": "pcb1/Data/Images/Normal/0674.JPG",
+          "score": 1.3647418
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            10,
+            9
+          ],
+          "brightness": 130.54186,
+          "image": "pcb1/Data/Images/Normal/0797.JPG",
+          "score": 1.36070871
+        },
+        {
+          "argmax_in_roi": true,
+          "argmax_rc": [
+            15,
+            20
+          ],
+          "brightness": 124.315933,
+          "image": "pcb1/Data/Images/Normal/0621.JPG",
+          "score": 1.29667938
+        }
+      ]
+    }
+  },
+  "meta": {
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "derived_by": {
+      "command": "uv run python scripts/gate_report.py results/EXP-004/scores.csv --results results/EXP-004.json --variant roi --out results/EXP-005.json --diagnose pcb1",
+      "inputs": {
+        "EXP-004.json": "e174d9ca6426d01791298e4ead79648f81211132dfa5f0b7e39f4fc12375b723",
+        "scores.csv": "b562a1d10dc0d59e23b03d208bd842a3467f9f713a0d1d8404d3641c1fdcbe59"
+      },
+      "script_git_sha": "54ff20a3def2608bff1d7484bac36619fb1210ce"
+    },
+    "experiment": "EXP-005",
+    "git_sha": "0fe63aea1eec4e0993dbb76984c6b2e2e6b60cbf",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "pooled": {
+    "a01_marginal": {
+      "escape_micro": {
+        "ci_high": 0.46361805555555546,
+        "ci_low": 0.4241666666666667,
+        "estimate": 0.44388888888888883,
+        "level": 0.95,
+        "n": 1200
+      },
+      "frr_micro": {
+        "ci_high": 0.019057519057519057,
+        "ci_low": 0.007276507276507275,
+        "estimate": 0.01282051282051282,
+        "level": 0.95,
+        "n": 962
+      },
+      "n_categories": 12
+    },
+    "a05_marginal": {
+      "escape_micro": {
+        "ci_high": 0.2647222222222222,
+        "ci_low": 0.22694444444444448,
+        "estimate": 0.24527777777777776,
+        "level": 0.95,
+        "n": 1200
+      },
+      "frr_micro": {
+        "ci_high": 0.07103257103257103,
+        "ci_low": 0.04435204435204435,
+        "estimate": 0.057172557172557176,
+        "level": 0.95,
+        "n": 962
+      },
+      "n_categories": 12
+    },
+    "a05_pac": {
+      "escape_micro": {
+        "ci_high": 0.33611805555555546,
+        "ci_low": 0.2949930555555555,
+        "estimate": 0.31555555555555553,
+        "level": 0.95,
+        "n": 1200
+      },
+      "frr_micro": {
+        "ci_high": 0.04435204435204435,
+        "ci_low": 0.023215523215523216,
+        "estimate": 0.03361053361053361,
+        "level": 0.95,
+        "n": 962
+      },
+      "n_categories": 12
+    }
+  },
+  "variant": "roi"
+}
