@@ -18,6 +18,9 @@ dependencies = [
     "onnx>=1.17",
     "onnxruntime>=1.20",
     "matplotlib>=3.9",
+    "transformers>=4.50",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.30",
 ]
 
 [project.scripts]
