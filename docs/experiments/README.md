@@ -13,4 +13,4 @@ Every experiment has a record here, a committed results file in `results/`, and 
 | EXP-007 | Does Batzner et al.'s PatchCore setting (WRN-101, 224 px, 1 % coreset) reproduce their image AUROC and AU-PRO with our implementation? | pre-registered | [EXP-007](EXP-007-wrn101-224-ablation.md) | — |
 | EXP-009 | Can a DINOv2-distilled 3.4 M-parameter CNN replace WideResNet-50 inside PatchCore without losing decision quality, and how much faster is it? (single-device MPS run) | pre-registered | [EXP-009](EXP-009-distilled-student-mps.md) | — |
 | EXP-010 | The same student trained with DDP on Kaggle's 2 × T4, three seeds, longer | planned, not run | [EXP-010](EXP-010-distilled-student-ddp-kaggle.md) | — |
-| EXP-008 | Does the C++ runner reproduce the Python reference on VisA, and what does it cost or save in latency, start-up and memory? | pre-registered | [EXP-008](EXP-008-cpp-runner-parity-latency.md) | — |
+| EXP-008 | Does the C++ runner reproduce the Python reference on VisA, and what does it cost or save in latency, start-up and memory? | done | [EXP-008](EXP-008-cpp-runner-parity-latency.md) | [`results/EXP-008.json`](../../results/EXP-008.json) |

@@ -18,6 +18,7 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/EXP-005.json`](../../results/EXP-005.json) | [EXP-005](../experiments/EXP-005-gate-verdicts-pcb1.md) | Gate verdict per category, budget and method (marginal, PAC) with the per-seed tail tests; FRR and escape with CIs; the gate's power; pooled rates per method; pcb1 diagnosis (lighting, position, capture order). Written by `scripts/gate_report.py` from the EXP-004 scores |
 | [`results/EXP-005-pcb1.json`](../../results/EXP-005-pcb1.json) | EXP-005 | pcb1: board orientation mix per set, scores by orientation and by peak location (part, background inside the ROI, outside), position within orientation, every false reject at α = 1 %, AUROC within orientation. Written by `scripts/pcb1_diagnosis.py` |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
+| [`results/EXP-008.json`](../../results/EXP-008.json) | [EXP-008](../experiments/EXP-008-cpp-runner-parity-latency.md) | C++ runner against the Python reference on three categories, FP32 and INT8: score and verdict agreement on PNG copies and on the original JPEGs (with flipped part ids), input-tensor checks, bench rounds (model and end-to-end p50/p95, start-up, peak memory, cold single-image time, load average), package thresholds and ROI pipeline, memory-bank check against EXP-002, MLflow run ids |
 
 ## Figures
 

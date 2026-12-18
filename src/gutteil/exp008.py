@@ -118,7 +118,9 @@ def python_lines(
     out = []
     for p in paths:
         if p not in judged:
-            judged[p] = runner.judge(p)
+            j = runner.judge(p)
+            j.tensor = j.tensor[:0]  # keep score and timings, not the 0.8 MB input
+            judged[p] = j
         out.append(runner.verdict(p.name, judged[p], alpha))
     return out
 

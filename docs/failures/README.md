@@ -20,3 +20,4 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-012](FAIL-012-portable-sha256-slow-startup.md) | The C++ runner started slower than Python: its portable SHA-256 hashed the model at a sixth of hashlib's speed | performance | dry run of the EXP-008 harness |
 | [FAIL-013](FAIL-013-embedding-store-held-twice.md) | EXP-004 peaked at 5.6 GB against a 5 GB budget: the embeddings were held twice while being joined | performance | peak memory in the results file |
 | [FAIL-014](FAIL-014-ort-chunked-calibration-drops-data.md) | ONNX Runtime's chunked INT8 calibration option silently calibrates on the last images only | tooling | an equivalence test written with the change |
+| [FAIL-015](FAIL-015-package-build-over-memory-cap.md) | Package builds peaked at 2.0–2.3 GB, over Track B's 2 GB cap; the peak is ONNX Runtime's INT8 quantisation step | performance (memory) | `/usr/bin/time -l` in the EXP-008 job |

@@ -57,6 +57,7 @@ def test_manifest_contents(tiny: Path) -> None:
     assert prov["split"]["n_calibration"] == 100
     assert prov["export_check_max_rel_diff_vs_torch"] < 1e-3
     assert prov["code_sha"]
+    assert prov["build_peak_rss_mb"] > 0
     assert m["model"]["bank_size"] > 0
     pipe = m["pipeline"]
     assert pipe["roi"] == "in-graph"
