@@ -12,3 +12,4 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-004](FAIL-004-log-test-order-dependent.md) | Logging test passed alone, failed in the full suite | test isolation | full coverage run |
 | [FAIL-005](FAIL-005-matplotlib-glyph-error.md) | Failure-case figures crashed with "failed to load glyph" | tooling | unit test |
 | [FAIL-006](FAIL-006-git-sha-read-at-end-of-run.md) | Results would have recorded the commit current at the end of a long run | provenance | review before the long run |
+| [FAIL-007](FAIL-007-coreset-float16-dot-product.md) | The coreset step rounds its dot products to float16; the docstring said float32 | documentation vs arithmetic | independent code review |
