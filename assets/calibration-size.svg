@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="568" viewBox="0 0 960 568" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="chart-title chart-desc">
+ <title id="chart-title">A 1 % guarantee needs 99 good images; with 30, the best is 3.2 %</title>
+ <desc id="chart-desc">Two panels for budgets alpha 1 % and 5 %: the exact median and 5 to 95 % band of the realised false-reject rate of the split-conformal threshold against the number of good calibration images, on a log axis with marks at n = 30 and n = 99, with EXP-001 per-category results as points. Below n = 99 no threshold certifies alpha = 1 %; with n = 30 the smallest certifiable budget is 1/31 = 3.2 %.</desc>
+ <style>text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }</style>
+ <rect x="0" y="0" width="960" height="568" rx="12" ry="12" fill="#ffffff"/>
+<metadata>
+<rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:Work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:Agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:Agent>
+</dc:creator>
+</cc:Work>
+</rdf:RDF>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 568 L 960 568 L 960 0 L 0 0 L 0 568 z" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 127 108.45 L 143 108.45 L 143 120.45 L 127 120.45 z" clip-path="url(#pe835766fa8)" style="fill: #257de0; opacity: 0.22"/>
+</g>
+<g id="patch_3">
+<path d="M 471.73 108.45 L 487.73 108.45 L 487.73 120.45 L 471.73 120.45 z" clip-path="url(#pe835766fa8)" style="fill: #c2c2c2; opacity: 0.22"/>
+</g>
+<g id="line2d_1">
+<path d="M 32 114.45 L 48 114.45" clip-path="url(#pe835766fa8)" style="fill: none; stroke: #257de0; stroke-width: 2"/>
+</g>
+<g id="line2d_2">
+<defs>
+<path id="mcf49511189" d="M 0 4.5 C 1.19 4.5 2.33 4.02 3.18 3.18 C 4.02 2.33 4.5 1.19 4.5 0 C 4.5 -1.19 4.02 -2.33 3.18 -3.18 C 2.33 -4.02 1.19 -4.5 0 -4.5 C -1.19 -4.5 -2.33 -4.02 -3.18 -3.18 C -4.02 -2.33 -4.5 -1.19 -4.5 0 C -4.5 1.19 -4.02 2.33 -3.18 3.18 C -2.33 4.02 -1.19 4.5 0 4.5 z" style="stroke: #257de0; stroke-width: 2"/>
+</defs>
+<g>
+<use xlink:href="#mcf49511189" x="268.12" y="114.45" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+</g>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_4">
+<path d="M 66 431 L 438 431 L 438 201 L 66 201 L 66 431 z" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_3"/>
+<g id="text_1">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="66" y="454.59" transform="rotate(-0 66 454.59)">10</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_4"/>
+<g id="text_2">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="154.74" y="454.59" transform="rotate(-0 154.74 454.59)">30</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_5"/>
+<g id="text_3">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="251.18" y="454.59" transform="rotate(-0 251.18 454.59)">99</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_6"/>
+<g id="text_4">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="340.74" y="454.59" transform="rotate(-0 340.74 454.59)">300</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_7"/>
+<g id="text_5">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="438" y="454.59" transform="rotate(-0 438 454.59)">1000</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_8">
+<path d="M 66 431 L 438 431" clip-path="url(#p5762c41220)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_9"/>
+<g id="text_6">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="60" y="437.29" transform="rotate(-0 60 437.29)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_10">
+<path d="M 66 373.5 L 438 373.5" clip-path="url(#p5762c41220)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_11"/>
+<g id="text_7">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="60" y="379.79" transform="rotate(-0 60 379.79)">2.5</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_12">
+<path d="M 66 316 L 438 316" clip-path="url(#p5762c41220)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_13"/>
+<g id="text_8">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="60" y="322.29" transform="rotate(-0 60 322.29)">5</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_14">
+<path d="M 66 258.5 L 438 258.5" clip-path="url(#p5762c41220)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_15"/>
+<g id="text_9">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="60" y="264.79" transform="rotate(-0 60 264.79)">7.5</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_16">
+<path d="M 66 201 L 438 201" clip-path="url(#p5762c41220)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_17"/>
+<g id="text_10">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="60" y="207.29" transform="rotate(-0 60 207.29)">10</text>
+</g>
+</g>
+</g>
+<g id="FillBetweenPolyCollection_1">
+<defs>
+<path id="md4be29aba3" d="M 251.18 -205.55 L 251.18 -138.19 L 252.80 -138.16 L 255.16 -138.13 L 258.21 -138.09 L 260.43 -138.06 L 262.58 -138.03 L 264.68 -138.00 L 267.39 -137.97 L 269.37 -137.95 L 271.94 -137.92 L 274.42 -137.89 L 276.83 -137.86 L 279.17 -137.84 L 281.45 -137.81 L 283.66 -137.79 L 285.82 -137.77 L 288.43 -137.75 L 290.46 -137.73 L 292.94 -137.71 L 295.33 -137.69 L 297.66 -137.66 L 299.92 -137.65 L 302.12 -137.63 L 304.69 -137.61 L 307.17 -137.59 L 309.19 -141.03 L 311.54 -140.91 L 313.83 -140.80 L 316.42 -140.68 L 318.57 -140.59 L 321.01 -140.48 L 323.38 -140.38 L 325.69 -140.28 L 327.93 -140.19 L 330.41 -140.10 L 332.82 -140.00 L 335.17 -139.92 L 337.44 -139.84 L 339.66 -139.76 L 342.07 -143.17 L 344.42 -143.00 L 346.71 -142.83 L 349.17 -142.65 L 351.32 -142.50 L 353.88 -142.33 L 356.14 -142.18 L 358.55 -142.03 L 360.89 -141.89 L 363.17 -141.75 L 365.38 -144.73 L 367.73 -144.51 L 370.19 -144.28 L 372.41 -144.09 L 374.74 -143.88 L 377.18 -143.68 L 379.54 -143.49 L 381.84 -146.09 L 384.23 -145.83 L 386.56 -145.58 L 388.82 -145.34 L 391.16 -145.10 L 393.57 -144.86 L 395.92 -144.64 L 398.20 -146.85 L 400.54 -146.57 L 402.95 -146.29 L 405.28 -146.02 L 407.55 -145.77 L 409.87 -147.72 L 412.24 -147.41 L 414.65 -147.10 L 416.99 -146.81 L 419.26 -146.54 L 421.57 -148.24 L 423.91 -147.92 L 426.28 -147.60 L 428.67 -147.29 L 431.00 -148.79 L 433.34 -148.45 L 435.62 -148.14 L 438 -149.50 L 438 -173.00 L 438 -173.00 L 435.62 -171.07 L 433.34 -172.04 L 431.00 -173.07 L 428.67 -170.82 L 426.28 -171.83 L 423.91 -172.86 L 421.57 -173.91 L 419.26 -171.22 L 416.99 -172.19 L 414.65 -173.22 L 412.24 -174.31 L 409.87 -175.42 L 407.55 -172.10 L 405.28 -173.10 L 402.95 -174.15 L 400.54 -175.27 L 398.20 -176.39 L 395.92 -172.28 L 393.57 -173.32 L 391.16 -174.42 L 388.82 -175.51 L 386.56 -176.60 L 384.23 -177.75 L 381.84 -178.97 L 379.54 -173.59 L 377.18 -174.67 L 374.74 -175.81 L 372.41 -176.95 L 370.19 -178.05 L 367.73 -179.32 L 365.38 -180.56 L 363.17 -173.36 L 360.89 -174.40 L 358.55 -175.49 L 356.14 -176.65 L 353.88 -177.77 L 351.32 -179.07 L 349.17 -180.20 L 346.71 -181.53 L 344.42 -182.80 L 342.07 -184.14 L 339.66 -173.62 L 337.44 -174.63 L 335.17 -175.70 L 332.82 -176.83 L 330.41 -178.03 L 327.93 -179.31 L 325.69 -180.49 L 323.38 -181.73 L 321.01 -183.06 L 318.57 -184.46 L 316.42 -185.73 L 313.83 -187.30 L 311.54 -188.74 L 309.19 -190.25 L 307.17 -171.53 L 304.69 -172.60 L 302.12 -173.74 L 299.92 -174.75 L 297.66 -175.81 L 295.33 -176.94 L 292.94 -178.13 L 290.46 -179.40 L 288.43 -180.47 L 285.82 -181.88 L 283.66 -183.08 L 281.45 -184.35 L 279.17 -185.69 L 276.83 -187.11 L 274.42 -188.60 L 271.94 -190.20 L 269.37 -191.90 L 267.39 -193.24 L 264.68 -195.14 L 262.58 -196.65 L 260.43 -198.24 L 258.21 -199.92 L 255.16 -202.30 L 252.80 -204.21 L 251.18 -205.55 z"/>
+</defs>
+<g clip-path="url(#p5762c41220)">
+<use xlink:href="#md4be29aba3" x="0" y="568" style="fill: #257de0; fill-opacity: 0.22"/>
+</g>
+</g>
+<g id="patch_5">
+<path d="M 66 431 L 251.18 431 L 251.18 201 L 66 201 z" clip-path="url(#p5762c41220)" style="fill: #c2c2c2; opacity: 0.25"/>
+</g>
+<g id="line2d_18">
+<path d="M 251.18 414.95 L 252.80 415.27 L 255.16 415.72 L 258.21 416.28 L 260.43 416.68 L 262.58 417.05 L 264.68 417.41 L 267.39 417.86 L 269.37 418.17 L 271.94 418.57 L 274.42 418.95 L 276.83 419.30 L 279.17 419.64 L 281.45 419.95 L 283.66 420.25 L 285.82 420.53 L 288.43 420.86 L 290.46 421.11 L 292.94 421.41 L 295.33 421.69 L 297.66 421.95 L 299.92 422.20 L 302.12 422.44 L 304.69 422.71 L 307.17 422.96 L 309.19 412.01 L 311.54 412.56 L 313.83 413.07 L 316.42 413.63 L 318.57 414.09 L 321.01 414.59 L 323.38 415.07 L 325.69 415.51 L 327.93 415.94 L 330.41 416.39 L 332.82 416.82 L 335.17 417.22 L 337.44 417.61 L 339.66 417.97 L 342.07 410.85 L 344.42 411.43 L 346.71 411.97 L 349.17 412.54 L 351.32 413.03 L 353.88 413.59 L 356.14 414.07 L 358.55 414.57 L 360.89 415.03 L 363.17 415.48 L 365.38 410.26 L 367.73 410.85 L 370.19 411.46 L 372.41 411.99 L 374.74 412.53 L 377.18 413.08 L 379.54 413.59 L 381.84 409.48 L 384.23 410.11 L 386.56 410.70 L 388.82 411.26 L 391.16 411.82 L 393.57 412.39 L 395.92 412.92 L 398.20 409.66 L 400.54 410.27 L 402.95 410.88 L 405.28 411.45 L 407.55 411.99 L 409.87 409.28 L 412.24 409.90 L 414.65 410.52 L 416.99 411.11 L 419.26 411.66 L 421.57 409.39 L 423.91 410.01 L 426.28 410.61 L 428.67 411.21 L 431.00 409.26 L 433.34 409.88 L 435.62 410.47 L 438 408.77" clip-path="url(#p5762c41220)" style="fill: none; stroke: #257de0; stroke-width: 2"/>
+</g>
+<g id="line2d_19">
+<path d="M 66 408 L 438 408" clip-path="url(#p5762c41220)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="line2d_20">
+<path d="M 154.74 431 L 154.74 201" clip-path="url(#p5762c41220)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="line2d_21">
+<path d="M 251.18 431 L 251.18 201" clip-path="url(#p5762c41220)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="patch_6">
+<path d="M 66 431 L 438 431" style="fill: none; stroke: #c2c2c2; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_11">
+<text style="font-size: 12px; text-anchor: end; fill: #666666" x="433.85" y="400.50" transform="rotate(-0 433.85 400.50)">α = 1 %</text>
+</g>
+<g id="text_12">
+<text style="font-size: 12px; text-anchor: middle; fill: #666666" x="158.59" y="308.86" transform="rotate(-0 158.59 308.86)">no threshold below n = 99</text>
+</g>
+<g id="text_13">
+<text style="font-size: 12px; text-anchor: end; fill: #191919" x="433.85" y="427.29" transform="rotate(-0 433.85 427.29)">median</text>
+</g>
+<g id="line2d_22">
+<defs>
+<path id="md29ba804eb" d="M 0 3.5 C 0.92 3.5 1.81 3.13 2.47 2.47 C 3.13 1.81 3.5 0.92 3.5 0 C 3.5 -0.92 3.13 -1.81 2.47 -2.47 C 1.81 -3.13 0.92 -3.5 0 -3.5 C -0.92 -3.5 -1.81 -3.13 -2.47 -2.47 C -3.13 -1.81 -3.5 -0.92 -3.5 0 C -3.5 0.92 -3.13 1.81 -2.47 2.47 C -1.81 3.13 -0.92 3.5 0 3.5 z" style="stroke: #257de0; stroke-width: 1.5"/>
+</defs>
+<g clip-path="url(#p5762c41220)">
+<use xlink:href="#md29ba804eb" x="299.48" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="258.96" y="354.33" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="258.96" y="392.66" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="258.96" y="392.66" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.48" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="339" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="270" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="408.22" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="385.45" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="408.22" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="299.92" y="385.45" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="252" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+</g>
+</g>
+</g>
+<g id="axes_3">
+<g id="patch_7">
+<path d="M 520 431 L 892 431 L 892 201 L 520 201 L 520 431 z" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_6">
+<g id="line2d_23"/>
+<g id="text_14">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="520" y="454.59" transform="rotate(-0 520 454.59)">10</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_24"/>
+<g id="text_15">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="608.74" y="454.59" transform="rotate(-0 608.74 454.59)">30</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_25"/>
+<g id="text_16">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="705.18" y="454.59" transform="rotate(-0 705.18 454.59)">99</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_26"/>
+<g id="text_17">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="794.74" y="454.59" transform="rotate(-0 794.74 454.59)">300</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_27"/>
+<g id="text_18">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="892" y="454.59" transform="rotate(-0 892 454.59)">1000</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_6">
+<g id="line2d_28">
+<path d="M 520 431 L 892 431" clip-path="url(#p377d26f325)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_29"/>
+<g id="text_19">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="514" y="437.29" transform="rotate(-0 514 437.29)">0</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_30">
+<path d="M 520 373.5 L 892 373.5" clip-path="url(#p377d26f325)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_31"/>
+<g id="text_20">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="514" y="379.79" transform="rotate(-0 514 379.79)">5</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_32">
+<path d="M 520 316 L 892 316" clip-path="url(#p377d26f325)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_33"/>
+<g id="text_21">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="514" y="322.29" transform="rotate(-0 514 322.29)">10</text>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_34">
+<path d="M 520 258.5 L 892 258.5" clip-path="url(#p377d26f325)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_35"/>
+<g id="text_22">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="514" y="264.79" transform="rotate(-0 514 264.79)">15</text>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_36">
+<path d="M 520 201 L 892 201" clip-path="url(#p377d26f325)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_37"/>
+<g id="text_23">
+<text style="font-size: 13px; text-anchor: end; fill: #666666" x="514" y="207.29" transform="rotate(-0 514 207.29)">20</text>
+</g>
+</g>
+</g>
+<g id="FillBetweenPolyCollection_2">
+<defs>
+<path id="m787bcefdad" d="M 571.84 -304.74 L 571.84 -140.10 L 575.99 -139.94 L 579.93 -139.80 L 583.69 -139.67 L 587.28 -139.56 L 590.71 -139.45 L 594.01 -139.35 L 597.18 -139.26 L 600.23 -139.18 L 603.17 -139.10 L 606.00 -139.03 L 608.74 -138.96 L 611.39 -138.90 L 613.95 -138.84 L 616.44 -138.78 L 618.85 -138.73 L 621.19 -138.68 L 623.47 -138.63 L 625.68 -138.59 L 627.83 -138.55 L 629.93 -147.56 L 631.98 -147.30 L 633.97 -147.04 L 637.82 -146.57 L 639.68 -146.35 L 641.49 -146.14 L 643.27 -145.94 L 646.71 -145.57 L 648.37 -145.39 L 651.60 -145.06 L 653.17 -144.90 L 656.22 -144.61 L 657.70 -144.47 L 660.59 -144.21 L 663.37 -153.10 L 664.73 -152.82 L 667.38 -152.31 L 669.94 -151.83 L 672.43 -151.37 L 674.84 -150.95 L 677.18 -150.54 L 679.46 -150.16 L 681.67 -149.81 L 683.83 -149.47 L 685.92 -149.14 L 687.97 -156.84 L 690.94 -156.12 L 692.87 -155.66 L 695.67 -155.02 L 697.48 -154.62 L 700.13 -154.04 L 702.70 -153.50 L 705.18 -160.12 L 706.80 -159.66 L 709.16 -159.00 L 712.21 -158.17 L 714.43 -157.60 L 716.58 -157.05 L 718.68 -156.53 L 721.39 -162.08 L 723.37 -161.47 L 725.94 -160.69 L 728.42 -159.97 L 730.83 -159.29 L 733.17 -164.25 L 735.45 -163.48 L 737.66 -162.76 L 739.82 -162.08 L 742.43 -161.27 L 744.46 -165.70 L 746.94 -164.83 L 749.33 -164.01 L 751.66 -163.23 L 753.92 -167.10 L 756.12 -166.29 L 758.69 -165.36 L 761.17 -164.50 L 763.19 -168.01 L 765.54 -167.11 L 767.83 -166.26 L 770.42 -169.23 L 772.57 -168.38 L 775.01 -167.43 L 777.38 -170.18 L 779.69 -169.24 L 781.93 -168.35 L 784.41 -170.77 L 786.82 -169.77 L 789.17 -172.04 L 791.44 -171.06 L 793.66 -170.13 L 796.07 -172.14 L 798.42 -171.12 L 800.71 -173.01 L 803.17 -171.92 L 805.32 -173.70 L 807.88 -172.55 L 810.14 -174.13 L 812.55 -173.03 L 814.89 -174.43 L 817.17 -173.38 L 819.38 -174.72 L 821.73 -175.90 L 824.19 -174.72 L 826.41 -175.84 L 828.74 -174.73 L 831.18 -175.64 L 833.54 -176.50 L 835.84 -177.32 L 838.23 -176.14 L 840.56 -176.86 L 842.82 -177.55 L 845.16 -178.13 L 847.57 -176.91 L 849.92 -177.41 L 852.20 -177.89 L 854.54 -178.28 L 856.95 -178.59 L 859.28 -178.89 L 861.55 -179.17 L 863.87 -179.38 L 866.24 -179.52 L 868.65 -179.60 L 870.99 -179.68 L 873.26 -179.76 L 875.57 -179.78 L 877.91 -180.96 L 880.28 -180.85 L 882.67 -180.71 L 885.00 -180.57 L 887.34 -181.47 L 889.62 -181.28 L 892 -182.03 L 892 -208.02 L 892 -208.02 L 889.62 -207.50 L 887.34 -208.16 L 885.00 -207.45 L 882.67 -208.06 L 880.28 -208.70 L 877.91 -209.29 L 875.57 -208.26 L 873.26 -208.68 L 870.99 -209.04 L 868.65 -209.42 L 866.24 -209.82 L 863.87 -210.14 L 861.55 -210.36 L 859.28 -210.49 L 856.95 -210.62 L 854.54 -210.75 L 852.20 -210.77 L 849.92 -210.66 L 847.57 -210.54 L 845.16 -212.76 L 842.82 -212.55 L 840.56 -212.18 L 838.23 -211.79 L 835.84 -214.02 L 833.54 -213.49 L 831.18 -212.93 L 828.74 -212.32 L 826.41 -214.50 L 824.19 -213.54 L 821.73 -215.89 L 819.38 -214.91 L 817.17 -213.66 L 814.89 -215.82 L 812.55 -214.51 L 810.14 -216.83 L 807.88 -215.23 L 805.32 -217.71 L 803.17 -215.79 L 800.71 -218.20 L 798.42 -216.14 L 796.07 -218.45 L 793.66 -216.25 L 791.44 -218.43 L 789.17 -220.72 L 786.82 -218.07 L 784.41 -220.49 L 781.93 -217.63 L 779.69 -219.87 L 777.38 -222.23 L 775.01 -218.77 L 772.57 -221.24 L 770.42 -223.48 L 767.83 -219.69 L 765.54 -222.03 L 763.19 -224.50 L 761.17 -219.47 L 758.69 -222.01 L 756.12 -224.70 L 753.92 -227.08 L 751.66 -221.41 L 749.33 -223.83 L 746.94 -226.40 L 744.46 -229.12 L 742.43 -222.13 L 739.82 -224.88 L 737.66 -227.20 L 735.45 -229.66 L 733.17 -232.25 L 730.83 -224.10 L 728.42 -226.68 L 725.94 -229.43 L 723.37 -232.34 L 721.39 -234.65 L 718.68 -225.00 L 716.58 -227.26 L 714.43 -229.64 L 712.21 -232.16 L 709.16 -235.72 L 706.80 -238.58 L 705.18 -240.58 L 702.70 -227.60 L 700.13 -230.45 L 697.48 -233.48 L 695.67 -235.61 L 692.87 -239.00 L 690.94 -241.38 L 687.97 -245.18 L 685.92 -227.29 L 683.83 -229.60 L 681.67 -232.03 L 679.46 -234.59 L 677.18 -237.30 L 674.84 -240.15 L 672.43 -243.18 L 669.94 -246.39 L 667.38 -249.79 L 664.73 -253.42 L 663.37 -255.32 L 660.59 -229.62 L 657.70 -232.87 L 656.22 -234.59 L 653.17 -238.21 L 651.60 -240.12 L 648.37 -244.17 L 646.71 -246.31 L 643.27 -250.87 L 641.49 -253.30 L 639.68 -255.83 L 637.82 -258.47 L 633.97 -264.13 L 631.98 -267.16 L 629.93 -270.34 L 627.83 -224.17 L 625.68 -226.44 L 623.47 -228.82 L 621.19 -231.33 L 618.85 -233.99 L 616.44 -236.79 L 613.95 -239.77 L 611.39 -242.93 L 608.74 -246.28 L 606.00 -249.86 L 603.17 -253.68 L 600.23 -257.77 L 597.18 -262.15 L 594.01 -266.86 L 590.71 -271.94 L 587.28 -277.44 L 583.69 -283.40 L 579.93 -289.88 L 575.99 -296.97 L 571.84 -304.74 z"/>
+</defs>
+<g clip-path="url(#p377d26f325)">
+<use xlink:href="#m787bcefdad" x="0" y="568" style="fill: #257de0; fill-opacity: 0.22"/>
+</g>
+</g>
+<g id="patch_8">
+<path d="M 520 431 L 571.84 431 L 571.84 201 L 520 201 z" clip-path="url(#p377d26f325)" style="fill: #c2c2c2; opacity: 0.25"/>
+</g>
+<g id="line2d_38">
+<path d="M 571.84 389.80 L 579.93 393.66 L 587.28 396.85 L 594.01 399.55 L 600.23 401.85 L 608.74 404.73 L 616.44 407.09 L 625.68 409.65 L 627.83 410.21 L 629.93 381.93 L 633.97 384.31 L 641.49 388.43 L 648.37 391.88 L 656.22 395.48 L 660.59 397.33 L 663.37 379.17 L 669.94 383.20 L 677.18 387.27 L 683.83 390.71 L 685.92 391.74 L 687.97 378.43 L 692.87 381.51 L 700.13 385.75 L 702.70 387.16 L 705.18 376.92 L 709.16 379.51 L 716.58 384.01 L 718.68 385.22 L 721.39 377.25 L 725.94 380.19 L 730.83 383.17 L 733.17 376.34 L 739.82 380.64 L 742.43 382.25 L 744.46 376.33 L 749.33 379.52 L 751.66 380.98 L 753.92 376.02 L 758.69 379.16 L 761.17 380.73 L 763.19 376.31 L 767.83 379.36 L 770.42 375.81 L 775.01 378.86 L 777.38 375.62 L 781.93 378.65 L 784.41 375.88 L 786.82 377.50 L 789.17 374.92 L 793.66 377.95 L 796.07 375.75 L 798.42 377.33 L 800.71 375.27 L 803.17 376.94 L 805.32 375.00 L 807.88 376.75 L 810.14 375.07 L 812.55 376.72 L 814.89 375.28 L 817.17 376.83 L 819.38 375.47 L 821.73 374.31 L 824.19 376.02 L 826.41 374.92 L 828.74 376.51 L 835.84 374.18 L 838.23 375.84 L 842.82 374.66 L 845.16 374.21 L 847.57 375.88 L 852.20 375.19 L 856.95 374.82 L 863.87 374.55 L 868.65 374.72 L 875.57 375.11 L 877.91 373.97 L 885.00 375.00 L 887.34 374.16 L 889.62 374.56 L 892 373.90 L 892 373.90" clip-path="url(#p377d26f325)" style="fill: none; stroke: #257de0; stroke-width: 2"/>
+</g>
+<g id="line2d_39">
+<path d="M 520 373.5 L 892 373.5" clip-path="url(#p377d26f325)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="line2d_40">
+<path d="M 608.74 431 L 608.74 201" clip-path="url(#p377d26f325)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="line2d_41">
+<path d="M 705.18 431 L 705.18 201" clip-path="url(#p377d26f325)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="patch_9">
+<path d="M 520 431 L 892 431" style="fill: none; stroke: #c2c2c2; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_24">
+<text style="font-size: 12px; text-anchor: end; fill: #666666" x="887.85" y="366.00" transform="rotate(-0 887.85 366.00)">α = 5 %</text>
+</g>
+<g id="text_25">
+<text style="font-size: 12px; text-anchor: end; fill: #191919" x="887.85" y="392.42" transform="rotate(-0 887.85 392.42)">median</text>
+</g>
+<g id="line2d_42">
+<g clip-path="url(#p377d26f325)">
+<use xlink:href="#md29ba804eb" x="753.48" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="712.96" y="373.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="712.96" y="373.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="712.96" y="373.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="431" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="385" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="316" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="408" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="396.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="396.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="396.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.48" y="350.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="304.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="327.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="316" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="396.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="373.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="373.5" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="362.68" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="362.68" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="385.45" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="339.91" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="328.52" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="753.92" y="351.29" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="339" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="362" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+<use xlink:href="#md29ba804eb" x="706" y="270" style="fill: #ffffff; stroke: #257de0; stroke-width: 1.5"/>
+</g>
+</g>
+</g>
+<g id="text_26">
+<text style="font-weight: 600; font-size: 20px; text-anchor: start; fill: #191919" x="32" y="48" transform="rotate(-0 32 48)">A 1 % guarantee needs 99 good images; with 30, the best is 3.2 %</text>
+</g>
+<g id="text_27">
+<text style="font-size: 14px; text-anchor: start; fill: #666666" x="32" y="70" transform="rotate(-0 32 70)">Realised false-reject rate of the split-conformal threshold: exact Beta(n − k + 1, k) median and 5–95 % band.</text>
+</g>
+<g id="text_28">
+<text style="font-size: 14px; text-anchor: start; fill: #666666" x="32" y="92" transform="rotate(-0 32 92)">Points: EXP-001, one per category and seed, each measured on 50–101 good test images (so noisier than the band).</text>
+</g>
+<g id="text_29">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="54" y="119" transform="rotate(-0 54 119)">median</text>
+</g>
+<g id="text_30">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="149" y="119" transform="rotate(-0 149 119)">5–95 % band</text>
+</g>
+<g id="text_31">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="282.12" y="119" transform="rotate(-0 282.12 119)">EXP-001, category × seed</text>
+</g>
+<g id="text_32">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="493.73" y="119" transform="rotate(-0 493.73 119)">no finite threshold</text>
+</g>
+<g id="text_33">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="32" y="509" transform="rotate(-0 32 509)">The threshold is the k-th smallest calibration score with k = ceil((n + 1)(1 − α)); k changes in whole steps, hence the saw-tooth.</text>
+</g>
+<g id="text_34">
+<text style="font-weight: 600; font-size: 13px; text-anchor: start; fill: #191919" x="32" y="167" transform="rotate(-0 32 167)">Budget α = 1 %</text>
+</g>
+<g id="text_35">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="32" y="185" transform="rotate(-0 32 185)">Realised false-reject rate (%)</text>
+</g>
+<g id="text_36">
+<text style="font-size: 12px; text-anchor: middle; fill: #666666" x="252" y="475" transform="rotate(-0 252 475)">Good calibration images n (log scale)</text>
+</g>
+<g id="text_37">
+<text style="font-weight: 600; font-size: 13px; text-anchor: start; fill: #191919" x="486" y="167" transform="rotate(-0 486 167)">Budget α = 5 %</text>
+</g>
+<g id="text_38">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="486" y="185" transform="rotate(-0 486 185)">Realised false-reject rate (%)</text>
+</g>
+<g id="text_39">
+<text style="font-size: 12px; text-anchor: middle; fill: #666666" x="706" y="475" transform="rotate(-0 706 475)">Good calibration images n (log scale)</text>
+</g>
+<g id="text_40">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="32" y="539.6" transform="rotate(-0 32 539.6)">Source: results/calibration-size.json · code 44b03e9 · VisA d0e0cb68fd236138</text>
+</g>
+</g>
+<defs>
+<clipPath id="pe835766fa8">
+<rect x="0" y="0" width="960" height="568"/>
+</clipPath>
+<clipPath id="p5762c41220">
+<rect x="66" y="201" width="372" height="230"/>
+</clipPath>
+<clipPath id="p377d26f325">
+<rect x="520" y="201" width="372" height="230"/>
+</clipPath>
+</defs>
+</svg>

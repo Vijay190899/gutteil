@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="674" viewBox="0 0 960 674" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="chart-title chart-desc">
+ <title id="chart-title">INT8 runs 7–19 % faster than FP32 on the CPU with no AUROC loss</title>
+ <desc id="chart-desc">Dot plot of batch-1 latency per part (p50 with whisker to p95, log axis) for PyTorch FP32 on the GPU and ONNX Runtime FP32 and INT8 on the CPU, for a 1 % and a 10 % memory bank. Below, a dot plot of the change in image AUROC of the two INT8 variants against ONNX FP32 per category, with a zero line. INT8 convolutions are 7 to 19 % faster than FP32. Laptop, not edge hardware.</desc>
+ <style>text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }</style>
+ <rect x="0" y="0" width="960" height="674" rx="12" ry="12" fill="#ffffff"/>
+<metadata>
+<rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:Work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:Agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:Agent>
+</dc:creator>
+</cc:Work>
+</rdf:RDF>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 674 L 960 674 L 960 0 L 0 0 L 0 674 z" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="line2d_1">
+<defs>
+<path id="mc85e41e59d" d="M 0 4.5 C 1.19 4.5 2.33 4.02 3.18 3.18 C 4.02 2.33 4.5 1.19 4.5 0 C 4.5 -1.19 4.02 -2.33 3.18 -3.18 C 2.33 -4.02 1.19 -4.5 0 -4.5 C -1.19 -4.5 -2.33 -4.02 -3.18 -3.18 C -4.02 -2.33 -4.5 -1.19 -4.5 0 C -4.5 1.19 -4.02 2.33 -3.18 3.18 C -2.33 4.02 -1.19 4.5 0 4.5 z" style="stroke: #f2a600; stroke-width: 2"/>
+</defs>
+<g>
+<use xlink:href="#mc85e41e59d" x="40" y="114.45" style="fill: #f2a600; stroke: #f2a600; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_2">
+<defs>
+<path id="m794619bc3d" d="M 0 4.5 C 1.19 4.5 2.33 4.02 3.18 3.18 C 4.02 2.33 4.5 1.19 4.5 0 C 4.5 -1.19 4.02 -2.33 3.18 -3.18 C 2.33 -4.02 1.19 -4.5 0 -4.5 C -1.19 -4.5 -2.33 -4.02 -3.18 -3.18 C -4.02 -2.33 -4.5 -1.19 -4.5 0 C -4.5 1.19 -4.02 2.33 -3.18 3.18 C -2.33 4.02 -1.19 4.5 0 4.5 z" style="stroke: #00b894; stroke-width: 2"/>
+</defs>
+<g>
+<use xlink:href="#m794619bc3d" x="175.32" y="114.45" style="fill: #00b894; stroke: #00b894; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_3">
+<defs>
+<path id="m513956f341" d="M -4.5 4.5 L 4.5 4.5 L 4.5 -4.5 L -4.5 -4.5 z" style="stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#m513956f341" x="354.32" y="114.45" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_4">
+<defs>
+<path id="m99f715c4f0" d="M -4.5 4.5 L 4.5 4.5 L 4.5 -4.5 L -4.5 -4.5 z" style="stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#m99f715c4f0" x="567.84" y="114.45" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_2">
+<path d="M 300 425 L 820 425 L 820 169 L 300 169 L 300 425 z" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_5">
+<path d="M 320.49 425 L 320.49 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_6"/>
+<g id="text_1">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="320.49" y="443.59" transform="rotate(-0 320.49 443.59)">10</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_7">
+<path d="M 407.90 425 L 407.90 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_8"/>
+<g id="text_2">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="407.90" y="443.59" transform="rotate(-0 407.90 443.59)">20</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_9">
+<path d="M 523.46 425 L 523.46 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_10"/>
+<g id="text_3">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="523.46" y="443.59" transform="rotate(-0 523.46 443.59)">50</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_11">
+<path d="M 610.87 425 L 610.87 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_12"/>
+<g id="text_4">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="610.87" y="443.59" transform="rotate(-0 610.87 443.59)">100</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_13">
+<path d="M 698.29 425 L 698.29 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_14"/>
+<g id="text_5">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="698.29" y="443.59" transform="rotate(-0 698.29 443.59)">200</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_15">
+<path d="M 813.84 425 L 813.84 169" clip-path="url(#p9994c82879)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_16"/>
+<g id="text_6">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="813.84" y="443.59" transform="rotate(-0 813.84 443.59)">500</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_2"/>
+<g id="line2d_17">
+<path d="M 379.64 207 L 383.15 207 M 383.15 204 L 383.15 210" style="fill: none; stroke: #f2a600; stroke-width: 2"/>
+</g>
+<g id="line2d_18">
+<path d="M 474.00 235 L 479.36 235 M 479.36 232 L 479.36 238" style="fill: none; stroke: #00b894; stroke-width: 2"/>
+</g>
+<g id="line2d_19">
+<path d="M 451.90 263 L 454.92 263 M 454.92 260 L 454.92 266" style="fill: none; stroke: #6a4ce2; stroke-width: 2"/>
+</g>
+<g id="line2d_20">
+<path d="M 480.74 291 L 490.66 291 M 490.66 288 L 490.66 294" style="fill: none; stroke: #6a4ce2; stroke-width: 2"/>
+</g>
+<g id="line2d_21">
+<path d="M 613.80 355 L 618.41 355 M 618.41 352 L 618.41 358" style="fill: none; stroke: #f2a600; stroke-width: 2"/>
+</g>
+<g id="line2d_22">
+<path d="M 699.82 383 L 736.51 383 M 736.51 380 L 736.51 386" style="fill: none; stroke: #00b894; stroke-width: 2"/>
+</g>
+<g id="line2d_23">
+<path d="M 686.00 411 L 690.68 411 M 690.68 408 L 690.68 414" style="fill: none; stroke: #6a4ce2; stroke-width: 2"/>
+</g>
+<g id="patch_3">
+<path d="M 300 425 L 820 425" style="fill: none; stroke: #c2c2c2; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="line2d_24">
+<defs>
+<path id="m58b9ae2932" d="M 0 5 C 1.32 5 2.59 4.47 3.53 3.53 C 4.47 2.59 5 1.32 5 0 C 5 -1.32 4.47 -2.59 3.53 -3.53 C 2.59 -4.47 1.32 -5 0 -5 C -1.32 -5 -2.59 -4.47 -3.53 -3.53 C -4.47 -2.59 -5 -1.32 -5 0 C -5 1.32 -4.47 2.59 -3.53 3.53 C -2.59 4.47 -1.32 5 0 5 z" style="stroke: #f2a600; stroke-width: 2"/>
+</defs>
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m58b9ae2932" x="379.64" y="207" style="fill: #f2a600; stroke: #f2a600; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_25">
+<defs>
+<path id="m7b4767c350" d="M 0 5 C 1.32 5 2.59 4.47 3.53 3.53 C 4.47 2.59 5 1.32 5 0 C 5 -1.32 4.47 -2.59 3.53 -3.53 C 2.59 -4.47 1.32 -5 0 -5 C -1.32 -5 -2.59 -4.47 -3.53 -3.53 C -4.47 -2.59 -5 -1.32 -5 0 C -5 1.32 -4.47 2.59 -3.53 3.53 C -2.59 4.47 -1.32 5 0 5 z" style="stroke: #00b894; stroke-width: 2"/>
+</defs>
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m7b4767c350" x="474.00" y="235" style="fill: #00b894; stroke: #00b894; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_26">
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m513956f341" x="451.90" y="263" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_27">
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m99f715c4f0" x="480.74" y="291" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_28">
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m58b9ae2932" x="613.80" y="355" style="fill: #f2a600; stroke: #f2a600; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_29">
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m7b4767c350" x="699.82" y="383" style="fill: #00b894; stroke: #00b894; stroke-width: 2"/>
+</g>
+</g>
+<g id="line2d_30">
+<g clip-path="url(#p9994c82879)">
+<use xlink:href="#m513956f341" x="686.00" y="411" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+</g>
+<g id="axes_3">
+<g id="patch_4">
+<path d="M 300 596 L 820 596 L 820 512 L 300 512 L 300 596 z" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_7">
+<g id="line2d_31">
+<path d="M 300 596 L 300 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_32"/>
+<g id="text_7">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="300" y="614.59" transform="rotate(-0 300 614.59)">−4</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_33">
+<path d="M 430 596 L 430 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_34"/>
+<g id="text_8">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="430" y="614.59" transform="rotate(-0 430 614.59)">−2</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_35">
+<path d="M 560 596 L 560 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_36"/>
+<g id="text_9">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="560" y="614.59" transform="rotate(-0 560 614.59)">0</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_37">
+<path d="M 690 596 L 690 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_38"/>
+<g id="text_10">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="690" y="614.59" transform="rotate(-0 690 614.59)">+2</text>
+</g>
+</g>
+<g id="xtick_11">
+<g id="line2d_39">
+<path d="M 820 596 L 820 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #e7e7e7"/>
+</g>
+<g id="line2d_40"/>
+<g id="text_11">
+<text style="font-size: 13px; text-anchor: middle; fill: #666666" x="820" y="614.59" transform="rotate(-0 820 614.59)">+4</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_4"/>
+<g id="line2d_41">
+<path d="M 560 596 L 560 512" clip-path="url(#p7950bc505b)" style="fill: none; stroke: #666666"/>
+</g>
+<g id="patch_5">
+<path d="M 300 596 L 820 596" style="fill: none; stroke: #c2c2c2; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="line2d_42">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m513956f341" x="570.4" y="521" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_43">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m99f715c4f0" x="569.75" y="531" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_44">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m513956f341" x="614.92" y="549" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_45">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m99f715c4f0" x="766.7" y="559" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_46">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m513956f341" x="586" y="577" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_47">
+<g clip-path="url(#p7950bc505b)">
+<use xlink:href="#m99f715c4f0" x="563.25" y="587" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 2; stroke-linejoin: miter"/>
+</g>
+</g>
+</g>
+<g id="text_12">
+<text style="font-weight: 600; font-size: 20px; text-anchor: start; fill: #191919" x="32" y="48" transform="rotate(-0 32 48)">INT8 runs 7–19 % faster than FP32 on the CPU with no AUROC loss</text>
+</g>
+<g id="text_13">
+<text style="font-size: 14px; text-anchor: start; fill: #666666" x="32" y="70" transform="rotate(-0 32 70)">Batch 1, 256 × 256, 100 calls after 10 warm-up: point p50, whisker to p95. INT8 = convolutions unless “all”.</text>
+</g>
+<g id="text_14">
+<text style="font-size: 14px; text-anchor: start; fill: #666666" x="32" y="92" transform="rotate(-0 32 92)">Laptop, not edge hardware: Apple M5, ONNX Runtime 1.32.0 (CPU), PyTorch on the GPU (MPS); latency for pcb1.</text>
+</g>
+<g id="text_15">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="54" y="119" transform="rotate(-0 54 119)">PyTorch FP32</text>
+</g>
+<g id="text_16">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="189.32" y="119" transform="rotate(-0 189.32 119)">ONNX Runtime FP32</text>
+</g>
+<g id="text_17">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="368.32" y="119" transform="rotate(-0 368.32 119)">ONNX Runtime INT8, conv</text>
+</g>
+<g id="text_18">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="581.84" y="119" transform="rotate(-0 581.84 119)">ONNX Runtime INT8, all</text>
+</g>
+<g id="text_19">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="300" y="153" transform="rotate(-0 300 153)">Latency per part, batch 1 (ms, log scale)</text>
+</g>
+<g id="text_20">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="153" transform="rotate(-0 846 153)">p50 (ms)</text>
+</g>
+<g id="text_21">
+<text style="font-weight: 600; font-size: 13px; text-anchor: start; fill: #191919" x="32" y="188" transform="rotate(-0 32 188)">1 % memory bank (7,404 patches)</text>
+</g>
+<g id="text_22">
+<text style="font-weight: 600; font-size: 13px; text-anchor: start; fill: #191919" x="32" y="336" transform="rotate(-0 32 336)">10 % memory bank (74,035 patches)</text>
+</g>
+<g id="text_23">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="212" transform="rotate(-0 44 212)">PyTorch FP32 · GPU (MPS)</text>
+</g>
+<g id="text_24">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="212" transform="rotate(-0 846 212)">16</text>
+</g>
+<g id="text_25">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="240" transform="rotate(-0 44 240)">ONNX Runtime FP32 · CPU</text>
+</g>
+<g id="text_26">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="240" transform="rotate(-0 846 240)">34</text>
+</g>
+<g id="text_27">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="268" transform="rotate(-0 44 268)">ONNX Runtime INT8, conv · CPU</text>
+</g>
+<g id="text_28">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="268" transform="rotate(-0 846 268)">28</text>
+</g>
+<g id="text_29">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="296" transform="rotate(-0 44 296)">ONNX Runtime INT8, all · CPU</text>
+</g>
+<g id="text_30">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="296" transform="rotate(-0 846 296)">36</text>
+</g>
+<g id="text_31">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="360" transform="rotate(-0 44 360)">PyTorch FP32 · GPU (MPS)</text>
+</g>
+<g id="text_32">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="360" transform="rotate(-0 846 360)">102</text>
+</g>
+<g id="text_33">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="388" transform="rotate(-0 44 388)">ONNX Runtime FP32 · CPU</text>
+</g>
+<g id="text_34">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="388" transform="rotate(-0 846 388)">202</text>
+</g>
+<g id="text_35">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="416" transform="rotate(-0 44 416)">ONNX Runtime INT8, conv · CPU</text>
+</g>
+<g id="text_36">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="416" transform="rotate(-0 846 416)">181</text>
+</g>
+<g id="text_37">
+<text style="font-weight: 600; font-size: 13px; text-anchor: start; fill: #191919" x="32" y="494" transform="rotate(-0 32 494)">Change in image AUROC vs ONNX FP32 (points)</text>
+</g>
+<g id="text_38">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="32" y="512" transform="rotate(-0 32 512)">Seed 0, 1 % memory bank, threshold-free.</text>
+</g>
+<g id="text_39">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="564" y="510" transform="rotate(-0 564 510)">no difference</text>
+</g>
+<g id="text_40">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="531" transform="rotate(-0 44 531)">pcb1</text>
+</g>
+<g id="text_41">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="531" transform="rotate(-0 846 531)">+0.2 / +0.1</text>
+</g>
+<g id="text_42">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="559" transform="rotate(-0 44 559)">macaroni2</text>
+</g>
+<g id="text_43">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="559" transform="rotate(-0 846 559)">+0.8 / +3.2</text>
+</g>
+<g id="text_44">
+<text style="font-size: 13px; text-anchor: start; fill: #191919" x="44" y="587" transform="rotate(-0 44 587)">cashew</text>
+</g>
+<g id="text_45">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="587" transform="rotate(-0 846 587)">+0.4 / +0.0</text>
+</g>
+<g id="text_46">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="846" y="510" transform="rotate(-0 846 510)">conv / all</text>
+</g>
+<g id="text_47">
+<text style="font-size: 12px; text-anchor: start; fill: #666666" x="32" y="645.6" transform="rotate(-0 32 645.6)">Source: results/EXP-002.json + results/EXP-002-bank10.json · code 960bef9 · VisA d0e0cb68fd236138</text>
+</g>
+</g>
+<defs>
+<clipPath id="p9994c82879">
+<rect x="300" y="169" width="520" height="256"/>
+</clipPath>
+<clipPath id="p7950bc505b">
+<rect x="300" y="512" width="520" height="84"/>
+</clipPath>
+</defs>
+</svg>

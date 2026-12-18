@@ -136,6 +136,8 @@ cashew 32 %, 59 %, 60 %. The pooled interval hides this; the threshold table sho
 calibration-conditional threshold or more calibration images
 ([ADR-0005](../adr/0005-split-conformal-threshold.md)).
 
+<p align="center"><img src="../../assets/results-exp001-tradeoff.svg" alt="Tightening alpha from 5 % to 1 % raises escapes in the median category (pcb3) from 24 % to 46 %" width="100%"></p>
+
 **Hypothesis 2 fails for pcb1.** Its false-reject rate is above α on every seed (0/4/7 of 100 at
 α = 1 %, 11/9/10 of 100 at α = 5 %). The exact tail test below gives p = 0.0006 and 0.015 for two
 seeds at α = 1 %: the good test images of pcb1 have a heavier upper tail than its held-out good
@@ -207,6 +209,12 @@ calibration draw but a shift between calibration and test images.
 Worst first by escape rate at α = 1 %: macaroni2 (98 %), macaroni1 (94 %), capsules (61 %),
 cashew (50 %), candle (48 %). Worst by false-reject rate: pcb1 (4 % and 10 %), pipe_fryum and
 pcb4 at α = 5 % (9 % and 8 %, on 50 and 101 good images).
+
+<p align="center"><img src="../../assets/failure-cases.png" alt="Three missed defects and three rejected good parts at alpha 1 %, with the true defect outlined and the anomaly map overlaid" width="100%"></p>
+
+The figure is rebuilt from the seed-0 model by `gutteil cases`, which also checks that the
+recomputed scores reproduce the stored ones ([`results/EXP-001/cases/manifest.json`](../../results/EXP-001/cases/manifest.json)).
+Images: VisA (Zou et al., ECCV 2022), CC BY 4.0.
 
 For seed 0 at α = 1 %, the most confident escape and false reject per category are saved in
 [`results/figures/`](../../results/figures/) (VisA images, CC BY 4.0; see the README there).

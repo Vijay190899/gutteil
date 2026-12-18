@@ -15,6 +15,20 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/EXP-003.json`](../../results/EXP-003.json) | [EXP-003](../experiments/EXP-003-aupro-resolution.md) | AU-PRO at 256 px (exact and binned) and at native resolution for three categories |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
 
+## Figures
+
+Every chart is rendered by `make figures` from the files above and nothing else; CI re-renders
+them and fails if a committed chart is stale (`uv run gutteil figures --check`).
+
+| Figure | Placed in | Claim | Source |
+|---|---|---|---|
+| [`assets/results-exp001.svg`](../../assets/results-exp001.svg) | README | Pooled, the false-reject budget holds; the price is escapes (pcb1 breaks it) | `results/EXP-001.json`, `results/EXP-001-exchangeability.json` |
+| [`assets/results-exp001-vs-published.svg`](../../assets/results-exp001-vs-published.svg) | README | This PatchCore matches the VisA paper on image AUROC; the AU-PRO gap to Batzner et al. is not explained | `results/literature.json` |
+| [`assets/calibration-size.svg`](../../assets/calibration-size.svg) | README | A 1 % guarantee needs 99 good images; with 30 the best is 3.2 % | `results/calibration-size.json` |
+| [`assets/results-exp002-latency.svg`](../../assets/results-exp002-latency.svg) | README | INT8 runs 7–19 % faster than FP32 on the CPU with no AUROC loss | `results/EXP-002.json`, `results/EXP-002-bank10.json` |
+| [`assets/results-exp001-tradeoff.svg`](../../assets/results-exp001-tradeoff.svg) | EXP-001 | Tightening α from 5 % to 1 % raises escapes in the median category from 24 % to 46 % | `results/EXP-001-tradeoff.json` |
+| [`assets/failure-cases.png`](../../assets/failure-cases.png) | EXP-001 (linked from README) | What missed defects and rejected good parts look like (VisA images, CC BY 4.0) | `results/EXP-001/cases/` |
+
 Analyses that read these files (no model, no data needed):
 
 ```bash
@@ -24,4 +38,10 @@ uv run python scripts/exchangeability.py results/EXP-001/scores.csv  # calibrati
 uv run python scripts/pac_analysis.py results/EXP-001/scores.csv --results results/EXP-001.json \
     --curve-out results/calibration-size.json                        # marginal vs PAC, calibration size
 uv run python scripts/results_tables.py results/EXP-002.json
+uv run python scripts/exchangeability.py results/EXP-001/scores.csv --results results/EXP-001.json \
+    --out results/EXP-001-exchangeability.json
+uv run python scripts/tradeoff.py results/EXP-001.json results/EXP-001/scores.csv \
+    --out results/EXP-001-tradeoff.json
+uv run gutteil cases      # rebuilds results/EXP-001/cases/ (needs the data and the GPU or CPU)
+make figures              # all charts
 ```

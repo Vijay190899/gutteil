@@ -29,6 +29,8 @@ conformal calibration certifies a false-reject rate α only with n ≥ 1/α − 
 images; with the 30 images vendors like to quote, the best certifiable budget is
 1/31 ≈ 3.2 %.
 
+<p align="center"><img src="assets/calibration-size.svg" alt="A 1 % false-reject guarantee needs at least 99 good calibration images; with 30 the best certifiable budget is 3.2 %" width="100%"></p>
+
 > [!NOTE]
 > **Building in public.** Stage 0 is done and the calibration half of stage 1 is measured
 > ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). On all 12 VisA categories,
@@ -141,13 +143,17 @@ Source: [`results/EXP-001.json`](results/EXP-001.json).
 | 1 % | **1.2 %** [0.7, 1.7] (962) | **46.1 %** [44.1, 48.1] (1,200) | 1.1 % [0.6, 1.6] | 46.1 % [44.1, 48.1] |
 | 5 % | **5.1 %** [3.8, 6.5] (962) | **26.7 %** [24.6, 28.7] (1,200) | 4.9 % [3.7, 6.3] | 26.7 % [24.6, 28.7] |
 
+<p align="center"><img src="assets/results-exp001.svg" alt="Pooled over 12 VisA categories the false-reject rate stays at the budget (1.2 % at alpha 1 %, 5.1 % at 5 %) while 46 % and 27 % of defects escape; pcb1 breaks the budget" width="100%"></p>
+
 **The guarantee holds when pooled.** Both pooled intervals contain the budget, and simulation over
 20,000 synthetic calibration draws confirms the rule itself (`tests/test_calibration.py`). At
 α = 1 % every category's threshold is its largest calibration score (k = n for n = 100–181), so
 one unusual good image sets it: candle's escape rate moves from 32 % to 69 % between seeds.
 
 **A low budget is paid for in escapes.** Halving the defects that slip through needs a looser
-budget or a better model, not a cleverer threshold. Worst categories first:
+budget or a better model, not a cleverer threshold. What the misses look like is shown in the
+[failure-case figure](docs/experiments/EXP-001-patchcore-visa-conformal.md#failure-slices).
+Worst categories first:
 
 | Category | n fit / cal / test good / defective | FRR α = 1 % | Escape α = 1 % | FRR α = 5 % | Escape α = 5 % | Image AUROC |
 |---|---|---|---|---|---|---|
@@ -183,7 +189,9 @@ The VisA paper does not state its resolution or coreset size, so half a point ei
 within what the settings explain. Our AU-PRO is ten points above the 79.7 that Batzner et al.
 report for PatchCore; evaluating at native resolution changes ours by only −1.4 to +2.5 points
 ([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)), so that gap is not explained and we
-claim nothing from it. The two multiple-instance
+claim nothing from it.
+
+<p align="center"><img src="assets/results-exp001-vs-published.svg" alt="This PatchCore matches the VisA paper on image AUROC (92.0 against 92.4); per-category image AUROC and AU-PRO with the published means" width="100%"></p> The two multiple-instance
 categories with free-floating parts (macaroni2 at 0.64, capsules at 0.75) are where PatchCore
 is weakest.
 
@@ -204,6 +212,8 @@ this CPU; the heat maps lose more (AU-PRO −0.3 to −1.9 points, −9.2 with t
 Quantising the distance search too is slower than FP32 on ONNX Runtime for ARM. The memory bank
 dominates CPU latency: 202 ms with the 10 % bank of EXP-001 against 34 ms with 1 %, at the same
 image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
+
+<p align="center"><img src="assets/results-exp002-latency.svg" alt="INT8 convolutions run 7 to 19 % faster than FP32 on the laptop CPU with no loss of image AUROC; the 10 % memory bank costs 202 ms per part against 34 ms with 1 %" width="100%"></p>
 
 **What this does not show:**
 
@@ -245,7 +255,7 @@ gutteil/
 ├── scripts/              # result tables, literature check, exchangeability, coreset benchmark
 ├── results/              # committed results JSON, per-image scores, failure-case PNGs
 ├── docs/                 # plan, architecture, protocol, cards, ADRs, experiments, failures
-├── assets/               # banner
+├── assets/               # banner and result charts (rendered by `make figures`)
 ├── data/                 # downloaded data, caches, ONNX files (git-ignored)
 └── .github/              # CI, issue and pull-request templates
 ```
@@ -259,6 +269,7 @@ make test       # pytest with the 85 % coverage floor (synthetic images, no down
 make data       # download VisA + split CSV, verify SHA-256, extract, run contracts
 make eval       # EXP-001: 12 categories x 3 seeds (about 1.5 h on an M5 laptop)
 make edge       # EXP-002: ONNX export, latency, static INT8
+make figures    # charts in assets/ from the committed results (CI checks they are fresh)
 ```
 
 Python 3.12 with [uv](https://docs.astral.sh/uv/). On macOS the backbone, coreset and

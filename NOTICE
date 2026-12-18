@@ -19,13 +19,21 @@ VisA (Visual Anomaly) dataset
   Changes made: images are resized to 256 x 256 and masks binarised at run time; no
   modified copy of the dataset is redistributed. The small committed result files
   (results/) contain per-image anomaly scores that reference VisA file names, and a few
-  downscaled VisA images with heat-map overlays (results/figures/), which are adaptations
-  under CC BY 4.0.
+  downscaled VisA images with heat-map overlays (results/figures/, results/EXP-001/cases/ and
+  assets/failure-cases.png), which are adaptations under CC BY 4.0.
 
 MVTec AD 2 and MVTec LOCO AD (referenced for later stages, not used so far)
   MVTec Software GmbH. Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
   International (CC BY-NC-SA 4.0). Any results on these datasets will be non-commercial and
   will be released under the same licence.
+
+Fonts
+-----
+
+Inter 4.0 (Regular and SemiBold), Copyright (c) 2016 The Inter Project Authors
+(https://github.com/rsms/inter), licensed under the SIL Open Font License 1.1. The font files
+and the licence text are in src/gutteil/fonts/ (OFL.txt); they are used to render the result
+figures.
 
 Model weights
 -------------

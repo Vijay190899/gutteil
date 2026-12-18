@@ -28,6 +28,8 @@ zurückhalten, um das zu garantieren? **Genau 99.** Split-konforme Kalibrierung 
 Pseudoausschussrate α nur mit n ≥ 1/α − 1 zurückgehaltenen Gutteilbildern zu; mit den 30 Bildern,
 die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 
+<p align="center"><img src="assets/calibration-size.svg" alt="Eine Garantie von 1 % Pseudoausschuss braucht mindestens 99 gute Kalibrierbilder; mit 30 sind bestenfalls 3,2 % garantierbar" width="100%"></p>
+
 > [!NOTE]
 > **Öffentlich im Aufbau.** Stufe 0 ist abgeschlossen, die Kalibrierhälfte von Stufe 1 ist
 > gemessen ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Auf allen 12
@@ -136,6 +138,8 @@ Fit/Kalibrier-Aufteilung; 95-%-Intervalle aus einem Cluster-Bootstrap über Test
 | 1 % | **1,2 %** [0,7; 1,7] (962) | **46,1 %** [44,1; 48,1] (1.200) | 1,1 % [0,6; 1,6] | 46,1 % [44,1; 48,1] |
 | 5 % | **5,1 %** [3,8; 6,5] (962) | **26,7 %** [24,6; 28,7] (1.200) | 4,9 % [3,7; 6,3] | 26,7 % [24,6; 28,7] |
 
+<p align="center"><img src="assets/results-exp001.svg" alt="Gepoolt über 12 VisA-Kategorien bleibt der Pseudoausschuss im Budget (1,2 % bei 1 %, 5,1 % bei 5 %), während 46 % bzw. 27 % der Fehler durchrutschen; pcb1 verletzt das Budget" width="100%"></p>
+
 **Gepoolt hält die Garantie.** Beide gepoolten Intervalle enthalten das Budget; eine Simulation
 über 20.000 synthetische Kalibrierziehungen bestätigt die Regel selbst
 (`tests/test_calibration.py`). Bei α = 1 % ist der Schwellwert in jeder Kategorie der größte
@@ -143,7 +147,9 @@ Kalibrier-Score (k = n für n = 100–181). Ein einziges ungewöhnliches Gutteil
 fest: Bei candle springt der Schlupf zwischen den Seeds von 32 % auf 69 %.
 
 **Ein niedriges Budget bezahlt man mit Schlupf.** Um die durchrutschenden Fehler zu halbieren,
-braucht es ein lockereres Budget oder ein besseres Modell, keinen klügeren Schwellwert. Die
+braucht es ein lockereres Budget oder ein besseres Modell, keinen klügeren Schwellwert. Wie die
+Fehlentscheidungen aussehen, zeigt die
+[Grafik der Fehlerfälle](docs/experiments/EXP-001-patchcore-visa-conformal.md#failure-slices). Die
 schlechtesten Kategorien zuerst:
 
 | Kategorie | n Fit / Kalibrierung / Test gut / fehlerhaft | Pseudoausschuss α = 1 % | Schlupf α = 1 % | Pseudoausschuss α = 5 % | Schlupf α = 5 % | Bild-AUROC |
@@ -181,7 +187,9 @@ Das VisA-Paper nennt weder Auflösung noch Coreset-Größe; ein halber Punkt Abw
 die Einstellungen erklärbar. Unser AU-PRO liegt zehn Punkte über den 79,7, die Batzner et al. für
 PatchCore angeben; eine Auswertung in Originalauflösung ändert unseren Wert nur um −1,4 bis +2,5
 Punkte ([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Die Lücke ist also nicht erklärt,
-und wir leiten daraus nichts ab. Am schwächsten ist PatchCore bei
+und wir leiten daraus nichts ab.
+
+<p align="center"><img src="assets/results-exp001-vs-published.svg" alt="Dieses PatchCore trifft das VisA-Paper bei der Bild-AUROC (92,0 gegenüber 92,4)" width="100%"></p> Am schwächsten ist PatchCore bei
 den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mit 0,75).
 
 **Edge-Pfad auf diesem Laptop** ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): Batch 1,
@@ -203,6 +211,8 @@ Kategorien ändern INT8-Faltungen die Bild-AUROC um +0,2 bis +0,8 Punkte und sin
 langsamer als mit FP32. Die Memory Bank bestimmt die CPU-Latenz: 202 ms mit der 10-%-Bank aus
 EXP-001 gegenüber 34 ms mit 1 %, bei gleicher Bild-AUROC auf pcb1. **Das sind Laptop-, keine
 Edge-Zahlen.**
+
+<p align="center"><img src="assets/results-exp002-latency.svg" alt="INT8-Faltungen laufen auf der Laptop-CPU 7 bis 19 % schneller als FP32 ohne AUROC-Verlust" width="100%"></p>
 
 **Was das nicht zeigt:**
 
@@ -249,7 +259,7 @@ gutteil/
 ├── scripts/              # Ergebnistabellen, Literaturvergleich, Austauschbarkeit, Coreset-Benchmark
 ├── results/              # Ergebnis-JSON, Scores pro Bild, PNGs der Fehlentscheidungen
 ├── docs/                 # Plan, Architektur, Protokoll, Karten, ADRs, Experimente, Fehler
-├── assets/               # Banner
+├── assets/               # Banner und Ergebnisgrafiken (`make figures`)
 ├── data/                 # heruntergeladene Daten, Caches, ONNX-Dateien (von git ignoriert)
 └── .github/              # CI, Vorlagen für Issues und Pull Requests
 ```
@@ -263,6 +273,7 @@ make test       # pytest mit 85-%-Abdeckungsgrenze (synthetische Bilder, keine D
 make data       # VisA + Split-CSV laden, SHA-256 prüfen, entpacken, Datenverträge prüfen
 make eval       # EXP-001: 12 Kategorien × 3 Seeds (etwa 1,5 h auf einem M5-Laptop)
 make edge       # EXP-002: ONNX-Export, Latenz, statisches INT8
+make figures    # Grafiken in assets/ aus den eingecheckten Ergebnissen (CI prüft Aktualität)
 ```
 
 Python 3.12 mit [uv](https://docs.astral.sh/uv/). Unter macOS laufen Backbone, Coreset und
