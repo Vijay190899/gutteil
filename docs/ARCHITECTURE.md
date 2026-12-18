@@ -3,8 +3,9 @@
 This document describes the **full target system** and marks, for every part, whether it is
 **built** (code in this repository, tested, used by a recorded experiment) or **planned**
 (designed in a Proposed ADR, not yet built). Today's code is the model, the calibration and
-decision layer, evaluation, tracking and the ONNX/INT8 export path; everything on the station
-and in the fleet is planned.
+decision layer, evaluation, tracking, the ONNX/INT8 export path, the model package, the C++
+inference runner and the capture tool for own parts; the station agent, its protocols and the
+fleet are planned.
 
 Legend used in the diagrams: **[built]** exists now · **[planned]** designed, not built.
 
@@ -42,7 +43,7 @@ C4Container
   System_Ext(plc, "PLC / MES")
 
   Container_Boundary(station, "Edge station, one per inspection point (three simulated on k3s)") {
-    Container(runner, "Inference runner", "C++17, ONNX Runtime / TensorRT / OpenVINO", "[planned] image to score and heatmap; ONNX graph [built]")
+    Container(runner, "Inference runner", "C++17, ONNX Runtime / TensorRT / OpenVINO", "[built: C++ runner on ONNX Runtime CPU, model package] [planned: TensorRT, OpenVINO, gRPC]")
     Container(agent, "Station agent", "Python", "[planned] threshold record, decision [built], OPC UA, MQTT, OTA client, drift statistics")
     ContainerDb(buffer, "Local buffer", "SQLite", "[planned] verdicts while offline")
   }
@@ -103,7 +104,12 @@ flowchart LR
     edge["edge<br/>ONNX, latency, static INT8"]
     log["logs + errors<br/>JSON logs, error taxonomy"]
   end
-  cli["cli: data, exp001, exp002, figures"]
+  subgraph station["station side [built]"]
+    pkg["package + package_build<br/>manifest, thresholds per precision, checksums"]
+    cpp["edge/cpp gutteil-runner<br/>C++17, ONNX Runtime, Pillow-exact resize"]
+    cap["capture + owndata<br/>own parts, quality band, contract, split"]
+  end
+  cli["cli: data, exp001-008, figures, package, judge, capture, own-split"]
 
   dl --> visa --> con --> spl --> ev
   feat --> pc --> ev
@@ -117,7 +123,21 @@ flowchart LR
   cli --> ev
   cli --> edge
   cli --> fig
+  edge --> pkg
+  cal --> pkg
+  pkg --> cpp
+  cli --> pkg
+  cli --> cap
+  cap -.->|own-part data set| spl
 ```
+
+A **model package** ([ADR-0018](adr/0018-model-package-format.md)) is what leaves the
+training side: the ONNX graph(s), the preprocessing spec, τ per α and precision (calibrated
+through the package's own preprocessing), provenance and SHA-256 checksums. The C++ runner
+([ADR-0019](adr/0019-cpp-runner-implementation.md)) and the Python reference (`gutteil judge`)
+both execute it and print the same JSON line per part; CI holds them to the same scores. The
+capture tool ([ADR-0020](adr/0020-own-part-capture-and-split.md)) produces the own-part data
+set that stage 3 needs.
 
 The model proposes, code decides: `PatchCoreModel` returns a score and a map;
 `calibration.split_conformal_threshold` turns held-out good scores into τ; `decision.decide`
@@ -136,8 +156,8 @@ flowchart TB
     K --> L["results JSON + MLflow"]
     E --> M["ONNX graph<br/>bank as constant"] --> N["INT8 QDQ<br/>calibrated on fit images"]
   end
-  subgraph online["On the line [planned]"]
-    P["camera frame"] --> Q["runner: score + map"] --> R["agent: score > tau ?"]
+  subgraph online["On the line [runner built; agent, PLC and broker planned]"]
+    P["camera frame"] --> Q["runner: score + map [built]"] --> R["agent: score > tau ?"]
     R --> S["verdict to PLC (OPC UA)"]
     R --> T["verdict to MES and broker (MQTT)"]
     T --> U["review queue<br/>uncertain + 2 % random"]
@@ -148,7 +168,8 @@ flowchart TB
     V --> RC["recalibrate on fresh good parts"] --> Z
     Z --> OTA["OTA: shadow, canary, fleet"] --> Q
   end
-  N -.->|release artefact| Z
+  N --> PK["model package<br/>manifest + tau per precision [built]"]
+  PK -.->|release artefact| Z
 ```
 
 Two loops keep the model honest. The **fast loop** reacts to drift (a new lamp): it reruns
@@ -274,7 +295,7 @@ one physical camera.
 | Provenance | Results JSON with git SHA (captured at start), data fingerprint, seeds, hardware, command; MLflow tags | Same, plus model version and calibration id in every verdict |
 | Errors | Typed errors with stable codes (`gutteil.errors`) | Same codes exported as Prometheus counters |
 | Logging | JSON lines with `run_id` (`gutteil.logs`) | Shipped to a central store per station |
-| Contracts | Data contracts at ingest; export parity check | Camera frame contract (size, exposure), gRPC schema |
+| Contracts | Data contracts at ingest (VisA and own captures); export parity check; package manifest validated and checksummed by both runners | Camera frame contract at the station, gRPC schema |
 | Security | Untrusted archive extracted with the tar `data` filter | OPC UA certificates, MQTT TLS, signed OTA artefacts |
 | Licences | MIT code; VisA CC BY 4.0; WRN-50 weights carry ImageNet terms | Distilled student with Apache-2.0 teacher ([ADR-0014](adr/0014-dinov2-distillation-ddp.md)) |
 

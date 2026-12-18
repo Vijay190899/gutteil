@@ -137,3 +137,22 @@ Every evaluation reports, **worst first**:
 - Comparisons with published numbers name the exact table and its setting; differences in
   setting (resolution, crop, coreset, backbone, fit-set size) are listed.
 - Each experiment record ends with a "What this does not show" section.
+
+## 9. Own captures (stage 3)
+
+Own parts photographed with `gutteil capture` follow the same protocol, with two additions
+([ADR-0020](adr/0020-own-part-capture-and-split.md), [runbook](runbooks/capture.md)):
+
+- **Split** (`gutteil own-split`): every defective image is a test image, `--test-good` good
+  images (default 50) are test images, max(⌈0.2 n⌉, n_required(α)) of the remaining good images
+  calibrate (n_required = 100 for α = 1 %, 20 for 5 %), and the rest fit the memory bank. The
+  split refuses a budget it cannot certify.
+- **Leakage rule:** frames saved without moving the part (same placement id in
+  `capture_log.jsonl`) are near-duplicates and are assigned to the same split, as whole
+  clusters. Byte-identical files are a contract violation. The data fingerprint is the SHA-256
+  over every path and file hash.
+- **Contract:** one image size per part, 8-bit RGB PNG, and file hashes equal to those in the
+  capture log.
+- **Model input:** the same preprocessing as VisA, recorded in the model package
+  ([ADR-0018](adr/0018-model-package-format.md)). Frames are stored losslessly, so the C++
+  runner and the Python reference see the same pixels.
