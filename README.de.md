@@ -35,9 +35,11 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 > Pseudoausschussrate bei **1,2 % [0,7; 1,7]** für ein Budget von 1 % und bei **5,1 % [3,8; 6,5]**
 > für 5 %. Der Preis ist der Schlupf: **46 %** bzw. **27 %** der fehlerhaften Teile kommen durch.
 > Die Bild-AUROC liegt bei **92,0**, gegenüber 92,4 für PatchCore im VisA-Paper. Eine Kategorie,
-> pcb1, verletzt die Garantie. Der ONNX- und INT8-Pfad ist gebaut und getestet; der
-> Laptop-Benchmark (EXP-002) läuft. Prüfplatz, OPC UA, Flotten-Rollout und das destillierte
-> Student-Modell sind geplant, nicht gebaut. Jede Zahl stammt aus einer eingecheckten
+> pcb1, verletzt die Garantie. Der gesamte Bewertungspfad läuft als ein ONNX-Graph; auf der
+> Laptop-CPU braucht er 34 ms pro Teil in FP32 und 28 ms mit INT8-Faltungen bei unveränderter
+> Bild-AUROC ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch
+> nicht gemessen. Prüfplatz, OPC UA, Flotten-Rollout und das destillierte Student-Modell sind
+> geplant, nicht gebaut. Jede Zahl stammt aus einer eingecheckten
 > Ergebnisdatei mit Codeversion, Datenversion, Hardware und Seed. Das
 > [Build-Log](docs/BUILD_LOG.md) dokumentiert den Fortschritt, jede Entscheidung ist ein
 > [ADR](docs/adr/README.md).
@@ -70,7 +72,7 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 | Modell | `gutteil.patchcore` | PatchCore nach dem Paper selbst implementiert: WideResNet-50 Layer 2+3, Greedy-Coreset auf Zufallsprojektion, Nächster-Nachbar-Score, geglättete Anomaliekarten | Gebaut und gemessen ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)) |
 | Entscheidung | `gutteil.calibration`, `gutteil.decision` | Split-konformer Schwellwert mit Garantie für endliche Stichproben (plus kalibrierbedingte Variante); rückverfolgbares Urteil pro Teil | Gebaut, per Simulation getestet, gemessen ([ADR-0005](docs/adr/0005-split-conformal-threshold.md)) |
 | Auswertung | `gutteil.metrics`, `gutteil.bootstrap` | Pseudoausschuss und Schlupf, Bild- und Pixel-AUROC, Pixel-AP, exaktes AU-PRO, Cluster-Bootstrap | Gebaut ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
-| Edge-Export | `gutteil.edge` | Gesamter Bewertungspfad als ein ONNX-Graph, Latenz bei Batch 1, statisches INT8, kalibriert auf Gutteilen | Gebaut und getestet ([ADR-0009](docs/adr/0009-onnx-interchange-format.md), [ADR-0010](docs/adr/0010-int8-ptq-before-qat.md)); Laptop-Benchmark EXP-002 läuft; TensorRT, OpenVINO, Jetson und Pi noch nicht gelaufen |
+| Edge-Export | `gutteil.edge` | Gesamter Bewertungspfad als ein ONNX-Graph, Latenz bei Batch 1, statisches INT8, kalibriert auf Gutteilen | Laptop-Benchmark erledigt ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms pro Teil auf der CPU mit INT8-Faltungen; TensorRT, OpenVINO, Jetson und Pi noch nicht gelaufen |
 | Prüfplatz | Runner (C++), Agent, OPC UA, MQTT, Review-Oberfläche | Urteil pro Teil an SPS und MES, mit Modellversion | Geplant ([ADR-0011](docs/adr/0011-cpp-edge-runner.md), [ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
 | Flotte | Registry, OTA, Driftmonitor, k3s | Shadow → Canary → Flotte mit Rollback; Neukalibrierung bei Drift | Geplant ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
 | Student-Modell | DINOv2 → kleines CNN, DDP | Schnelleres, permissiv lizenziertes Modell für den Prüfplatz | Geplant ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)) |
@@ -110,7 +112,7 @@ Details: [Architektur](docs/ARCHITECTURE.md) · [Auswertungsprotokoll](docs/EVAL
 |---|---|---|---|
 | 0 · Belastbare Baseline | VisA mit Fingerabdrücken und Datenverträgen, eigenes PatchCore, Auswertung mit Intervallen | Literaturmetriken im veröffentlichten Bereich, oder die Abweichung erklärt | ✅ erledigt: Bild-AUROC 92,0 gegenüber 92,4 veröffentlicht, Pixel-AUROC 98,4 gegenüber 98,4 |
 | 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie | 🔄 Kalibrierung gemessen: gepoolt eingehalten, von pcb1 verletzt; Destillation nicht begonnen |
-| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX- und INT8-Pfad gebaut; Laptop-Benchmark läuft; noch keine Gerätezahlen |
+| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX + INT8 auf dem Laptop gemessen (+0,2 Punkte AUROC, 1,19-mal schneller); noch keine Gerätezahlen |
 | 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | ⚪ |
 | 4 · Flotten-MLOps | Registry, OTA mit Shadow und Canary, Driftmonitor, Nachtraining auf k3s | Ein aufgezeichneter Beleuchtungsdrift: erkannt, neu kalibriert, behoben | ⚪ |
 | 5 · Optional | Logische Anomalien oder synthetische Fehler | Ergebnisse pro Klasse mit Intervallen | ⚪ |
@@ -180,6 +182,26 @@ ein Punkt Abweichung in jede Richtung ist durch die Einstellungen erklärbar (De
 [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Am schwächsten ist PatchCore bei
 den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mit 0,75).
 
+**Edge-Pfad auf diesem Laptop** ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): Batch 1,
+256 × 256, Median über 100 Aufrufe; pcb1 mit Memory Bank von 1 % (7.404 Patches); jede
+Genauigkeitsstufe mit eigenem konformem Schwellwert. Quelle:
+[`results/EXP-002.json`](results/EXP-002.json).
+
+| Laufzeit und Genauigkeit | p50 (ms) | p95 (ms) | Datei (MB) | Bild-AUROC | Pseudoausschuss α = 5 % | Schlupf α = 5 % |
+|---|---|---|---|---|---|---|
+| PyTorch FP32, GPU (MPS) | 16,0 | 16,4 | — | — | — | — |
+| ONNX Runtime FP32, CPU | 33,8 | 35,2 | 123,8 | 0,968 | 9 % | 6 % |
+| **ONNX Runtime INT8 (Faltungen), CPU** | **28,3** | 29,0 | 53,1 | **0,969** | 11 % | 6 % |
+| ONNX Runtime INT8 (alle Operatoren), CPU | 35,6 | 38,5 | 31,4 | 0,969 | 9 % | 8 % |
+
+**INT8 ist für die Entscheidung unbedenklich, hier aber nur wenig schneller.** Auf drei
+Kategorien ändern INT8-Faltungen die Bild-AUROC um +0,1 bis +0,8 Punkte und sind auf dieser CPU
+1,07- bis 1,19-mal schneller als FP32; die Heatmaps verlieren mehr (AU-PRO −0,3 bis −1,9 Punkte,
+−9,2 mit der 10-%-Bank). Wird auch die Distanzsuche quantisiert, ist ONNX Runtime auf ARM
+langsamer als mit FP32. Die Memory Bank bestimmt die CPU-Latenz: 202 ms mit der 10-%-Bank aus
+EXP-001 gegenüber 34 ms mit 1 %, bei gleicher Bild-AUROC auf pcb1. **Das sind Laptop-, keine
+Edge-Zahlen.**
+
 **Was das nicht zeigt:**
 
 - **Beleuchtungsdrift, andere Kameras oder echte Serienteile.** Die VisA-Fehler wurden von Hand
@@ -189,7 +211,8 @@ den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mi
   Pseudoausschussrate von 1 % als null, eine oder zwei Ausschleusungen; eng sind nur die
   gepoolten Zahlen.
 - **Zahlen auf Edge-Hardware.** Für Jetson, Raspberry Pi, TensorRT und OpenVINO gibt es noch kein
-  Ergebnis; EXP-002 läuft nur auf dem Laptop.
+  Ergebnis; EXP-002 lief auf einem geteilten Laptop, ein Seed, nur der Modellaufruf (ohne Kamera,
+  Skalierung oder I/O).
 - **Einen Prüfplatz.** OPC UA, MQTT, der C++-Runner, OTA-Rollout und die Review-Oberfläche sind
   entworfen ([ARCHITECTURE](docs/ARCHITECTURE.md)), nicht gebaut.
 - **Ein trainiertes Modell.** Die Baseline baut eine Memory Bank; das destillierte Student-Modell

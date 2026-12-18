@@ -35,9 +35,11 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 > with three seeds, a split-conformal threshold keeps the pooled false-reject rate at
 > **1.2 % [0.7, 1.7]** for a 1 % budget and **5.1 % [3.8, 6.5]** for a 5 % budget. The price is the
 > escape rate: **46 %** and **27 %** of defective parts pass. Image AUROC is **92.0**, against
-> 92.4 for PatchCore in the VisA paper. One category, pcb1, breaks the guarantee. The ONNX and INT8
-> path is built and tested; the laptop benchmark (EXP-002) is running. Station, OPC UA, fleet
-> rollout and the distilled student are planned, not built. Every number here comes from a
+> 92.4 for PatchCore in the VisA paper. One category, pcb1, breaks the guarantee. The whole
+> scoring path runs as one ONNX graph; on this laptop's CPU it takes 34 ms per part in FP32 and
+> 28 ms with INT8 convolutions at unchanged image AUROC
+> ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); edge devices are not yet measured.
+> Station, OPC UA, fleet rollout and the distilled student are planned, not built. Every number here comes from a
 > committed result file that names the code version, data version, hardware and seed. The
 > [build log](docs/BUILD_LOG.md) records progress, and every decision is an [ADR](docs/adr/README.md).
 
@@ -48,8 +50,9 @@ nur auf Gutteilen aufgebaut) bewertet jedes Teil; ein split-konform kalibrierter
 entscheidet über Gutteil oder Ausschuss und garantiert die vom Werk vorgegebene
 Pseudoausschussrate. Auf allen 12 VisA-Kategorien liegt sie gepoolt bei 1,2 % für ein Budget von
 1 % und bei 5,1 % für 5 %; dafür rutschen 46 % bzw. 27 % der fehlerhaften Teile durch. Die
-Kategorie pcb1 hält die Garantie nicht. ONNX-Export und INT8 sind gebaut, Prüfplatz, OPC UA und
-Flottenbetrieb sind geplant. Vollständige deutsche Fassung: [README.de.md](README.de.md).
+Kategorie pcb1 hält die Garantie nicht. Als ONNX-Graph braucht das Modell auf der Laptop-CPU
+34 ms pro Teil, mit INT8-Faltungen 28 ms. Prüfplatz, OPC UA und Flottenbetrieb sind geplant.
+Vollständige deutsche Fassung: [README.de.md](README.de.md).
 
 ## Why
 
@@ -78,7 +81,7 @@ Flottenbetrieb sind geplant. Vollständige deutsche Fassung: [README.de.md](READ
 | Model | `gutteil.patchcore` | PatchCore written from the paper: WideResNet-50 layer2+3 features, greedy coreset on a random projection, nearest-neighbour scoring, smoothed anomaly maps | Built and measured ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)) |
 | Decision | `gutteil.calibration`, `gutteil.decision` | Split-conformal threshold with a finite-sample false-reject guarantee (plus a calibration-conditional variant); traceable verdict per part | Built, simulation-tested, measured ([ADR-0005](docs/adr/0005-split-conformal-threshold.md)) |
 | Evaluation | `gutteil.metrics`, `gutteil.bootstrap` | False-reject and escape rate, image and pixel AUROC, pixel AP, exact AU-PRO, cluster bootstrap intervals | Built ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
-| Edge export | `gutteil.edge` | Whole scoring path as one ONNX graph, batch-1 latency, static INT8 calibrated on good parts | Built and tested ([ADR-0009](docs/adr/0009-onnx-interchange-format.md), [ADR-0010](docs/adr/0010-int8-ptq-before-qat.md)); laptop benchmark EXP-002 running; TensorRT, OpenVINO, Jetson and Pi not yet run |
+| Edge export | `gutteil.edge` | Whole scoring path as one ONNX graph, batch-1 latency, static INT8 calibrated on good parts | Laptop benchmark done ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms per part on the CPU with INT8 convolutions; TensorRT, OpenVINO, Jetson and Pi not yet run |
 | Station | runner (C++), agent, OPC UA, MQTT, review UI | Per-part verdicts to PLC and MES with model version | Planned ([ADR-0011](docs/adr/0011-cpp-edge-runner.md), [ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
 | Fleet | registry, OTA, drift monitor, k3s | Shadow → canary → fleet with rollback; recalibration on drift | Planned ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
 | Student | DINOv2 → small CNN, DDP | Faster, permissively licensed model for the edge | Planned ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)) |
@@ -116,7 +119,7 @@ Details: [architecture](docs/ARCHITECTURE.md) · [evaluation protocol](docs/EVAL
 |---|---|---|---|
 | 0 · Baseline you can trust | VisA with fingerprints and contracts, own PatchCore, evaluation harness with CIs | Literature metrics within published ranges, or the gap explained | ✅ done: image AUROC 92.0 vs 92.4 published, pixel AUROC 98.4 vs 98.4 |
 | 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category | 🔄 calibration measured: holds pooled, broken by pcb1; distillation not started |
-| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX and INT8 path built; laptop benchmark running; no device numbers yet |
+| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX + INT8 measured on the laptop (+0.2 points AUROC, 1.19× faster); no device numbers yet |
 | 3 · Edge station | Agent, OPC UA and MQTT, review UI | End-to-end demo video on own parts | ⚪ |
 | 4 · Fleet MLOps | Registry, OTA shadow and canary, drift monitor, retraining on k3s | One recorded lighting-drift incident: detected, recalibrated, recovered | ⚪ |
 | 5 · Optional | Logical anomalies or synthetic defects | Per-class results with CIs | ⚪ |
@@ -182,14 +185,32 @@ backbone, so a point either way is within what the settings explain; the details
 categories with free-floating parts (macaroni2 at 0.64, capsules at 0.75) are where PatchCore
 is weakest.
 
+**Edge path on this laptop** ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): batch 1,
+256 × 256, p50 over 100 calls; pcb1 with a 1 % memory bank (7,404 patches); each precision
+with its own conformal threshold. Source: [`results/EXP-002.json`](results/EXP-002.json).
+
+| Runtime and precision | p50 (ms) | p95 (ms) | File (MB) | Image AUROC | FRR α = 5 % | Escape α = 5 % |
+|---|---|---|---|---|---|---|
+| PyTorch FP32, GPU (MPS) | 16.0 | 16.4 | — | — | — | — |
+| ONNX Runtime FP32, CPU | 33.8 | 35.2 | 123.8 | 0.968 | 9 % | 6 % |
+| **ONNX Runtime INT8 (convolutions), CPU** | **28.3** | 29.0 | 53.1 | **0.969** | 11 % | 6 % |
+| ONNX Runtime INT8 (all ops), CPU | 35.6 | 38.5 | 31.4 | 0.969 | 9 % | 8 % |
+
+**INT8 is safe for the decision but only a little faster here.** On three categories, INT8
+convolutions change image AUROC by +0.1 to +0.8 points and run 1.07–1.19× faster than FP32 on
+this CPU; the heat maps lose more (AU-PRO −0.3 to −1.9 points, −9.2 with the 10 % bank).
+Quantising the distance search too is slower than FP32 on ONNX Runtime for ARM. The memory bank
+dominates CPU latency: 202 ms with the 10 % bank of EXP-001 against 34 ms with 1 %, at the same
+image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
+
 **What this does not show:**
 
 - **Lighting drift, other cameras or real production parts.** VisA's defects were made by hand
   under one controlled set-up. The drift monitor and the recorded drift incident are stage 4.
 - **Per-category guarantees with precision.** 50–101 good test images per category measure a
   1 % false-reject rate as zero, one or two rejections; only the pooled numbers are tight.
-- **Edge numbers.** No Jetson, Raspberry Pi, TensorRT or OpenVINO result exists yet; EXP-002 runs
-  on the laptop only.
+- **Edge numbers.** No Jetson, Raspberry Pi, TensorRT or OpenVINO result exists yet; EXP-002 ran
+  on a shared laptop, one seed, model call only (no camera, resize or I/O).
 - **A station.** OPC UA, MQTT, the C++ runner, OTA rollout and the review UI are designed
   ([ARCHITECTURE](docs/ARCHITECTURE.md)), not built.
 - **A trained model.** The baseline builds a memory bank; the distilled student (stage 1) does

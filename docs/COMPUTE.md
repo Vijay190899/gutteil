@@ -25,7 +25,7 @@ latency table.
 | Date | Job | Hardware | Wall time | Cost |
 |---|---|---|---|---|
 | 2026-12-17 | VisA download (1.93 GB) and contracts | laptop | ~25 min download, 8 s checks | €0 |
-| 2026-12-17 | EXP-001, 12 categories × 3 seeds | laptop (MPS) | see `results/EXP-001.json` `meta.wall_time_s` | €0 |
-| 2026-12-17 | EXP-002, ONNX/INT8 on 3 categories | laptop (CPU, MPS) | see `results/EXP-002.json` `meta.wall_time_s` | €0 |
+| 2026-12-17 | EXP-001, 12 categories × 3 seeds | laptop (MPS) | 101 min, peak 4.7 GB | €0 |
+| 2026-12-18 | EXP-002, ONNX/INT8 on 3 categories + 10 % bank on pcb1 | laptop (CPU, MPS) | 4 min + 7 min | €0 |
 
 Total spent: €0.

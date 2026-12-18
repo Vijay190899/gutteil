@@ -70,7 +70,8 @@ float32.
 - **Threshold variance at low budgets.** At α = 1 % the threshold is the largest calibration score;
   one unusual good image moves the escape rate by tens of points between calibration draws.
 - **Latency and size.** A 10 % memory bank is 74,000 × 1,024 floats; nearest-neighbour search
-  dominates CPU latency (EXP-002, running, measures it).
+  dominates CPU latency: 202 ms per part on a laptop CPU with the 10 % bank, 34 ms with a 1 % bank
+  ([EXP-002](experiments/EXP-002-onnx-latency-int8.md)).
 - **Licence of the weights.** ImageNet-trained WRN-50 weights; non-commercial terms.
 
 ## How to reproduce

@@ -10,6 +10,8 @@ versions follow the stage they close.
 - EXP-001 results: PatchCore + split-conformal thresholds on all 12 VisA categories, three
   seeds; results JSON, per-image scores, failure-case figures, comparison with published numbers.
 - README and German README with banner and badges.
+- EXP-002 results: ONNX parity, batch-1 latency and static INT8 on the laptop (1 % and 10 %
+  memory banks).
 
 - VisA download with SHA-256 pinning, safe extraction and data contracts (`gutteil data`).
 - Seeded fit / calibration / test split with a 100-image calibration floor (ADR-0006).

@@ -39,6 +39,9 @@ a nearest-neighbour search whose distances are differences of large numbers.
 - Positive: recalibrating the threshold per precision makes INT8 a fair comparison at equal α.
 - Negative: ONNX Runtime's CPU INT8 kernels on Apple silicon are not representative of
   TensorRT or OpenVINO on edge devices; EXP-002 says so.
+- Measured in EXP-002: INT8 convolutions change image AUROC by +0.1 to +0.8 points and run
+  1.07–1.19× faster than FP32 on the laptop CPU; quantising the distance MatMul as well is slower
+  than FP32 there, so the edge setting keeps distances in FP32.
 
 ## Links
 

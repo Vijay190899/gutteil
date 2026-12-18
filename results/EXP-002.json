@@ -1,0 +1,293 @@
+{
+  "categories": [
+    {
+      "bank_size": 7404,
+      "category": "pcb1",
+      "mlflow_run_id": "81626e5c79c743f6873d48de9d793ed4",
+      "n_calibration": 181,
+      "n_quant_calibration": 64,
+      "n_test": 200,
+      "onnx_vs_torch_max_rel_diff": 2.0640843137160465e-06,
+      "seed": 0,
+      "torch": {
+        "device": "mps",
+        "latency": {
+          "mean_ms": 16.035216604941525,
+          "p50_ms": 15.984103985829279,
+          "p95_ms": 16.434926752117462,
+          "runs": 100
+        },
+        "max_rel_diff_vs_cpu": 9.173708122034441e-07
+      },
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.914362166454771,
+            "escape_a01": 0.7,
+            "escape_a05": 0.06,
+            "frr_a01": 0.0,
+            "frr_a05": 0.09,
+            "image_auroc": 0.9676,
+            "threshold_a01": 1.9492031335830688,
+            "threshold_a05": 1.467260718345642
+          },
+          "file_mb": 123.8,
+          "latency": {
+            "mean_ms": 33.828647117479704,
+            "p50_ms": 33.779229008359835,
+            "p95_ms": 35.246347601059824,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_all": {
+          "accuracy": {
+            "au_pro": 0.9154083056092773,
+            "escape_a01": 0.71,
+            "escape_a05": 0.08,
+            "frr_a01": 0.0,
+            "frr_a05": 0.09,
+            "image_auroc": 0.9691,
+            "threshold_a01": 1.8838521242141724,
+            "threshold_a05": 1.3320845365524292
+          },
+          "file_mb": 31.4,
+          "latency": {
+            "mean_ms": 35.88302629068494,
+            "p50_ms": 35.634228494018316,
+            "p95_ms": 38.54944732738659,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9751893797344935
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.8990051333810014,
+            "escape_a01": 0.7,
+            "escape_a05": 0.06,
+            "frr_a01": 0.0,
+            "frr_a05": 0.11,
+            "image_auroc": 0.9692,
+            "threshold_a01": 1.9577910900115967,
+            "threshold_a05": 1.464113473892212
+          },
+          "file_mb": 53.1,
+          "latency": {
+            "mean_ms": 28.456076696165837,
+            "p50_ms": 28.348812484182417,
+            "p95_ms": 29.037031243206002,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9952028800720019
+        }
+      }
+    },
+    {
+      "bank_size": 7373,
+      "category": "macaroni2",
+      "mlflow_run_id": "999ca2bce3fa49f7ae49ec885a762402",
+      "n_calibration": 180,
+      "n_quant_calibration": 64,
+      "n_test": 200,
+      "onnx_vs_torch_max_rel_diff": 1.6753194769807238e-06,
+      "seed": 0,
+      "torch": {
+        "device": "mps",
+        "latency": {
+          "mean_ms": 16.495625430252403,
+          "p50_ms": 16.25637451070361,
+          "p95_ms": 17.596433305880055,
+          "runs": 100
+        },
+        "max_rel_diff_vs_cpu": 1.868625531642465e-06
+      },
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.7779526564104832,
+            "escape_a01": 0.9,
+            "escape_a05": 0.82,
+            "frr_a01": 0.03,
+            "frr_a05": 0.04,
+            "image_auroc": 0.6656,
+            "threshold_a01": 1.7758723497390747,
+            "threshold_a05": 1.689274787902832
+          },
+          "file_mb": 123.6,
+          "latency": {
+            "mean_ms": 37.43547502963338,
+            "p50_ms": 37.44214598555118,
+            "p95_ms": 38.59430003503803,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_all": {
+          "accuracy": {
+            "au_pro": 0.7662296380605644,
+            "escape_a01": 0.9,
+            "escape_a05": 0.8,
+            "frr_a01": 0.01,
+            "frr_a05": 0.06,
+            "image_auroc": 0.6974,
+            "threshold_a01": 1.6550503969192505,
+            "threshold_a05": 1.551505208015442
+          },
+          "file_mb": 31.4,
+          "latency": {
+            "mean_ms": 41.49214249337092,
+            "p50_ms": 41.678562498418614,
+            "p95_ms": 44.10707264614757,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.912030300757519
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.7744946136228361,
+            "escape_a01": 0.9,
+            "escape_a05": 0.82,
+            "frr_a01": 0.03,
+            "frr_a05": 0.04,
+            "image_auroc": 0.6740499999999999,
+            "threshold_a01": 1.7824409008026123,
+            "threshold_a05": 1.704049825668335
+          },
+          "file_mb": 53.0,
+          "latency": {
+            "mean_ms": 36.15457995852921,
+            "p50_ms": 35.10120851569809,
+            "p95_ms": 43.29172854486387,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9789529738243458
+        }
+      }
+    },
+    {
+      "bank_size": 3584,
+      "category": "cashew",
+      "mlflow_run_id": "855dfbe495da492f99567bff4f65afe4",
+      "n_calibration": 100,
+      "n_quant_calibration": 64,
+      "n_test": 150,
+      "onnx_vs_torch_max_rel_diff": 1.6700441111387988e-06,
+      "seed": 0,
+      "torch": {
+        "device": "mps",
+        "latency": {
+          "mean_ms": 15.690480419434607,
+          "p50_ms": 15.924583509331569,
+          "p95_ms": 18.58857327606529,
+          "runs": 100
+        },
+        "max_rel_diff_vs_cpu": 1.6700440710337716e-06
+      },
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.944049981149072,
+            "escape_a01": 0.28,
+            "escape_a05": 0.21,
+            "frr_a01": 0.0,
+            "frr_a05": 0.02,
+            "image_auroc": 0.9762000000000001,
+            "threshold_a01": 1.5476429462432861,
+            "threshold_a05": 1.4973591566085815
+          },
+          "file_mb": 108.8,
+          "latency": {
+            "mean_ms": 35.11308505083434,
+            "p50_ms": 33.4003334864974,
+            "p95_ms": 43.55815414164681,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_all": {
+          "accuracy": {
+            "au_pro": 0.9403765047384294,
+            "escape_a01": 0.39,
+            "escape_a05": 0.19,
+            "frr_a01": 0.0,
+            "frr_a05": 0.0,
+            "image_auroc": 0.9767,
+            "threshold_a01": 1.5268754959106445,
+            "threshold_a05": 1.4136121273040771
+          },
+          "file_mb": 27.6,
+          "latency": {
+            "mean_ms": 32.56976119824685,
+            "p50_ms": 33.181562495883554,
+            "p95_ms": 34.65146044327412,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9937241655184675
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.9246467262667221,
+            "escape_a01": 0.29,
+            "escape_a05": 0.17,
+            "frr_a01": 0.0,
+            "frr_a05": 0.02,
+            "image_auroc": 0.9802000000000001,
+            "threshold_a01": 1.5635842084884644,
+            "threshold_a05": 1.491204857826233
+          },
+          "file_mb": 38.1,
+          "latency": {
+            "mean_ms": 28.34219919051975,
+            "p50_ms": 28.7868334853556,
+            "p95_ms": 30.640983351622708,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9942646339837327
+        }
+      }
+    }
+  ],
+  "config": {
+    "batch_size": 1,
+    "coreset_ratio": 0.01,
+    "image_size": 256,
+    "latency_runs": 100,
+    "ort_threads": "ONNX Runtime default (one intra-op thread per physical core)",
+    "quantisation": "ORT static QDQ, int8 weights per-channel, int8 activations, min-max",
+    "variants": [
+      "onnx_fp32",
+      "onnx_int8_all",
+      "onnx_int8_conv"
+    ]
+  },
+  "meta": {
+    "command": "uv run gutteil exp002 --categories pcb1 macaroni2 cashew --coreset-ratio 0.01",
+    "created_utc": "2026-12-18T00:05:45+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "experiment": "EXP-002",
+    "git_sha": "960bef942309b8ceb3f53a1654c1620384a29f65",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "note": "Measured on a shared Apple-silicon laptop, not on edge hardware; another heavy job was running. TensorRT, OpenVINO, Jetson and Raspberry Pi numbers are not yet run.",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "peak_rss_mb": 4501.0,
+    "seeds": [
+      0
+    ],
+    "wall_time_s": 261.3
+  }
+}

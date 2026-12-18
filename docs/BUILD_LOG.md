@@ -55,3 +55,9 @@ Dated entries, newest last. Times are UTC.
   and 27 %. Mean image AUROC 92.0 against 92.4 in the VisA paper. pcb1 breaks the guarantee; the
   exact Beta-Binomial tail test traces it to a heavier upper tail of its good test images.
 - **01:05** README and German README pushed with the results as tables.
+- **01:02** EXP-002 started from a clean worktree of the pushed commit, so its provenance is
+  not marked dirty by documentation edits in the main tree.
+- **01:12** EXP-002 finished. One ONNX graph reproduces PyTorch to 2 × 10⁻⁶. With a 1 % memory
+  bank the laptop CPU needs 34 ms per part in FP32 and 28 ms with INT8 convolutions, at unchanged
+  image AUROC; quantising the distance search as well is slower than FP32. The 10 % bank of
+  EXP-001 costs 202 ms. Edge devices are not measured yet.

@@ -1,0 +1,108 @@
+{
+  "categories": [
+    {
+      "bank_size": 74035,
+      "category": "pcb1",
+      "mlflow_run_id": "a79f934ac18c438eac338a8e772376a7",
+      "n_calibration": 181,
+      "n_quant_calibration": 64,
+      "n_test": 200,
+      "onnx_vs_torch_max_rel_diff": 2.426955571457893e-06,
+      "seed": 0,
+      "torch": {
+        "device": "mps",
+        "latency": {
+          "mean_ms": 102.79195795650594,
+          "p50_ms": 102.345563005656,
+          "p95_ms": 106.16179373464547,
+          "runs": 100
+        },
+        "max_rel_diff_vs_cpu": 3.1203715025185375e-06
+      },
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.9367559315844236,
+            "escape_a01": 0.7,
+            "escape_a05": 0.07,
+            "frr_a01": 0.0,
+            "frr_a05": 0.11,
+            "image_auroc": 0.9681,
+            "threshold_a01": 1.9231476783752441,
+            "threshold_a05": 1.3454011678695679
+          },
+          "file_mb": 384.3,
+          "latency": {
+            "mean_ms": 213.2471358089242,
+            "p50_ms": 202.44481298141181,
+            "p95_ms": 270.80522706091864,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.8444671275187937,
+            "escape_a01": 0.7,
+            "escape_a05": 0.06,
+            "frr_a01": 0.0,
+            "frr_a05": 0.11,
+            "image_auroc": 0.9692000000000001,
+            "threshold_a01": 1.9257092475891113,
+            "threshold_a05": 1.3490099906921387
+          },
+          "file_mb": 313.6,
+          "latency": {
+            "mean_ms": 182.1592854039045,
+            "p50_ms": 181.43566700746305,
+            "p95_ms": 188.29267502587754,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9965904147603692
+        }
+      }
+    }
+  ],
+  "config": {
+    "batch_size": 1,
+    "coreset_ratio": 0.1,
+    "image_size": 256,
+    "latency_runs": 100,
+    "ort_threads": "ONNX Runtime default (one intra-op thread per physical core)",
+    "quantisation": "ORT static QDQ, int8 weights per-channel, int8 activations, min-max",
+    "variants": [
+      "onnx_fp32",
+      "onnx_int8_conv"
+    ]
+  },
+  "meta": {
+    "command": "uv run gutteil exp002 --categories pcb1 --coreset-ratio 0.1 --no-int8-all --out results/EXP-002-bank10.json",
+    "created_utc": "2026-12-18T00:12:29+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "experiment": "EXP-002",
+    "git_sha": "960bef942309b8ceb3f53a1654c1620384a29f65",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "note": "Measured on a shared Apple-silicon laptop, not on edge hardware; another heavy job was running. TensorRT, OpenVINO, Jetson and Raspberry Pi numbers are not yet run.",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "peak_rss_mb": 4401.7,
+    "seeds": [
+      0
+    ],
+    "wall_time_s": 401.2
+  }
+}
