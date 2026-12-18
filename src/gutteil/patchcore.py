@@ -147,9 +147,15 @@ class PatchCoreScorer(nn.Module):
     bank: Tensor
     bank_sq: Tensor
     kernel: Tensor
+    roi: Tensor
 
     def __init__(
-        self, memory_bank: Tensor, image_size: int, sigma: float = 4.0, k_neighbours: int = 1
+        self,
+        memory_bank: Tensor,
+        image_size: int,
+        sigma: float = 4.0,
+        k_neighbours: int = 1,
+        roi: Tensor | None = None,
     ) -> None:
         super().__init__()
         if memory_bank.ndim != 2:
@@ -160,13 +166,24 @@ class PatchCoreScorer(nn.Module):
         self.register_buffer("kernel", gaussian_kernel1d(sigma))
         self.image_size = image_size
         self.k_neighbours = k_neighbours
+        self.use_roi = roi is not None
+        if roi is not None:
+            if roi.ndim != 2:
+                raise ValueError("roi must be a (h, w) patch mask")
+            # A constant of the module, so it is exported inside the ONNX graph.
+            self.register_buffer("roi", roi.float())
 
     def patch_scores(self, embeddings: Tensor) -> Tensor:
-        """(B, D, h, w) embeddings -> (B, h, w) nearest-neighbour distances."""
+        """(B, D, h, w) embeddings -> (B, h, w) distances; zero outside the ROI, if any."""
         b, d, h, w = embeddings.shape
         q = embeddings.permute(0, 2, 3, 1).reshape(b * h * w, d).float()
         dist = nearest_distance(q, self.bank, self.bank_sq, k=self.k_neighbours)
-        return dist.reshape(b, h, w)
+        scores = dist.reshape(b, h, w)
+        if self.use_roi:
+            if tuple(self.roi.shape) != (h, w):
+                raise ValueError(f"roi {tuple(self.roi.shape)} does not match grid {(h, w)}")
+            scores = scores * self.roi
+        return scores
 
     def anomaly_map(self, patch_scores: Tensor) -> Tensor:
         """Upsample patch scores to the input resolution and smooth with a Gaussian."""

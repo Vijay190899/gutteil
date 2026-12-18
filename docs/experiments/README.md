@@ -8,3 +8,4 @@ Every experiment has a record here, a committed results file in `results/`, and 
 | EXP-001 | Does PatchCore with a split-conformal threshold hold FRR ≤ α on VisA, and what escape rate does that buy? | done | [EXP-001](EXP-001-patchcore-visa-conformal.md) | [`results/EXP-001.json`](../../results/EXP-001.json) |
 | EXP-002 | What do ONNX export and INT8 PTQ cost in latency and accuracy on this laptop? | done | [EXP-002](EXP-002-onnx-latency-int8.md) | [`results/EXP-002.json`](../../results/EXP-002.json), [`results/EXP-002-bank10.json`](../../results/EXP-002-bank10.json) |
 | EXP-003 | Does evaluating at native resolution explain our AU-PRO against the published number? | done | [EXP-003](EXP-003-aupro-resolution.md) | [`results/EXP-003.json`](../../results/EXP-003.json) |
+| EXP-004 | Does restricting the image score to the part region cut false rejects and escapes? | pre-registered | [EXP-004](EXP-004-part-region-roi.md) | — |
