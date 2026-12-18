@@ -18,3 +18,5 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-010](FAIL-010-ort-typeinfo-dangling-shape.md) | The C++ runner rejected valid packages: it read the input shape from a destroyed object | bug | smoke test against the Python reference |
 | [FAIL-011](FAIL-011-ort-warning-on-stderr-linux.md) | On Linux an ONNX Runtime warning reached stderr before the runner's JSON error line; three CI tests failed | CI (platform difference) | the new `cpp-runner` CI job |
 | [FAIL-012](FAIL-012-portable-sha256-slow-startup.md) | The C++ runner started slower than Python: its portable SHA-256 hashed the model at a sixth of hashlib's speed | performance | dry run of the EXP-008 harness |
+| [FAIL-013](FAIL-013-embedding-store-held-twice.md) | EXP-004 peaked at 5.6 GB against a 5 GB budget: the embeddings were held twice while being joined | performance | peak memory in the results file |
+| [FAIL-014](FAIL-014-ort-chunked-calibration-drops-data.md) | ONNX Runtime's chunked INT8 calibration option silently calibrates on the last images only | tooling | an equivalence test written with the change |

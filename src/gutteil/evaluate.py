@@ -106,6 +106,18 @@ def load_batch(
     return images
 
 
+def _fill(store: Tensor | None, emb: Tensor, start: int, total: int) -> Tensor:
+    """Write one batch into a store allocated once for all images.
+
+    Collecting batches and concatenating them at the end would hold the embeddings twice
+    (1.5 GB each for 720 fit images at 256 px); filling in place keeps one copy.
+    """
+    if store is None:
+        store = torch.empty((total, *emb.shape[1:]), dtype=emb.dtype)
+    store[start : start + emb.shape[0]] = emb
+    return store
+
+
 @torch.no_grad()
 def embed_samples(
     embedder: nn.Module,
@@ -117,13 +129,15 @@ def embed_samples(
     pool: ThreadPoolExecutor,
 ) -> tuple[Tensor, tuple[int, int]]:
     """Run the backbone over ``samples``; returns (n, h*w, D) float16 CPU embeddings and (h, w)."""
-    chunks: list[Tensor] = []
+    store: Tensor | None = None
     grid = (0, 0)
     for start in range(0, len(samples), batch_size):
         batch = load_batch(root, samples[start : start + batch_size], size, pool)
         emb, grid = _embed_batch(embedder, batch, device)
-        chunks.append(emb)
-    return torch.cat(chunks), grid
+        store = _fill(store, emb, start, len(samples))
+    if store is None:
+        raise ValueError("no samples to embed")
+    return store, grid
 
 
 def _embed_batch(
@@ -143,12 +157,14 @@ def embed_arrays(
     device: torch.device,
 ) -> tuple[Tensor, tuple[int, int]]:
     """Like ``embed_samples`` for images already decoded into an (n, H, W, 3) array."""
-    chunks: list[Tensor] = []
+    store: Tensor | None = None
     grid = (0, 0)
     for start in range(0, len(images), batch_size):
         emb, grid = _embed_batch(embedder, list(images[start : start + batch_size]), device)
-        chunks.append(emb)
-    return torch.cat(chunks), grid
+        store = _fill(store, emb, start, len(images))
+    if store is None:
+        raise ValueError("no images to embed")
+    return store, grid
 
 
 @torch.no_grad()

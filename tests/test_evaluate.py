@@ -150,3 +150,22 @@ def test_alpha_one_percent_needs_enough_calibration_images(
             min_cal=20,
             alphas=(0.01,),
         )
+
+
+def test_embed_arrays_fills_one_store_in_order(tiny_embedder: PatchEmbedder) -> None:
+    import torch
+
+    from gutteil.evaluate import embed_arrays
+
+    rng = np.random.default_rng(3)
+    images = rng.integers(0, 256, size=(7, 64, 64, 3), dtype=np.uint8)
+    cpu = torch.device("cpu")
+    store, grid = embed_arrays(tiny_embedder, images, 3, cpu)  # batches of 3, 3, 1
+    one_by_one = torch.cat(
+        [embed_arrays(tiny_embedder, images[i : i + 1], 1, cpu)[0] for i in range(7)]
+    )
+    assert store.dtype == torch.float16
+    assert store.shape == (7, grid[0] * grid[1], tiny_embedder.embed_dim)
+    torch.testing.assert_close(store, one_by_one, rtol=0, atol=1e-3)
+    with pytest.raises(ValueError, match="no images"):
+        embed_arrays(tiny_embedder, images[:0], 3, cpu)

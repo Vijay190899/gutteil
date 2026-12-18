@@ -53,6 +53,56 @@ def test_int8_quantisation_runs(tiny_model: PatchCoreModel, tmp_path: Path) -> N
     assert out[1].shape == (1, 64, 64)
 
 
+def test_ort_chunked_calibration_still_drops_data(
+    tiny_model: PatchCoreModel, tmp_path: Path
+) -> None:
+    """FAIL-014: ORT's CalibMaxIntermediateOutputs calibrates on the last images only.
+
+    If this test fails, ONNX Runtime has fixed the defect and the option could bound the
+    calibration memory of ``quantize_int8``.
+    """
+    import onnx
+    from onnxruntime.quantization import (
+        CalibrationMethod,
+        QuantFormat,
+        QuantType,
+        quantize_static,
+    )
+    from onnxruntime.quantization.shape_inference import quant_pre_process
+
+    fp32 = export_onnx(tiny_model, tmp_path / "m.onnx", 64)
+    pre = tmp_path / "pre.onnx"
+    quant_pre_process(str(fp32), str(pre), skip_symbolic_shape=True)
+    rng = np.random.default_rng(2)
+    calib = [rng.random((3, 64, 64), dtype=np.float32) for _ in range(5)]
+
+    def scales(name: str, images: list[np.ndarray], extra: dict[str, int]) -> dict[str, float]:
+        quantize_static(
+            str(pre),
+            str(tmp_path / name),
+            GoodImageReader(images),
+            quant_format=QuantFormat.QDQ,
+            activation_type=QuantType.QInt8,
+            weight_type=QuantType.QInt8,
+            per_channel=True,
+            op_types_to_quantize=["Conv"],
+            calibrate_method=CalibrationMethod.MinMax,
+            extra_options=extra,
+        )
+        g = onnx.load(str(tmp_path / name)).graph
+        return {
+            t.name: float(onnx.numpy_helper.to_array(t))
+            for t in g.initializer
+            if t.name.endswith("_scale") and not t.dims
+        }
+
+    every = scales("all.onnx", calib, {})
+    chunked = scales("chunked.onnx", calib, {"CalibMaxIntermediateOutputs": 2})
+    last_only = scales("last.onnx", calib[4:], {})
+    assert chunked == last_only
+    assert chunked != every
+
+
 def test_latency_ms() -> None:
     lat = latency_ms(lambda: sum(range(100)), runs=20, warmup=2)
     assert lat["runs"] == 20

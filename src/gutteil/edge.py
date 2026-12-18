@@ -135,6 +135,9 @@ def quantize_int8(
         per_channel=True,
         op_types_to_quantize=list(op_types) if op_types else None,
         calibrate_method=CalibrationMethod.MinMax,
+        # Not "CalibMaxIntermediateOutputs": in ONNX Runtime 1.32 it discards each full buffer
+        # of activations without merging its ranges, so only the last images calibrate
+        # (FAIL-014; pinned by tests/test_edge.py).
     )
     return int8_path
 
