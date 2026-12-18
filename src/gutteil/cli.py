@@ -1,4 +1,4 @@
-"""Command line: ``gutteil data | exp001 | exp002 | figures | capture | own-split | ...``."""
+"""Command line: ``gutteil data | exp001 | exp002 | figures | capture | own-split | distill ...``."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from gutteil.distill.cli import register as register_distill
 from gutteil.logs import bind_run_id, configure_logging, get_logger, new_run_id
 
 if TYPE_CHECKING:
@@ -404,6 +405,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--test-good", type=int, default=50, help="good images held out for testing")
     p.set_defaults(func=cmd_own_split)
+
+    register_distill(sub)
     return parser
 
 
