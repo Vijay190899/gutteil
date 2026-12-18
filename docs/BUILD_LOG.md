@@ -75,3 +75,7 @@ Dated entries, newest last. Times are UTC.
   capsules, pcb2 and candle from a clean worktree and saved six failure cases (input, mask,
   map ÷ τ). All six recomputed scores match the stored EXP-001 scores to 10⁻⁴: the pipeline is
   deterministic end to end on MPS.
+- **02:00** Six result charts published after two review rounds: a written house style
+  (Inter, one type scale, fixed colours), automated checks for overlaps, bounds, font size,
+  palette and determinism, and a CI step that fails when a committed chart is stale. Review
+  caught a rounding bug that changed printed numbers ([FAIL-008](failures/FAIL-008-svg-rounding-changed-chart-numbers.md)).

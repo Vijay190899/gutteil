@@ -7,6 +7,9 @@ versions follow the stage they close.
 
 ### Added
 
+- Result charts (README and EXP-001) rendered from committed results with `make figures`,
+  figure-quality tests and a CI freshness check; Inter vendored under the OFL.
+
 - EXP-001 results: PatchCore + split-conformal thresholds on all 12 VisA categories, three
   seeds; results JSON, per-image scores, failure-case figures, comparison with published numbers.
 - README and German README with banner and badges.
