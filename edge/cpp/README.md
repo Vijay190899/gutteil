@@ -25,7 +25,7 @@ RPATH.
 ## Use
 
 ```bash
-uv run gutteil package --category pcb1 --seed 0          # writes data/packages/pcb1-s0/
+uv run gutteil package --category pcb1 --seed 0 --int8   # writes data/packages/pcb1-s0/
 R=edge/cpp/build/gutteil-runner
 $R --package data/packages/pcb1-s0 --alpha 0.01 part.png              # one or more images
 $R --package data/packages/pcb1-s0 --alpha 0.05 --dir frames/         # every PNG/JPEG, by name

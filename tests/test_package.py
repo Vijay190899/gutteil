@@ -215,12 +215,12 @@ def test_package_cli_plumbing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -
 
     monkeypatch.setattr("gutteil.package_build.build_package", fake_build)
     out = tmp_path / "p"
-    code = cli.main(
-        ["package", "--category", "pcb1", "--no-int8", "--alphas", "0.05", "--out", str(out)]
-    )
+    code = cli.main(["package", "--category", "pcb1", "--alphas", "0.05", "--out", str(out)])
     assert code == 0
     assert seen["category"] == "pcb1"
     assert seen["int8"] is False
     assert seen["alphas"] == (0.05,)
     assert seen["out_dir"] == out
     assert seen["coreset_ratio"] == 0.01
+    assert cli.main(["package", "--category", "pcb1", "--int8", "--out", str(out)]) == 0
+    assert seen["int8"] is True

@@ -2,7 +2,8 @@
 
 `gutteil capture` photographs parts for a Gutteil data set and `gutteil own-split` turns the
 captures into fit, calibration and test sets. This runbook covers the set-up, the counts you
-need, a capture session and the split.
+need, a capture session and the split. The design and its alternatives are in
+[ADR-0020](../adr/0020-own-part-capture-and-split.md).
 
 > [!IMPORTANT]
 > The tool is tested in CI with fake camera sources (an image folder, a video file and a fake

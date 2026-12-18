@@ -43,7 +43,7 @@ memory on this laptop?
 | Item | Value |
 |---|---|
 | Data | VisA, fingerprint `d0e0cb68fd236138`, official 1-class test split |
-| Packages | `gutteil package --category <c> --seed 0` (WRN-50, 1 % coreset, 256 px, FP32 + INT8 convolutions) |
+| Packages | `gutteil package --category <c> --seed 0 --int8` (WRN-50, 1 % coreset, 256 px, FP32 + INT8 convolutions) |
 | Runners | `edge/cpp/build/gutteil-runner` (ONNX Runtime 1.32.0 C++) and `gutteil judge` (onnxruntime 1.32.0 Python) |
 | Hardware | Apple M5 laptop, shared with other jobs (load average recorded per bench) |
 | Command | `make exp008` (= `uv run gutteil exp008 --categories pcb1 macaroni2 cashew`) |
