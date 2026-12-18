@@ -14,3 +14,4 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-006](FAIL-006-git-sha-read-at-end-of-run.md) | Results would have recorded the commit current at the end of a long run | provenance | review before the long run |
 | [FAIL-007](FAIL-007-coreset-float16-dot-product.md) | The coreset step rounds its dot products to float16; the docstring said float32 | documentation vs arithmetic | independent code review |
 | [FAIL-008](FAIL-008-svg-rounding-changed-chart-numbers.md) | Shrinking the chart files rounded the numbers printed in them | bug | visual review of the rendered chart |
+| [FAIL-009](FAIL-009-ddp-validation-deadlock.md) | Two-process DDP training hung at the first validation pass (uneven shards through the DDP wrapper) | bug | the 2-process gloo test |
