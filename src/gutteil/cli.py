@@ -139,6 +139,25 @@ def cmd_exp003(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cases(args: argparse.Namespace) -> int:
+    """Rebuild per-case images, masks and maps for the failure-case figure."""
+    from gutteil.cases import export_cases  # noqa: PLC0415
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    manifest = export_cases(
+        results_json=RESULTS / "EXP-001.json",
+        scores_csv=RESULTS / "EXP-001" / "scores.csv",
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        out_dir=RESULTS / "EXP-001" / "cases",
+        data_fingerprint=fp,
+        command=_command_line(),
+    )
+    return 0 if all(c["reproduced"] for c in manifest["cases"]) else 1
+
+
 def cmd_figures(args: argparse.Namespace) -> int:
     """Regenerate README figures from committed results JSON."""
     from gutteil.figures import results_figure  # noqa: PLC0415
@@ -194,6 +213,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--image-size", type=int, default=256)
     p.add_argument("--out", default=str(RESULTS / "EXP-003.json"))
     p.set_defaults(func=cmd_exp003)
+
+    p = sub.add_parser("cases", help="per-case maps for the failure-case figure (EXP-001 seed 0)")
+    p.set_defaults(func=cmd_cases)
 
     p = sub.add_parser("figures", help="results chart (SVG) from a results JSON")
     p.add_argument("--results", default=str(RESULTS / "EXP-001.json"))

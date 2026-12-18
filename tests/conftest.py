@@ -71,6 +71,8 @@ def make_synthetic_visa(
     n_test_good: int = 10,
     n_test_bad: int = 10,
     seed: int = 0,
+    defect_px: int = 14,
+    defect_rgb: tuple[int, int, int] = (250, 30, 30),
 ) -> SyntheticVisa:
     rng = np.random.default_rng(seed)
     rows: list[list[str]] = []
@@ -89,8 +91,8 @@ def make_synthetic_visa(
             img = _good_image(rng)
             mask = np.zeros((SIZE, SIZE), dtype=np.uint8)
             y, x = rng.integers(8, SIZE - 24, size=2)
-            img[y : y + 14, x : x + 14] = [250, 30, 30]
-            mask[y : y + 14, x : x + 14] = 3  # VisA stores class ids, not 255
+            img[y : y + defect_px, x : x + defect_px] = defect_rgb
+            mask[y : y + defect_px, x : x + defect_px] = 3  # VisA stores class ids, not 255
             name = f"{i:03d}.JPG"
             Image.fromarray(img).save(anomaly / name, format="PNG")
             Image.fromarray(mask).save(masks / f"{i:03d}.png")
