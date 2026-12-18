@@ -12,6 +12,7 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/literature.json`](../../results/literature.json) | EXP-001 | Per-category image AUROC/AP, pixel AUROC/AP, AU-PRO per seed, with the published PatchCore numbers they are compared with (written by `scripts/literature_check.py`) |
 | [`results/EXP-002.json`](../../results/EXP-002.json) | [EXP-002](../experiments/EXP-002-onnx-latency-int8.md) | ONNX parity, batch-1 latency (p50/p95) for PyTorch on MPS and ONNX Runtime CPU FP32/INT8, accuracy per precision with its own threshold (1 % memory bank, three categories) |
 | [`results/EXP-002-bank10.json`](../../results/EXP-002-bank10.json) | EXP-002 | The same for the 10 % memory bank of EXP-001 on pcb1 |
+| [`results/EXP-003.json`](../../results/EXP-003.json) | [EXP-003](../experiments/EXP-003-aupro-resolution.md) | AU-PRO at 256 px (exact and binned) and at native resolution for three categories |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
 
 Analyses that read these files (no model, no data needed):

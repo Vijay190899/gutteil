@@ -1,0 +1,89 @@
+{
+  "categories": [
+    {
+      "au_pro_256_binned": 0.9496264978098096,
+      "au_pro_256_exact": 0.9496360785924213,
+      "au_pro_native_binned": 0.9357250124932628,
+      "bank_size": 35840,
+      "bins": 4000,
+      "category": "cashew",
+      "n_test": 150,
+      "native_sizes_sample": [
+        [
+          1176,
+          1274
+        ]
+      ]
+    },
+    {
+      "au_pro_256_binned": 0.9367632132111533,
+      "au_pro_256_exact": 0.9367571740683,
+      "au_pro_native_binned": 0.9330407454493491,
+      "bank_size": 74035,
+      "bins": 4000,
+      "category": "pcb1",
+      "n_test": 200,
+      "native_sizes_sample": [
+        [
+          1070,
+          1404
+        ]
+      ]
+    },
+    {
+      "au_pro_256_binned": 0.8680850945308085,
+      "au_pro_256_exact": 0.8680909806819367,
+      "au_pro_native_binned": 0.8926409722924277,
+      "bank_size": 73728,
+      "bins": 4000,
+      "category": "macaroni2",
+      "n_test": 200,
+      "native_sizes_sample": [
+        [
+          1000,
+          1500
+        ]
+      ]
+    }
+  ],
+  "config": {
+    "bins": 4000,
+    "coreset_ratio": 0.1,
+    "fpr_limit": 0.3,
+    "image_size": 256,
+    "native_resize": "bilinear upsampling of the 256 x 256 map to the stored image size"
+  },
+  "mean": {
+    "au_pro_256_binned": 0.918158268517257,
+    "au_pro_256_exact": 0.9181614111142192,
+    "au_pro_native_binned": 0.9204689100783465
+  },
+  "meta": {
+    "command": "uv run gutteil exp003",
+    "created_utc": "2026-12-18T00:33:44+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "device": "mps",
+    "experiment": "EXP-003",
+    "git_sha": "a1453ddb447f2dcba35b0ce637481b8eadd8b663",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "peak_rss_mb": 4473.1,
+    "seeds": [
+      0
+    ],
+    "wall_time_s": 464.8
+  }
+}

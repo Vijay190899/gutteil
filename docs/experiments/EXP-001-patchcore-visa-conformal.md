@@ -173,10 +173,11 @@ the threshold that protects good parts sits above most defects.
 against 92.4, image AP 93.2 against 93.3, pixel AUROC 98.4 against 98.4, pixel AP 39.9 against
 38.4. The paper does not state its resolution, crop or coreset size, and our memory bank is fit
 on 78–82 % of the training images (the rest is calibration), so agreement within half a point is
-as close as the settings allow. EfficientAD reports 94.3 image AUROC with a WideResNet-101 and
-79.7 AU-PRO; our AU-PRO of 89.4 is higher, but it is computed at 256 × 256 rather than at the
-native resolution, which smooths small regions and flatters the metric. We do not claim to beat
-that number.
+as close as the settings allow. EfficientAD reports 94.3 image AUROC for PatchCore with a
+WideResNet-101 and 79.7 AU-PRO; our AU-PRO of 89.4 is ten points higher. A check at native
+resolution ([EXP-003](EXP-003-aupro-resolution.md)) moved AU-PRO by only −1.4 to +2.5 points, and
+the metric matches the published definition, so the gap is **not explained**; the settings differ
+(backbone, input size, a 1 % coreset that EXP-002 shows lowers AU-PRO). We make no claim from it.
 
 **Calibration-conditional thresholds** (`scripts/pac_analysis.py`, α = 5 %, δ = 10 %; same
 scores, recomputed offline):

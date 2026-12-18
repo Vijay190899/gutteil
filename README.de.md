@@ -177,9 +177,11 @@ Bruch. Genau diesen Fehler muss an der Linie ein Driftmonitor erkennen
 | VisA-Paper, Tabelle 6 (PatchCore, WRN-50) | 92,4 | 93,3 | 98,4 | 38,4 | — |
 | EfficientAD, Tabellen 10 und 12 (PatchCore, WRN-101, 1 %, 224 px, ohne Zuschnitt) | 94,3 | — | — | — | 79,7 |
 
-Das VisA-Paper nennt weder Auflösung noch Coreset-Größe, EfficientAD nutzt ein größeres Backbone;
-ein Punkt Abweichung in jede Richtung ist durch die Einstellungen erklärbar (Details in
-[EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Am schwächsten ist PatchCore bei
+Das VisA-Paper nennt weder Auflösung noch Coreset-Größe; ein halber Punkt Abweichung ist durch
+die Einstellungen erklärbar. Unser AU-PRO liegt zehn Punkte über den 79,7, die Batzner et al. für
+PatchCore angeben; eine Auswertung in Originalauflösung ändert unseren Wert nur um −1,4 bis +2,5
+Punkte ([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Die Lücke ist also nicht erklärt,
+und wir leiten daraus nichts ab. Am schwächsten ist PatchCore bei
 den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mit 0,75).
 
 **Edge-Pfad auf diesem Laptop** ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): Batch 1,

@@ -179,9 +179,11 @@ shows such a break. This is the failure a drift monitor must catch on a line
 | VisA paper, Table 6 (PatchCore, WRN-50) | 92.4 | 93.3 | 98.4 | 38.4 | — |
 | EfficientAD, Tables 10 and 12 (PatchCore, WRN-101, 1 %, 224 px, no crop) | 94.3 | — | — | — | 79.7 |
 
-The VisA paper does not state its resolution or coreset size, and EfficientAD uses a larger
-backbone, so a point either way is within what the settings explain; the details are in
-[EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md). The two multiple-instance
+The VisA paper does not state its resolution or coreset size, so half a point either way is
+within what the settings explain. Our AU-PRO is ten points above the 79.7 that Batzner et al.
+report for PatchCore; evaluating at native resolution changes ours by only −1.4 to +2.5 points
+([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)), so that gap is not explained and we
+claim nothing from it. The two multiple-instance
 categories with free-floating parts (macaroni2 at 0.64, capsules at 0.75) are where PatchCore
 is weakest.
 

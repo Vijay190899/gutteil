@@ -67,3 +67,7 @@ Dated entries, newest last. Times are UTC.
   covering radius within 0.05 % of float32).
 - **01:20** Result charts built to a written house style with automated overlap, font-size,
   palette and determinism checks; they wait for review on a local branch before they are pushed.
+- **01:40** Chart review asked why our AU-PRO (89.4) is ten points above Batzner et al.'s 79.7.
+  EXP-003 rebuilt seed 0 for three categories and scored AU-PRO at native resolution with a
+  streaming, histogram-based PRO curve: −1.4 to +2.5 points. The gap is not explained by
+  resolution or by the metric's definition; README and EXP-001 now say so.

@@ -10,6 +10,8 @@ versions follow the stage they close.
 - EXP-001 results: PatchCore + split-conformal thresholds on all 12 VisA categories, three
   seeds; results JSON, per-image scores, failure-case figures, comparison with published numbers.
 - README and German README with banner and badges.
+- EXP-003: AU-PRO at native resolution for three categories (the AU-PRO gap to the published
+  number is not explained by resolution).
 - EXP-002 results: ONNX parity, batch-1 latency and static INT8 on the laptop (1 % and 10 %
   memory banks).
 
