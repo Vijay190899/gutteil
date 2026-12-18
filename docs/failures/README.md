@@ -17,3 +17,4 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-009](FAIL-009-ddp-validation-deadlock.md) | Two-process DDP training hung at the first validation pass (uneven shards through the DDP wrapper) | bug | the 2-process gloo test |
 | [FAIL-010](FAIL-010-ort-typeinfo-dangling-shape.md) | The C++ runner rejected valid packages: it read the input shape from a destroyed object | bug | smoke test against the Python reference |
 | [FAIL-011](FAIL-011-ort-warning-on-stderr-linux.md) | On Linux an ONNX Runtime warning reached stderr before the runner's JSON error line; three CI tests failed | CI (platform difference) | the new `cpp-runner` CI job |
+| [FAIL-012](FAIL-012-portable-sha256-slow-startup.md) | The C++ runner started slower than Python: its portable SHA-256 hashed the model at a sixth of hashlib's speed | performance | dry run of the EXP-008 harness |

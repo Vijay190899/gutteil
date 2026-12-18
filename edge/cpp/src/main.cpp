@@ -296,7 +296,8 @@ int main(int argc, char** argv) {
   if (argc == 2 && std::string(argv[1]) == "--version") {
     std::cout << "{\"runner\":" << json_quote(kVersion)
               << ",\"onnxruntime\":" << json_quote(gutteil::onnxruntime_version())
-              << ",\"package_format\":" << gutteil::kPackageFormatVersion << "}" << std::endl;
+              << ",\"package_format\":" << gutteil::kPackageFormatVersion
+              << ",\"sha256\":" << json_quote(gutteil::sha256_backend()) << "}" << std::endl;
     return 0;
   }
   try {

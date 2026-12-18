@@ -32,7 +32,10 @@ reference. Constraints:
   for downscaling, upscaling, one-axis and tall images (the tall ones take Pillow's
   vertical-first path).
 - **No other dependencies.** A small JSON reader for the manifest (RFC 8259, duplicate keys
-  rejected) and a SHA-256 implementation, both covered by unit tests (`ctest`).
+  rejected) and a SHA-256 implementation, both covered by unit tests (`ctest`). On macOS,
+  file hashing uses CommonCrypto from the system library. The portable code hashed at about a
+  sixth of the speed of Python's `hashlib`
+  ([FAIL-012](../failures/FAIL-012-portable-sha256-slow-startup.md)).
 - **Interface.** A command line with three modes: one or more images, `--dir`, and `--bench`.
   It prints one JSON line per part: `id`, `score`, `tau`, `alpha`, `verdict`
   (`gutteil`/`ausschuss`), `precision`, `model` (package name and model hash prefix),
@@ -72,6 +75,9 @@ reference. Constraints:
 - Negative: two implementations of the preprocessing must stay identical. Tests enforce it.
 - Negative: stb_image is not hardened against hostile files (see its own security note). The
   station decodes its own camera frames, never files uploaded by others.
+- Negative: on Linux the package checksums still use the portable SHA-256 (about 0.4 GB/s),
+  which adds a few hundred milliseconds of start-up per 100 MB of model. Next step: the OS
+  crypto library or SHA-NI/ARMv8 intrinsics.
 - Negative: only two platforms are pinned. Linux aarch64 (Jetson, Raspberry Pi) needs a third
   tarball and has not been built.
 - Not built: the gRPC link to the station agent and TensorRT or OpenVINO backends

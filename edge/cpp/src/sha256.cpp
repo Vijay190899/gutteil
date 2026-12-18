@@ -6,6 +6,11 @@
 #include <stdexcept>
 #include <vector>
 
+#if defined(__APPLE__) && !defined(GUTTEIL_PORTABLE_SHA256)
+#define GUTTEIL_USE_COMMONCRYPTO 1
+#include <CommonCrypto/CommonDigest.h>
+#endif
+
 namespace gutteil {
 
 namespace {
@@ -106,18 +111,53 @@ std::string sha256_hex(const std::string& data) {
   return s.hexdigest();
 }
 
-std::string sha256_file(const std::string& path) {
+namespace {
+template <typename Update>
+void read_chunks(const std::string& path, Update&& update) {
   std::ifstream in(path, std::ios::binary);
   if (!in) throw std::runtime_error("cannot open " + path);
-  Sha256 s;
   std::vector<char> buf(1 << 20);
   while (in) {
     in.read(buf.data(), static_cast<std::streamsize>(buf.size()));
     const std::streamsize n = in.gcount();
-    if (n > 0) s.update(reinterpret_cast<const std::uint8_t*>(buf.data()), static_cast<std::size_t>(n));
+    if (n > 0) update(reinterpret_cast<const std::uint8_t*>(buf.data()), static_cast<std::size_t>(n));
   }
   if (in.bad()) throw std::runtime_error("read error in " + path);
+}
+}  // namespace
+
+#ifdef GUTTEIL_USE_COMMONCRYPTO
+std::string sha256_file(const std::string& path) {
+  CC_SHA256_CTX ctx;
+  CC_SHA256_Init(&ctx);
+  read_chunks(path, [&](const std::uint8_t* p, std::size_t n) {
+    while (n > 0) {  // CC_LONG is 32-bit
+      const auto take = static_cast<CC_LONG>(std::min<std::size_t>(n, 1u << 30));
+      CC_SHA256_Update(&ctx, p, take);
+      p += take;
+      n -= take;
+    }
+  });
+  unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+  CC_SHA256_Final(digest, &ctx);
+  std::string out;
+  char hex[3];
+  for (const unsigned char b : digest) {
+    std::snprintf(hex, sizeof hex, "%02x", b);
+    out += hex;
+  }
+  return out;
+}
+
+const char* sha256_backend() { return "commoncrypto"; }
+#else
+std::string sha256_file(const std::string& path) {
+  Sha256 s;
+  read_chunks(path, [&](const std::uint8_t* p, std::size_t n) { s.update(p, n); });
   return s.hexdigest();
 }
+
+const char* sha256_backend() { return "portable"; }
+#endif
 
 }  // namespace gutteil

@@ -70,6 +70,20 @@ void test_sha256() {
   expect_throw<std::runtime_error>([] { sha256_file("/nonexistent/file"); }, "sha256 missing");
 }
 
+void test_sha256_file(const fs::path& tmp) {
+  // sha256_file may use the operating system's implementation; it must agree with the
+  // portable one on a multi-chunk file (the reader uses 1 MiB chunks).
+  fs::create_directories(tmp);
+  std::string data(3 * (1 << 20) + 12345, '\0');
+  for (std::size_t i = 0; i < data.size(); ++i) data[i] = static_cast<char>((i * 131) % 251);
+  const fs::path f = tmp / "blob.bin";
+  std::ofstream(f, std::ios::binary) << data;
+  check(sha256_file(f.string()) == sha256_hex(data),
+        std::string("sha256_file (") + sha256_backend() + ") agrees with the portable SHA-256");
+  std::ofstream(tmp / "empty.bin", std::ios::binary);
+  check(sha256_file((tmp / "empty.bin").string()) == sha256_hex(""), "sha256_file empty file");
+}
+
 void test_json() {
   const Json j = Json::parse(
       R"( {"a": [1, -2.5e3, true, false, null], "s": "x\"\\\/\b\f\n\r\t\u00e9\ud83d\ude00",
@@ -212,6 +226,7 @@ int main() {
   const fs::path tmp = fs::temp_directory_path() / ("gutteil-runner-tests-" + std::to_string(::getpid()));
   fs::remove_all(tmp);
   test_sha256();
+  test_sha256_file(tmp / "sha");
   test_json();
   test_resize_and_tensor();
   test_manifest(tmp);
