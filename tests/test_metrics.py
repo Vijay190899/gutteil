@@ -111,3 +111,21 @@ def test_pixel_metrics() -> None:
     assert 0.5 < auc <= 1.0
     assert masks.mean() < ap <= 1.0
     assert metrics.pixel_auroc(masks, masks.astype(float)) == 1.0
+
+
+@pytest.mark.parametrize("seed", [0, 1])
+def test_binned_au_pro_matches_exact(seed: int) -> None:
+    masks, maps = _random_case(seed)
+    exact = metrics.au_pro(masks, maps)
+    pairs = list(zip(masks, maps, strict=True))
+    binned = metrics.au_pro_binned(pairs, float(maps.min()), float(maps.max()), bins=20_000)
+    assert binned == pytest.approx(exact, abs=2e-3)
+
+
+def test_binned_pro_input_errors() -> None:
+    with pytest.raises(ValueError, match="differ"):
+        metrics.pro_curve_binned([(np.zeros((2, 2), bool), np.zeros((2, 3)))], 0, 1)
+    with pytest.raises(ValueError, match="defect region"):
+        metrics.pro_curve_binned([(np.zeros((2, 2), bool), np.zeros((2, 2)))], 0, 1)
+    with pytest.raises(ValueError, match="defect-free"):
+        metrics.pro_curve_binned([(np.ones((2, 2), bool), np.zeros((2, 2)))], 0, 1)

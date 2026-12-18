@@ -14,6 +14,7 @@ curve up to FPR = 0.3 is divided by 0.3 so a perfect map scores 1.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Any
 
 import numpy as np
@@ -118,4 +119,53 @@ def area_up_to(x: FloatArray, y: FloatArray, x_max: float) -> float:
 def au_pro(masks: BoolArray, maps: FloatArray, fpr_limit: float = 0.3) -> float:
     """Normalised area under the PRO curve up to ``fpr_limit`` (1.0 is perfect)."""
     fpr, pro = pro_curve(masks, maps)
+    return area_up_to(fpr, pro, fpr_limit) / fpr_limit
+
+
+def pro_curve_binned(
+    pairs: Iterable[tuple[BoolArray, FloatArray]], lo: float, hi: float, bins: int = 4000
+) -> tuple[FloatArray, FloatArray]:
+    """PRO curve from score histograms, streaming one image at a time.
+
+    Same definition as ``pro_curve`` (8-connected regions weighted equally, FPR over all
+    defect-free pixels), but thresholds are the ``bins`` + 1 edges of a fixed grid on
+    [lo, hi]. Memory does not grow with image size, so maps can be scored at the dataset's
+    native resolution. Scores outside [lo, hi] are clipped into the end bins.
+    """
+    edges = np.linspace(lo, hi, bins + 1)
+    ok_hist = np.zeros(bins, dtype=np.int64)
+    region_counts: list[npt.NDArray[np.int64]] = []
+    for mask, amap in pairs:
+        if mask.shape != amap.shape:
+            raise ValueError(f"mask {mask.shape} and map {amap.shape} differ")
+        idx = np.clip(np.searchsorted(edges, amap.ravel(), side="right") - 1, 0, bins - 1)
+        flat_mask = mask.ravel()
+        ok_hist += np.bincount(idx[~flat_mask], minlength=bins)
+        labelled, count = ndimage.label(mask, structure=_EIGHT_CONNECTED)
+        if count:
+            lab = labelled.ravel()[flat_mask]
+            joint = np.bincount(lab * bins + idx[flat_mask], minlength=(count + 1) * bins)
+            region_counts.extend(joint.reshape(count + 1, bins)[1:])
+    if not region_counts:
+        raise ValueError("PRO needs at least one defect region")
+    n_ok = int(ok_hist.sum())
+    if n_ok == 0:
+        raise ValueError("PRO needs at least one defect-free pixel")
+    # Fraction of pixels at or above each bin's lower edge, from the top bin downwards.
+    fpr = np.cumsum(ok_hist[::-1]) / n_ok
+    regions = np.stack(region_counts).astype(np.float64)
+    overlap = np.cumsum(regions[:, ::-1], axis=1) / regions.sum(axis=1, keepdims=True)
+    pro = overlap.mean(axis=0)
+    return np.concatenate([[0.0], fpr]), np.concatenate([[0.0], pro])
+
+
+def au_pro_binned(
+    pairs: Iterable[tuple[BoolArray, FloatArray]],
+    lo: float,
+    hi: float,
+    bins: int = 4000,
+    fpr_limit: float = 0.3,
+) -> float:
+    """Normalised area under the binned PRO curve up to ``fpr_limit``."""
+    fpr, pro = pro_curve_binned(pairs, lo, hi, bins)
     return area_up_to(fpr, pro, fpr_limit) / fpr_limit

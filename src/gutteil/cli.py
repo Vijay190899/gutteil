@@ -118,6 +118,27 @@ def cmd_exp002(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_exp003(args: argparse.Namespace) -> int:
+    """AU-PRO at the working resolution against native resolution (EXP-003)."""
+    from gutteil.data.download import read_fingerprint  # noqa: PLC0415
+    from gutteil.resolution import run_aupro_resolution  # noqa: PLC0415
+
+    os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch"))
+    fp = read_fingerprint(FINGERPRINT).to_dict() if FINGERPRINT.exists() else None
+    run_aupro_resolution(
+        categories=tuple(args.categories),
+        seed=args.seed,
+        coreset_ratio=args.coreset_ratio,
+        image_size=args.image_size,
+        data_root=VISA_ROOT,
+        split_csv=SPLIT_CSV,
+        out_json=Path(args.out),
+        data_fingerprint=fp,
+        command=_command_line(),
+    )
+    return 0
+
+
 def cmd_figures(args: argparse.Namespace) -> int:
     """Regenerate README figures from committed results JSON."""
     from gutteil.figures import results_figure  # noqa: PLC0415
@@ -165,6 +186,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-mlflow", action="store_true")
     p.add_argument("--out", default=str(RESULTS / "EXP-002.json"))
     p.set_defaults(func=cmd_exp002)
+
+    p = sub.add_parser("exp003", help="AU-PRO at 256 px against native resolution")
+    p.add_argument("--categories", nargs="+", default=["cashew", "pcb1", "macaroni2"])
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--coreset-ratio", type=float, default=0.10)
+    p.add_argument("--image-size", type=int, default=256)
+    p.add_argument("--out", default=str(RESULTS / "EXP-003.json"))
+    p.set_defaults(func=cmd_exp003)
 
     p = sub.add_parser("figures", help="results chart (SVG) from a results JSON")
     p.add_argument("--results", default=str(RESULTS / "EXP-001.json"))
