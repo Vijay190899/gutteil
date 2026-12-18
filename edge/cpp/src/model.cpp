@@ -10,7 +10,9 @@ namespace gutteil {
 
 namespace {
 Ort::Env& env() {
-  static Ort::Env e(ORT_LOGGING_LEVEL_WARNING, "gutteil-runner");
+  // Errors only: ONNX Runtime's warnings (for example its PCI device discovery on Linux, FAIL-011)
+  // would otherwise interleave with the runner's own JSON error lines on stderr.
+  static Ort::Env e(ORT_LOGGING_LEVEL_ERROR, "gutteil-runner");
   return e;
 }
 

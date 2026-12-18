@@ -52,6 +52,13 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([str(RUNNER), *args], capture_output=True, text=True, check=False)
 
 
+def runner_error(stderr: str) -> dict[str, Any]:
+    """The runner's own JSON error line, wherever it is on stderr."""
+    found = [json.loads(x) for x in stderr.splitlines() if x.startswith('{"error"')]
+    assert len(found) == 1, stderr
+    return found[0]
+
+
 def lines(out: str) -> list[dict[str, Any]]:
     return [json.loads(x) for x in out.splitlines() if x.strip()]
 
@@ -176,7 +183,7 @@ def test_bad_packages_stop_with_exit_2(
     img = write_images(tmp_path, [(64, 64)])[0]
     r = run("--package", str(bad), "--alpha", "0.05", str(img))
     assert r.returncode == 2
-    err = json.loads(r.stderr.splitlines()[0])
+    err = runner_error(r.stderr)
     assert err["error"] == "bad_package"
     assert message in err["message"]
     assert r.stdout == ""
@@ -189,7 +196,7 @@ def test_tampered_model_is_refused(tiny: Path, tmp_path: Path) -> None:
     img = write_images(tmp_path, [(64, 64)])[0]
     r = run("--package", str(copy), "--alpha", "0.05", str(img))
     assert r.returncode == 2
-    assert "checksum mismatch for model.onnx" in r.stderr
+    assert "checksum mismatch for model.onnx" in runner_error(r.stderr)["message"]
 
 
 @pytest.mark.parametrize(

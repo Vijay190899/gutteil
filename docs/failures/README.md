@@ -16,3 +16,4 @@ now prevents it. Template: [TEMPLATE.md](TEMPLATE.md).
 | [FAIL-008](FAIL-008-svg-rounding-changed-chart-numbers.md) | Shrinking the chart files rounded the numbers printed in them | bug | visual review of the rendered chart |
 | [FAIL-009](FAIL-009-ddp-validation-deadlock.md) | Two-process DDP training hung at the first validation pass (uneven shards through the DDP wrapper) | bug | the 2-process gloo test |
 | [FAIL-010](FAIL-010-ort-typeinfo-dangling-shape.md) | The C++ runner rejected valid packages: it read the input shape from a destroyed object | bug | smoke test against the Python reference |
+| [FAIL-011](FAIL-011-ort-warning-on-stderr-linux.md) | On Linux an ONNX Runtime warning reached stderr before the runner's JSON error line; three CI tests failed | CI (platform difference) | the new `cpp-runner` CI job |
