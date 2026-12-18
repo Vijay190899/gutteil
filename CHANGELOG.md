@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow the stage they close.
+
+## [Unreleased]
+
+### Added
+
+- EXP-001 results: PatchCore + split-conformal thresholds on all 12 VisA categories, three
+  seeds; results JSON, per-image scores, failure-case figures, comparison with published numbers.
+- README and German README with banner and badges.
+
+- VisA download with SHA-256 pinning, safe extraction and data contracts (`gutteil data`).
+- Seeded fit / calibration / test split with a 100-image calibration floor (ADR-0006).
+- PatchCore written from the paper: WRN-50 layer2+3, greedy coreset, kNN scoring (ADR-0004).
+- Split-conformal thresholds with marginal and calibration-conditional guarantees, with
+  simulation tests (ADR-0005).
+- Metrics: false-reject and escape rate, image and pixel AUROC, pixel AP, exact AU-PRO;
+  cluster bootstrap intervals.
+- EXP-001 pipeline with MLflow tracking, results JSON, per-image scores and failure-case
+  figures.
+- EXP-002 tooling: ONNX export with parity check, batch-1 latency, static INT8.
+- Documentation: architecture, 15 ADRs, evaluation protocol, data card, plan, risks, compute,
+  prior art, glossary, failure records.

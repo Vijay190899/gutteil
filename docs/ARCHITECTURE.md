@@ -26,6 +26,7 @@ C4Context
   Rel(operator, gutteil, "reviews flagged parts", "web UI")
   Rel(qe, gutteil, "alpha, approvals")
   Rel(gutteil, gpu, "distillation jobs", "DDP")
+  UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
 
 Status: the whole context is **planned** as a running system; the decision logic at its core
@@ -70,6 +71,7 @@ C4Container
   Rel(pipeline, registry, "register model and threshold")
   Rel(agent, registry, "pull approved versions", "HTTPS")
   Rel(agent, obs, "metrics", "Prometheus")
+  UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
 
 ## 3. Components built so far (C4 level 3, `src/gutteil/`)
@@ -226,7 +228,7 @@ sequenceDiagram
   R->>S: shadow on all stations
   S-->>R: shadow report
   R->>R: promote challenger to champion (alias)
-  R->>S: canary, then fleet; rollback on reject spike
+  R->>S: canary, then fleet, rollback on reject spike
 ```
 
 ## 6. Deployment

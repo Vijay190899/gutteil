@@ -1,0 +1,268 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Gutteil: visuelle Prüfung an der Linie mit garantierter Pseudoausschussrate" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Vijay190899/gutteil/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Vijay190899/gutteil/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Lizenz: MIT" src="https://img.shields.io/badge/Lizenz-MIT-2DD4BF"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-38BDF8">
+  <img alt="Status: öffentlich im Aufbau" src="https://img.shields.io/badge/Status-öffentlich%20im%20Aufbau-F08A34">
+  <img alt="Stufe 1 von 5: kalibrierte Entscheidungen" src="https://img.shields.io/badge/Stufe-1%20von%205%20·%20kalibrierte%20Entscheidungen-1C2B3D">
+  <img alt="Daten: VisA, CC BY 4.0" src="https://img.shields.io/badge/Daten-VisA%20·%20CC%20BY%204.0-3B4D63">
+  <img alt="Edge: ONNX, INT8" src="https://img.shields.io/badge/Edge-ONNX%20·%20INT8-3B4D63">
+  <a href="https://github.com/Vijay190899/gutteil/commits/main"><img alt="Letzter Commit" src="https://img.shields.io/github/last-commit/Vijay190899/gutteil"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Deutsch</b>
+</p>
+
+**Gutteil** ist ein Prüfplatz für die Fertigungslinie: ein Kamerabild pro Teil, eine
+Entscheidung Gutteil oder Ausschuss im Takt der Linie auf günstiger Hardware, und eine
+Pseudoausschussrate, die das Werk vorgibt und das System garantiert. Ein Anomaliemodell, das nur
+Gutteile gesehen hat, liefert einen Score; über das Teil entscheidet ein Schwellwert, der auf
+zurückgehaltenen Gutteilen kalibriert ist.
+
+Die Werkleitung sagt: *„Höchstens 1 % Pseudoausschuss."* Wie viele Bilder von Gutteilen muss man
+zurückhalten, um das zu garantieren? **Genau 99.** Split-konforme Kalibrierung sichert eine
+Pseudoausschussrate α nur mit n ≥ 1/α − 1 zurückgehaltenen Gutteilbildern zu; mit den 30 Bildern,
+die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
+
+> [!NOTE]
+> **Öffentlich im Aufbau.** Stufe 0 ist abgeschlossen, die Kalibrierhälfte von Stufe 1 ist
+> gemessen ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Auf allen 12
+> VisA-Kategorien mit drei Seeds hält ein split-konformer Schwellwert die gepoolte
+> Pseudoausschussrate bei **1,2 % [0,7; 1,7]** für ein Budget von 1 % und bei **5,1 % [3,8; 6,5]**
+> für 5 %. Der Preis ist der Schlupf: **46 %** bzw. **27 %** der fehlerhaften Teile kommen durch.
+> Die Bild-AUROC liegt bei **92,0**, gegenüber 92,4 für PatchCore im VisA-Paper. Eine Kategorie,
+> pcb1, verletzt die Garantie. Der ONNX- und INT8-Pfad ist gebaut und getestet; der
+> Laptop-Benchmark (EXP-002) läuft. Prüfplatz, OPC UA, Flotten-Rollout und das destillierte
+> Student-Modell sind geplant, nicht gebaut. Jede Zahl stammt aus einer eingecheckten
+> Ergebnisdatei mit Codeversion, Datenversion, Hardware und Seed. Das
+> [Build-Log](docs/BUILD_LOG.md) dokumentiert den Fortschritt, jede Entscheidung ist ein
+> [ADR](docs/adr/README.md).
+
+## Warum
+
+- **Eine Linie braucht eine Entscheidung, keine Rangfolge.** Veröffentlichungen zur
+  Anomalieerkennung berichten AUROC; ein Prüfplatz muss jedes Teil annehmen oder ausschleusen.
+  Die Werkleitung fragt: „Wie viele Gutteile werft ihr weg, und wie viele Fehler rutschen durch?"
+  Gutteil berichtet genau das: die Pseudoausschussrate beim vom Werk gesetzten Budget α und den
+  Schlupf, den dieses Budget kostet, jeweils mit Konfidenzintervallen.
+- **Die Pseudoausschussrate ist garantiert, nicht eingestellt.** Ein split-konformer
+  Schwellwert auf n zurückgehaltenen Gutteilbildern hält die erwartete Pseudoausschussrate bei
+  höchstens α, für jedes Modell und jede Score-Verteilung, solange neue Gutteile so aussehen wie
+  die Kalibrierbilder. Wechselt die Beleuchtung, dauert die Neukalibrierung Minuten, ohne
+  Nachtraining.
+- **Eine Auswertung, die man prüfen kann.** Fit-, Kalibrier- und Testbilder sind per Code
+  getrennt; jede Zahl stammt aus einer eingecheckten Ergebnisdatei mit Commit,
+  Datenfingerabdruck, Seeds, Hardware und Befehl; Intervalle kommen aus einem Cluster-Bootstrap
+  über Testbilder; die schlechtesten Kategorien stehen oben.
+- **Die offene Frage.** Wie niedrig darf das Budget werden, bevor der Schlupf unbrauchbar wird,
+  und wie viel davon übersteht INT8 auf Hardware für 100–250 € und einen Beleuchtungswechsel?
+  Gutteil misst es und berichtet das Ergebnis, wie es auch ausfällt.
+
+## Was enthalten ist
+
+| Teil | Name | Was es ist | Stand |
+|---|---|---|---|
+| Daten | `gutteil.data` | VisA-Download mit SHA-256-Prüfung, sicheres Entpacken, Datenverträge (Labels, Masken, Formate), Fit/Kalibrier/Test-Aufteilung mit Seeds und Leakage-Prüfung | Gebaut ([DATA_CARD](docs/DATA_CARD.md), [ADR-0006](docs/adr/0006-split-protocol.md)) |
+| Modell | `gutteil.patchcore` | PatchCore nach dem Paper selbst implementiert: WideResNet-50 Layer 2+3, Greedy-Coreset auf Zufallsprojektion, Nächster-Nachbar-Score, geglättete Anomaliekarten | Gebaut und gemessen ([ADR-0004](docs/adr/0004-own-patchcore-implementation.md), [EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)) |
+| Entscheidung | `gutteil.calibration`, `gutteil.decision` | Split-konformer Schwellwert mit Garantie für endliche Stichproben (plus kalibrierbedingte Variante); rückverfolgbares Urteil pro Teil | Gebaut, per Simulation getestet, gemessen ([ADR-0005](docs/adr/0005-split-conformal-threshold.md)) |
+| Auswertung | `gutteil.metrics`, `gutteil.bootstrap` | Pseudoausschuss und Schlupf, Bild- und Pixel-AUROC, Pixel-AP, exaktes AU-PRO, Cluster-Bootstrap | Gebaut ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
+| Edge-Export | `gutteil.edge` | Gesamter Bewertungspfad als ein ONNX-Graph, Latenz bei Batch 1, statisches INT8, kalibriert auf Gutteilen | Gebaut und getestet ([ADR-0009](docs/adr/0009-onnx-interchange-format.md), [ADR-0010](docs/adr/0010-int8-ptq-before-qat.md)); Laptop-Benchmark EXP-002 läuft; TensorRT, OpenVINO, Jetson und Pi noch nicht gelaufen |
+| Prüfplatz | Runner (C++), Agent, OPC UA, MQTT, Review-Oberfläche | Urteil pro Teil an SPS und MES, mit Modellversion | Geplant ([ADR-0011](docs/adr/0011-cpp-edge-runner.md), [ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
+| Flotte | Registry, OTA, Driftmonitor, k3s | Shadow → Canary → Flotte mit Rollback; Neukalibrierung bei Drift | Geplant ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
+| Student-Modell | DINOv2 → kleines CNN, DDP | Schnelleres, permissiv lizenziertes Modell für den Prüfplatz | Geplant ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)) |
+
+## Wie es funktioniert
+
+```mermaid
+flowchart LR
+    subgraph Fit["Nur Gutteile"]
+        F[Fit-Bilder] --> B[WRN-50 Patch-Merkmale] --> C[Greedy-Coreset<br/>Memory Bank]
+        K[Kalibrierbilder<br/>nie in der Bank] --> S1[Scores] --> T["Konformer Schwellwert τ<br/>k = ⌈(n+1)(1−α)⌉"]
+    end
+    subgraph Line["Jedes Teil an der Linie"]
+        I[Kamerabild] --> M[Score = größte<br/>Nächster-Nachbar-Distanz]
+        M --> D{"Score > τ ?"}
+        D -- nein --> G[Gutteil]
+        D -- ja --> A[Ausschuss<br/>+ Heatmap]
+    end
+    C --> M
+    T --> D
+```
+
+Die Memory Bank speichert Patch-Merkmale von Gutteilen. Der Score eines neuen Teils ist der
+Abstand seines auffälligsten Patches zum nächsten guten Patch. Der Schwellwert τ ist der k-t
+kleinste Score unter n Gutteilbildern, die die Bank nie gesehen hat; mit k = ⌈(n + 1)(1 − α)⌉
+wird ein neues Gutteil mit Wahrscheinlichkeit höchstens α ausgeschleust. Die Entscheidung sind
+zehn Zeilen getesteter Code außerhalb des Modells; ein gedrifteter Prüfplatz lässt sich daher
+neu kalibrieren, ohne Nachtraining und ohne neuen Export.
+
+Details: [Architektur](docs/ARCHITECTURE.md) · [Auswertungsprotokoll](docs/EVAL_PROTOCOL.md) ·
+[Datenkarte](docs/DATA_CARD.md) · [Modellkarte](docs/MODEL_CARD.md) · [ADRs](docs/adr/README.md)
+(Dokumentation auf Englisch)
+
+## Fahrplan
+
+| Stufe | Ziel | Kriterium zum Weitergehen | Stand |
+|---|---|---|---|
+| 0 · Belastbare Baseline | VisA mit Fingerabdrücken und Datenverträgen, eigenes PatchCore, Auswertung mit Intervallen | Literaturmetriken im veröffentlichten Bereich, oder die Abweichung erklärt | ✅ erledigt: Bild-AUROC 92,0 gegenüber 92,4 veröffentlicht, Pixel-AUROC 98,4 gegenüber 98,4 |
+| 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie | 🔄 Kalibrierung gemessen: gepoolt eingehalten, von pcb1 verletzt; Destillation nicht begonnen |
+| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX- und INT8-Pfad gebaut; Laptop-Benchmark läuft; noch keine Gerätezahlen |
+| 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | ⚪ |
+| 4 · Flotten-MLOps | Registry, OTA mit Shadow und Canary, Driftmonitor, Nachtraining auf k3s | Ein aufgezeichneter Beleuchtungsdrift: erkannt, neu kalibriert, behoben | ⚪ |
+| 5 · Optional | Logische Anomalien oder synthetische Fehler | Ergebnisse pro Klasse mit Intervallen | ⚪ |
+
+Der vollständige Plan mit Zeitplan, Kürzungsreihenfolge und Budget steht in
+[docs/PLAN.md](docs/PLAN.md).
+
+## Ergebnisse
+
+VisA, offizielle 1-Klassen-Testaufteilung, 12 Kategorien; PatchCore (WideResNet-50, Coreset
+10 %, 256 × 256, ohne Zuschnitt) mit split-konformem Schwellwert. Drei Seeds der
+Fit/Kalibrier-Aufteilung; 95-%-Intervalle aus einem Cluster-Bootstrap über Testbilder
+(2.000 Wiederholungen). Code `44b03e9`, Datenfingerabdruck `d0e0cb68fd236138`, Apple-M5-Laptop
+(MPS), 101 Minuten, maximal 4,7 GB Arbeitsspeicher. Quelle:
+[`results/EXP-001.json`](results/EXP-001.json).
+
+**Kernergebnis: Entscheidungsraten am kalibrierten Schwellwert** ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)):
+
+| Budget α | Pseudoausschuss, gepoolt (n Gutteile) | Schlupf, gepoolt (n fehlerhaft) | Pseudoausschuss, Mittel der Kategorien | Schlupf, Mittel der Kategorien |
+|---|---|---|---|---|
+| 1 % | **1,2 %** [0,7; 1,7] (962) | **46,1 %** [44,1; 48,1] (1.200) | 1,1 % [0,6; 1,6] | 46,1 % [44,1; 48,1] |
+| 5 % | **5,1 %** [3,8; 6,5] (962) | **26,7 %** [24,6; 28,7] (1.200) | 4,9 % [3,7; 6,3] | 26,7 % [24,6; 28,7] |
+
+**Gepoolt hält die Garantie.** Beide gepoolten Intervalle enthalten das Budget; eine Simulation
+über 20.000 synthetische Kalibrierziehungen bestätigt die Regel selbst
+(`tests/test_calibration.py`). Bei α = 1 % ist der Schwellwert in jeder Kategorie der größte
+Kalibrier-Score (k = n für n = 100–181). Ein einziges ungewöhnliches Gutteilbild legt ihn also
+fest: Bei candle springt der Schlupf zwischen den Seeds von 32 % auf 69 %.
+
+**Ein niedriges Budget bezahlt man mit Schlupf.** Um die durchrutschenden Fehler zu halbieren,
+braucht es ein lockereres Budget oder ein besseres Modell, keinen klügeren Schwellwert. Die
+schlechtesten Kategorien zuerst:
+
+| Kategorie | n Fit / Kalibrierung / Test gut / fehlerhaft | Pseudoausschuss α = 1 % | Schlupf α = 1 % | Pseudoausschuss α = 5 % | Schlupf α = 5 % | Bild-AUROC |
+|---|---|---|---|---|---|---|
+| macaroni2 | 720 / 180 / 100 / 100 | 1 % [0; 2] | 98 % [96; 100] | 4 % [1; 8] | 86 % [79; 91] | 0,642 [0,569; 0,712] |
+| macaroni1 | 720 / 180 / 100 / 100 | 0 % [0; 0] | 94 % [89; 98] | 2 % [0; 5] | 57 % [48; 66] | 0,903 [0,859; 0,941] |
+| capsules | 433 / 109 / 60 / 100 | 2 % [0; 6] | 61 % [52; 70] | 5 % [0; 12] | 55 % [46; 64] | 0,750 [0,678; 0,816] |
+| cashew | 350 / 100 / 50 / 100 | 0 % [0; 0] | 50 % [42; 59] | 1 % [0; 2] | 24 % [16; 32] | 0,976 [0,953; 0,992] |
+| candle | 720 / 180 / 100 / 100 | 1 % [0; 3] | 48 % [40; 56] | 4 % [1; 8] | 17 % [10; 24] | 0,971 [0,950; 0,987] |
+| pcb3 | 724 / 181 / 101 / 100 | 1 % [0; 2] | 46 % [37; 54] | 5 % [2; 10] | 24 % [16; 32] | 0,960 [0,935; 0,980] |
+| pcb1 | 723 / 181 / 100 / 100 | **4 % [1; 6]** | 41 % [34; 48] | **10 % [5; 16]** | 8 % [4; 13] | 0,970 [0,949; 0,986] |
+| pcb2 | 720 / 181 / 100 / 100 | 2 % [0; 5] | 39 % [31; 48] | 4 % [1; 8] | 19 % [13; 27] | 0,944 [0,912; 0,972] |
+| fryum | 350 / 100 / 50 / 100 | 1 % [0; 2] | 36 % [27; 44] | 6 % [1; 13] | 23 % [15; 31] | 0,937 [0,901; 0,968] |
+| pipe_fryum | 350 / 100 / 50 / 100 | 1 % [0; 2] | 24 % [19; 29] | 9 % [3; 17] | 2 % [0; 5] | 0,997 [0,992; 1,000] |
+| pcb4 | 723 / 181 / 101 / 100 | 1 % [0; 3] | 11 % [6; 17] | 8 % [3; 13] | 2 % [0; 5] | 0,995 [0,988; 0,999] |
+| chewinggum | 353 / 100 / 50 / 100 | 0 % [0; 0] | 5 % [2; 9] | 0 % [0; 0] | 4 % [1; 8] | 0,996 [0,989; 1,000] |
+
+**pcb1 verletzt die Garantie, und die Daten zeigen, warum.** Die guten Testbilder haben einen
+schwereren oberen Rand als die zurückgehaltenen guten Trainingsbilder: Unter Austauschbarkeit
+haben 7 von 100 Gutteilen über dem Schwellwert für α = 1 % (Seed 2) die Wahrscheinlichkeit
+0,0006 und 4 von 100 (Seed 1) 0,015 (exakter Beta-Binomial-Test, `scripts/exchangeability.py`).
+Die Mediane stimmen überein, ein KS-Test übersieht das. Keine andere Kategorie zeigt einen solchen
+Bruch. Genau diesen Fehler muss an der Linie ein Driftmonitor erkennen
+([ADR-0015](docs/adr/0015-drift-detection.md)).
+
+**Die Baseline reproduziert veröffentlichte PatchCore-Zahlen** (Mittel über die 12 Kategorien, %):
+
+| Quelle | Bild-AUROC | Bild-AP | Pixel-AUROC | Pixel-AP | AU-PRO (30 % FPR) |
+|---|---|---|---|---|---|
+| **Dieses Repo, EXP-001** (WRN-50, Coreset 10 %, 256 px, ohne Zuschnitt, 3 Seeds) | **92,0** | **93,2** | **98,4** | **39,9** | **89,4** |
+| VisA-Paper, Tabelle 6 (PatchCore, WRN-50) | 92,4 | 93,3 | 98,4 | 38,4 | — |
+| EfficientAD, Tabellen 10 und 12 (PatchCore, WRN-101, 1 %, 224 px, ohne Zuschnitt) | 94,3 | — | — | — | 79,7 |
+
+Das VisA-Paper nennt weder Auflösung noch Coreset-Größe, EfficientAD nutzt ein größeres Backbone;
+ein Punkt Abweichung in jede Richtung ist durch die Einstellungen erklärbar (Details in
+[EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). Am schwächsten ist PatchCore bei
+den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mit 0,75).
+
+**Was das nicht zeigt:**
+
+- **Beleuchtungsdrift, andere Kameras oder echte Serienteile.** Die VisA-Fehler wurden von Hand
+  unter einem kontrollierten Aufbau erzeugt. Driftmonitor und aufgezeichneter Driftfall kommen in
+  Stufe 4.
+- **Präzise Garantien pro Kategorie.** 50–101 gute Testbilder je Kategorie messen eine
+  Pseudoausschussrate von 1 % als null, eine oder zwei Ausschleusungen; eng sind nur die
+  gepoolten Zahlen.
+- **Zahlen auf Edge-Hardware.** Für Jetson, Raspberry Pi, TensorRT und OpenVINO gibt es noch kein
+  Ergebnis; EXP-002 läuft nur auf dem Laptop.
+- **Einen Prüfplatz.** OPC UA, MQTT, der C++-Runner, OTA-Rollout und die Review-Oberfläche sind
+  entworfen ([ARCHITECTURE](docs/ARCHITECTURE.md)), nicht gebaut.
+- **Ein trainiertes Modell.** Die Baseline baut eine Memory Bank; das destillierte Student-Modell
+  (Stufe 1) gibt es noch nicht.
+
+## Dokumentation
+
+Die Dokumentation ist auf Englisch.
+
+| Dokument | Inhalt |
+|---|---|
+| [PLAN](docs/PLAN.md) | Stufen, Kriterien, Zeitplan, Kürzungen, Budget |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Gesamtsystem: C4-Kontext und -Container, Komponenten, Datenfluss, Sequenzen, Deployment; gebaut vs. geplant |
+| [EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md) | Zielgrößen, Aufteilung, Leakage-Regeln, Metriken, Intervalle, Auswertung nach Teilmengen |
+| [DATA_CARD](docs/DATA_CARD.md) | VisA: Quelle, Lizenz, Fingerabdrücke, Umfang, Datenverträge, Lücken |
+| [MODEL_CARD](docs/MODEL_CARD.md) | Die PatchCore-Baseline: Einsatzzweck, Einstellungen, Ergebnisse, Grenzen |
+| [COMPUTE](docs/COMPUTE.md) | Wo welcher Job läuft, Hardware, Kosten |
+| [RISKS](docs/RISKS.md) | Risikoregister |
+| [ADRs](docs/adr/README.md) | 15 Entscheidungen: 10 angenommen, 5 vorgeschlagen für spätere Stufen |
+| [Experimente](docs/experiments/README.md) · [Fehler](docs/failures/README.md) · [Ergebnisse](docs/results/README.md) | Experimentberichte, Fehleranalysen, Ergebnisübersicht |
+| [BUILD_LOG](docs/BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | Fortschritt mit Datum, Versionen |
+| [PRIOR_ART](docs/PRIOR_ART.md) · [GLOSSARY](docs/GLOSSARY.md) | Verwandte Arbeiten; Fachbegriffe Deutsch–Englisch |
+
+## Aufbau des Repositorys
+
+```text
+gutteil/
+├── src/gutteil/          # Paket: data, features, patchcore, calibration, decision,
+│   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), tracking, cli
+│   └── data/             # VisA-Katalog, Datenverträge, Aufteilung, Download
+├── tests/                # Unit-, Eigenschafts- und Simulationstests auf synthetischen Bildern
+├── scripts/              # Ergebnistabellen, Literaturvergleich, Austauschbarkeit, Coreset-Benchmark
+├── results/              # Ergebnis-JSON, Scores pro Bild, PNGs der Fehlentscheidungen
+├── docs/                 # Plan, Architektur, Protokoll, Karten, ADRs, Experimente, Fehler
+├── assets/               # Banner
+├── data/                 # heruntergeladene Daten, Caches, ONNX-Dateien (von git ignoriert)
+└── .github/              # CI, Vorlagen für Issues und Pull Requests
+```
+
+## Entwicklung
+
+```bash
+make setup      # uv python install 3.12 && uv sync --frozen
+make lint       # ruff check, ruff format --check, mypy --strict
+make test       # pytest mit 85-%-Abdeckungsgrenze (synthetische Bilder, keine Downloads)
+make data       # VisA + Split-CSV laden, SHA-256 prüfen, entpacken, Datenverträge prüfen
+make eval       # EXP-001: 12 Kategorien × 3 Seeds (etwa 1,5 h auf einem M5-Laptop)
+make edge       # EXP-002: ONNX-Export, Latenz, statisches INT8
+```
+
+Python 3.12 mit [uv](https://docs.astral.sh/uv/). Unter macOS laufen Backbone, Coreset und
+Nächster-Nachbar-Suche auf Apple MPS, sonst auf der CPU. Die CI unter Linux nutzt
+CPU-PyTorch. MLflow-Läufe liegen in `mlflow.db` (von git ignoriert);
+`uv run mlflow ui --backend-store-uri sqlite:///mlflow.db` zeigt sie an.
+
+## Daten und Rechtliches
+
+- **VisA** (Zou et al., ECCV 2022) wird unter **CC BY 4.0** genutzt; Archiv und Split-Datei sind
+  per SHA-256 festgelegt ([DATA_CARD](docs/DATA_CARD.md)). Das Repository enthält den Datensatz
+  nicht. Eingecheckte Ergebnisdateien enthalten Scores pro Bild mit VisA-Dateinamen; die PNGs
+  der Fehlentscheidungen sind verkleinerte VisA-Bilder mit Heatmap-Overlay (Bearbeitungen unter
+  CC BY 4.0).
+- **MVTec AD 2 / LOCO** (CC BY-NC-SA 4.0) sind für spätere Stufen geplant; Ergebnisse darauf sind
+  nicht kommerziell.
+- Die **WideResNet-50-Gewichte** (ImageNet) stammen aus torchvision; die ImageNet-Bedingungen
+  beschränken die Nutzung auf nichtkommerzielle Forschung. Ein kommerzieller Einsatz braucht ein
+  Backbone mit klaren Bedingungen ([ADR-0014](docs/adr/0014-dinov2-distillation-ddp.md)).
+- Einzelheiten zur Namensnennung stehen in [NOTICE](NOTICE).
+
+## Zitieren
+
+Bitte mit den Metadaten in [CITATION.cff](CITATION.cff) zitieren.
+
+## Lizenz
+
+Code: [MIT](LICENSE). Daten: siehe [NOTICE](NOTICE).

@@ -48,7 +48,9 @@ implementation step for step, distances match `torch.cdist`, the blur matches
 ## Consequences
 
 - Positive: every tensor is ours to calibrate, export and test; no hidden thresholding.
-- Positive: memory use measured at about 4 GB peak RSS on the largest category.
+- Positive: the full EXP-001 run (12 categories × 3 seeds) peaked at 4.7 GB resident memory
+  (5.0 GB maximum RSS reported by the OS), inside the 5–6 GB budget of the shared laptop. An
+  optional cap on the coreset candidate pool (`--max-patches`) exists for higher resolutions.
 - Negative: small deviations from the official implementation (channel reduction by pair
   averaging rather than adaptive pooling over flattened 3×3 patches; one random start for the
   greedy search) may shift numbers by a point or so; EXP-001 compares with published results.

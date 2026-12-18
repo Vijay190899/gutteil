@@ -1,0 +1,57 @@
+# Build log
+
+Dated entries, newest last. Times are UTC.
+
+## 2026-12-17
+
+- **21:50** Read the project plan. Scope of this build: stage 0 (data, contracts, own PatchCore,
+  evaluation harness), the calibration half of stage 1, a first ONNX/INT8 benchmark on the
+  laptop, and the documentation for the whole target system.
+- **21:52** Fetched the spot-diff README and `split_csv/1cls.csv`; pinned the CSV to commit
+  `6dbf63c` (SHA-256 `a48557e6…`). Started the 1.93 GB VisA download (about 1 MB/s here).
+- **21:55** Looked for published PatchCore numbers on VisA. Found two verifiable sources:
+  the VisA paper's Table 6 (WRN-50, image AU-ROC 92.4, pixel AU-ROC 98.4; no AU-PRO, no
+  per-category numbers, no resolution or coreset stated) and EfficientAD's Tables 10 and 12
+  (PatchCore with WRN-101, 1 % coreset, 224 × 224, no crop: image AU-ROC 94.3, AU-PRO 79.7).
+  Both are quoted only with their settings ([PRIOR_ART](PRIOR_ART.md)).
+- **22:00** Benchmarked one greedy coreset step on MPS: 15.3 ms for 737,000 patches in the naive
+  form, 2.1 ms with the matrix-vector expansion in float16 ([FAIL-002](failures/FAIL-002-slow-greedy-coreset.md)).
+  This made a 10 % coreset for 12 categories × 3 seeds fit in about 1.5 hours.
+- **22:05** Worked the conformal rank for each category's calibration size: an 80/20 split
+  leaves 90 images for six categories, which cannot certify α = 1 %
+  ([FAIL-003](failures/FAIL-003-alpha-1pct-infeasible-with-80-20.md)). Calibration floor of 100
+  images adopted ([ADR-0006](adr/0006-split-protocol.md)).
+- **22:10** Package written: data contracts and splits, PatchCore, calibration (marginal and
+  calibration-conditional), metrics with exact AU-PRO, cluster bootstrap, MLflow tracking,
+  ONNX/INT8 tooling. 107 tests, 96.7 % coverage. Simulation tests confirm the conformal
+  guarantee over 20,000 draws for three score distributions.
+- **22:12** Download complete; archive SHA-256 `2eb8690c…` recorded. `make data`: 12,122 tar
+  members extracted, 10,821 images present, contracts pass, no byte-identical files anywhere.
+- **22:13** Smoke run on pcb1 (1 % coreset, one seed): 1,104 images embedded in 18 s on MPS,
+  peak RSS 3.9 GB. Pipeline end to end works.
+- **22:14** Caught `.gitignore` hiding `src/gutteil/data/` before the first commit
+  ([FAIL-001](failures/FAIL-001-gitignore-hid-data-package.md)) and the results provenance
+  reading the git SHA at the end of a run ([FAIL-006](failures/FAIL-006-git-sha-read-at-end-of-run.md)).
+- **22:16** First push; CI green on GitHub. Started EXP-001 (12 categories × 3 seeds,
+  10 % coreset) at commit `44b03e9`.
+- **22:20–** Wrote the ADRs, failure records, evaluation protocol, data card, architecture,
+  plan, risks, compute, prior art and glossary while EXP-001 ran. Adopted the owner's README
+  and documentation layout (banner, badges, German README, upper-case doc names).
+- **22:25** Validated every Mermaid diagram by rendering it with mermaid-cli; one sequence
+  diagram failed to parse (a semicolon inside a message) and was fixed before it reached GitHub.
+- **22:28** First EXP-001 seeds on candle: at α = 1 % the escape rate moved from 32 % to 69 %
+  between seeds. With n = 180 calibration images the α = 1 % threshold is the largest
+  calibration score, so one unusual good image sets it.
+- **22:36** Independent review of the numeric code (conformal rank, AU-PRO, bootstrap, coreset
+  gather, leakage). No high-severity bugs. Fixed the loose expected-FRR property, score CSV
+  precision, possible budget-key collisions and the checkpoint hash; documented float16 dot
+  products in the coreset step ([FAIL-007](failures/FAIL-007-coreset-float16-dot-product.md))
+  and the blur padding mode ([ADR-0004](adr/0004-own-patchcore-implementation.md)).
+
+## 2026-12-18
+
+- **00:57** EXP-001 finished: 36 runs in 101 minutes, peak resident memory 4.7 GB. Pooled
+  false-reject rate 1.2 % [0.7, 1.7] at α = 1 % and 5.1 % [3.8, 6.5] at α = 5 %; escape rate 46 %
+  and 27 %. Mean image AUROC 92.0 against 92.4 in the VisA paper. pcb1 breaks the guarantee; the
+  exact Beta-Binomial tail test traces it to a heavier upper tail of its good test images.
+- **01:05** README and German README pushed with the results as tables.
