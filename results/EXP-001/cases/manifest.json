@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "alpha": 0.01,
+      "case": "macaroni2_escape_028",
+      "category": "macaroni2",
+      "image": "macaroni2/Data/Images/Anomaly/028.JPG",
+      "kind": "escape",
+      "reproduced": true,
+      "score": 1.1232935190200806,
+      "seed": 0,
+      "stored_score": 1.12329,
+      "tau": 1.7233856916427612
+    },
+    {
+      "alpha": 0.01,
+      "case": "macaroni1_escape_049",
+      "category": "macaroni1",
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "kind": "escape",
+      "reproduced": true,
+      "score": 1.040846586227417,
+      "seed": 0,
+      "stored_score": 1.04085,
+      "tau": 1.790415644645691
+    },
+    {
+      "alpha": 0.01,
+      "case": "capsules_escape_000",
+      "category": "capsules",
+      "image": "capsules/Data/Images/Anomaly/000.JPG",
+      "kind": "escape",
+      "reproduced": true,
+      "score": 1.599536657333374,
+      "seed": 0,
+      "stored_score": 1.59954,
+      "tau": 1.870931625366211
+    },
+    {
+      "alpha": 0.01,
+      "case": "capsules_false-reject_024",
+      "category": "capsules",
+      "image": "capsules/Data/Images/Anomaly/024.JPG",
+      "kind": "false-reject",
+      "reproduced": true,
+      "score": 1.8781919479370117,
+      "seed": 0,
+      "stored_score": 1.87819,
+      "tau": 1.870931625366211
+    },
+    {
+      "alpha": 0.01,
+      "case": "pcb2_false-reject_0011",
+      "category": "pcb2",
+      "image": "pcb2/Data/Images/Normal/0011.JPG",
+      "kind": "false-reject",
+      "reproduced": true,
+      "score": 1.7364383935928345,
+      "seed": 0,
+      "stored_score": 1.73644,
+      "tau": 1.546535849571228
+    },
+    {
+      "alpha": 0.01,
+      "case": "candle_false-reject_0518",
+      "category": "candle",
+      "image": "candle/Data/Images/Normal/0518.JPG",
+      "kind": "false-reject",
+      "reproduced": true,
+      "score": 1.4529550075531006,
+      "seed": 0,
+      "stored_score": 1.45296,
+      "tau": 1.3066234588623047
+    }
+  ],
+  "map_encoding": "8-bit, value / 100 = anomaly map / tau, clipped at 2.55",
+  "meta": {
+    "command": "uv run gutteil cases",
+    "created_utc": "2026-12-18T00:48:11+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "device": "mps",
+    "experiment": "EXP-001 cases",
+    "git_sha": "a6580f3bc51f4efd3c1634e5f2531f0f6d64bef4",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "peak_rss_mb": 4417.3,
+    "seeds": [
+      0
+    ],
+    "source_results": "results/EXP-001.json",
+    "wall_time_s": 851.9
+  }
+}

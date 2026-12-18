@@ -71,3 +71,7 @@ Dated entries, newest last. Times are UTC.
   EXP-003 rebuilt seed 0 for three categories and scored AU-PRO at native resolution with a
   streaming, histogram-based PRO curve: −1.4 to +2.5 points. The gap is not explained by
   resolution or by the metric's definition; README and EXP-001 now say so.
+- **01:48** `gutteil cases` rebuilt the EXP-001 seed-0 models of macaroni2, macaroni1,
+  capsules, pcb2 and candle from a clean worktree and saved six failure cases (input, mask,
+  map ÷ τ). All six recomputed scores match the stored EXP-001 scores to 10⁻⁴: the pipeline is
+  deterministic end to end on MPS.
