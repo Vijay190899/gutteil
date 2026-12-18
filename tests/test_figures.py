@@ -22,6 +22,7 @@ from gutteil.features import PatchEmbedder
 from gutteil.roi_eval import run_roi_experiment
 from gutteil.runner import run_evaluation
 from tests.conftest import SyntheticVisa, TinyTrunk
+from tests.distill_helpers import exp009_results
 from tests.test_scripts import _run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +113,7 @@ def fixture_results(
         "--out",
         str(res / "EXP-005.json"),
     )
+    exp009_results(res, synthetic_visa)
     return res
 
 
