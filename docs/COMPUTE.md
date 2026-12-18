@@ -27,5 +27,8 @@ latency table.
 | 2026-12-17 | VisA download (1.93 GB) and contracts | laptop | ~25 min download, 8 s checks | €0 |
 | 2026-12-17 | EXP-001, 12 categories × 3 seeds | laptop (MPS) | 101 min, peak 4.7 GB | €0 |
 | 2026-12-18 | EXP-002, ONNX/INT8 on 3 categories + 10 % bank on pcb1 | laptop (CPU, MPS) | 4 min + 7 min | €0 |
+| 2026-12-18 | EXP-003, AU-PRO at native resolution, 3 categories, seed 0 | laptop (MPS) | 8 min, peak 4.7 GB | €0 |
+| 2026-12-18 | EXP-004, baseline and part-region ROI, 12 categories × 3 seeds | laptop (MPS), shared with two other jobs | 2.0 h of compute (19.9 h elapsed: the laptop slept), peak 5.6 GB ([FAIL-013](failures/FAIL-013-embedding-store-held-twice.md)) | €0 |
+| 2026-12-18 | EXP-005, gate verdicts and pcb1 diagnosis from stored scores | laptop (CPU) | under 1 min | €0 |
 
 Total spent: €0.

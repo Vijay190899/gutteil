@@ -181,11 +181,65 @@ def hero_chart(results: Path, out: Path) -> None:
             f"* {cat}: good test images score higher than calibration images in the tail "
             f"(exact exchangeability test p = {p:.1g}, seed {exch[cat]['seeds'][i]}, α = 1{THIN}%)."
         )
-    # Layout (px).
+    desc = (
+        "Dot plot with 95 % intervals. Rows: 12 VisA categories sorted by escape rate at alpha "
+        f"1 %, then the pooled result. Left panel: false-reject rate with reference lines at "
+        f"1 % and 5 %; right panel: escape rate; filled circles alpha 1 %, hollow squares "
+        f"alpha 5 %. Pooled: false-reject rate {pct(f1['estimate'])} % at alpha 1 % and "
+        f"{pct(f5['estimate'])} % at 5 %; escape rate {pct(e1['estimate'])} % and "
+        f"{pct(e5['estimate'])} %."
+    )
+    _rate_dot_plot(
+        out,
+        title,
+        subtitle,
+        legend,
+        rows,
+        notes,
+        _footer(data["meta"], "EXP-001.json", "EXP-001-exchangeability.json"),
+        desc,
+        HERO_LAYOUT,
+    )
+
+
+HERO_LAYOUT = {
+    "frr_x": 214,
+    "frr_w": 214,
+    "esc_x": 452,
+    "esc_w": 248,
+    "col_frr": 718,
+    "col_esc": 822,
+}
+GATE_LAYOUT = {
+    "frr_x": 214,
+    "frr_w": 196,
+    "esc_x": 434,
+    "esc_w": 204,
+    "col_frr": 656,
+    "col_esc": 762,
+    "col_gate": WIDTH - PAD,  # right edge of the header; the mark sits under its centre
+    "gate_mark_inset": 37,
+    "frr_tick_target": 5,
+}
+
+
+def _rate_dot_plot(
+    out: Path,
+    title: str,
+    subtitle: list[str],
+    legend: list[LegendItem],
+    rows: list[dict[str, Any]],
+    notes: list[str],
+    footer: str,
+    desc: str,
+    layout: dict[str, int],
+) -> None:
+    """Per-category dot plot: FRR and escape panels, alpha 1 % values, optional gate column."""
     x_name, x_n_right = PAD, 196
-    frr_x, frr_w = 214, 214
-    esc_x, esc_w = 452, 248
-    col_frr, col_esc = 718, 822
+    frr_x, frr_w = layout["frr_x"], layout["frr_w"]
+    esc_x, esc_w = layout["esc_x"], layout["esc_w"]
+    col_frr, col_esc = layout["col_frr"], layout["col_esc"]
+    col_gate = layout.get("col_gate")
     with house_style():
         n_rows = len(rows)
         top_rows = st.header_height(2, True) + 40
@@ -205,11 +259,13 @@ def hero_chart(results: Path, out: Path) -> None:
         cv.text(esc_x, hy, "Escape rate (%)", LABEL, color=INK)
         cv.text(col_frr, hy, f"FRR at 1{THIN}%", VALUE, color=INK_2)
         cv.text(col_esc, hy, f"escape at 1{THIN}%", VALUE, color=INK_2)
+        if col_gate is not None:
+            cv.text(col_gate, hy, f"gate at 1{THIN}%", VALUE, color=INK_2, ha="right")
         frr_hi = max(
             8.0,
             max(r[t]["frr"]["ci_high"] for r in rows for t in ("a01", "a05")) * 100,
         )
-        frr_ticks = nice_ticks(0, frr_hi, 4)
+        frr_ticks = nice_ticks(0, frr_hi, layout.get("frr_tick_target", 4))
         esc_ticks = [0.0, 25.0, 50.0, 75.0, 100.0]
         panels = []
         for x, w, metric, color, ticks in (
@@ -257,22 +313,137 @@ def hero_chart(results: Path, out: Path) -> None:
                     weight=st.BOLD if strong else "normal",
                     color=INK if strong else INK_2,
                 )
+            if col_gate is not None and row.get("gate"):
+                cv.text(
+                    col_gate - layout["gate_mark_inset"],
+                    y + 5,
+                    row["gate"],
+                    LABEL,
+                    weight=st.BOLD if row["flag"] else "normal",
+                    color=INK if row["flag"] else INK_2,
+                    ha="center",
+                )
         sep = ys[-1] - ROW / 2 - 8
         line_ax = cv.axes(0, 0, WIDTH, canvas_h)
         line_ax.set_xlim(0, WIDTH)
         line_ax.set_ylim(canvas_h, 0)
         line_ax.set_axis_off()
         line_ax.plot([x_name, WIDTH - PAD], [sep, sep], color=RULE, linewidth=1)
-        cv.footer(_footer(data["meta"], "EXP-001.json", "EXP-001-exchangeability.json"))
-        desc = (
-            "Dot plot with 95 % intervals. Rows: 12 VisA categories sorted by escape rate at alpha "
-            f"1 %, then the pooled result. Left panel: false-reject rate with reference lines at "
-            f"1 % and 5 %; right panel: escape rate; filled circles alpha 1 %, hollow squares "
-            f"alpha 5 %. Pooled: false-reject rate {pct(f1['estimate'])} % at alpha 1 % and "
-            f"{pct(f5['estimate'])} % at 5 %; escape rate {pct(e1['estimate'])} % and "
-            f"{pct(e5['estimate'])} %."
-        )
+        cv.footer(footer)
         cv.save_svg(out, title, desc)
+
+
+# --------------------------------------------------------------------------------------
+# 1b. Hero on the adopted pipeline: the per-category gate (README)
+# --------------------------------------------------------------------------------------
+
+
+def gate_chart(results: Path, out: Path) -> None:
+    """FRR and escape per category on the adopted pipeline, with the gate verdict at 1 %."""
+    data = _load(results, "EXP-005.json")
+    cats = data["categories"]
+    pooled = data["pooled"]
+    names = sorted(cats, key=lambda c: -cats[c]["a01_marginal"]["escape"]["estimate"])
+    cert = {
+        a: [c for c in names if cats[c][f"{a}_marginal"]["verdict"]["certified"]]
+        for a in ("a01", "a05")
+    }
+    n = len(names)
+
+    def count(k: int) -> str:
+        return f"all {n}" if k == n else f"{k} of {n}"
+
+    title = (
+        f"False-reject gate: {count(len(cert['a01']))} categories certified at α = 1{THIN}%, "
+        f"{count(len(cert['a05']))} at 5{THIN}%"
+    )
+    f1, e1 = pooled["a01_marginal"]["frr_micro"], pooled["a01_marginal"]["escape_micro"]
+    f5, e5 = pooled["a05_marginal"]["frr_micro"], pooled["a05_marginal"]["escape_micro"]
+    subtitle = [
+        f"PatchCore on the part region, {n} VisA categories × 3 seeds; 95 % CIs, hidden when "
+        "narrower than the point.",
+        f"Gate at 1{THIN}%: ✓ the false-reject guarantee is certified, ✗ it is not; the gate "
+        "says nothing about escapes.",
+    ]
+    legend = [
+        LegendItem(f"α = 1{THIN}%", INK, "o", True),
+        LegendItem(f"α = 5{THIN}%", INK, "s", False),
+        LegendItem("false-reject rate", FRR, None, chip=True),
+        LegendItem("escape rate", ESCAPE, None, chip=True),
+    ]
+    rows: list[dict[str, Any]] = []
+    for c in names:
+        a01, a05 = cats[c]["a01_marginal"], cats[c]["a05_marginal"]
+        ok = a01["verdict"]["certified"]
+        rows.append(
+            {
+                "label": c + ("" if ok else " *"),
+                "n": f"{a01['frr']['n']} · {a01['escape']['n']}",
+                "a01": {"frr": a01["frr"], "escape": a01["escape"]},
+                "a05": {"frr": a05["frr"], "escape": a05["escape"]},
+                "bold": False,
+                "flag": not ok,
+                "gate": "✓" if ok else "✗",
+            }
+        )
+    rows.append(
+        {
+            "label": "all, pooled",
+            "n": f"{f1['n']} · {e1['n']:,}",
+            "a01": {"frr": f1, "escape": e1},
+            "a05": {"frr": f5, "escape": e5},
+            "bold": True,
+            "flag": False,
+            "gate": None,
+        }
+    )
+    diag_path = results / "EXP-005-pcb1.json"
+    diag = _load(results, diag_path.name) if diag_path.exists() else None
+    notes = []
+    for c in names:
+        verdict = cats[c]["a01_marginal"]["verdict"]
+        if verdict["certified"]:
+            continue
+        bad = [s for s in verdict["seeds"] if s["tail_p"] < 0.01]
+        seeds = " and ".join(str(s["seed"]) for s in bad)
+        worst = min(bad, key=lambda s: s["tail_p"])
+        counts = sorted({s["good_rejected"] for s in bad})
+        rejected = " and ".join(str(k) for k in counts)
+        notes.append(
+            f"* {c}: {rejected} of {worst['n_good']} good parts rejected on seed"
+            f"{'s' if len(bad) > 1 else ''} {seeds} at α = 1{THIN}% (exact test p = "
+            f"{worst['tail_p']:.1g})."
+        )
+        if diag is not None and c == "pcb1":
+            fr = diag["false_rejects_a01"]
+            beside = sum(1 for f in fr if f["peak"] == "background_in_roi")
+            notes.append(
+                f"  {beside} of its {len(fr)} false rejects peak on the background beside the "
+                "board, where EXP-005 finds hairs and fibres."
+            )
+    desc = (
+        "Dot plot with 95 % intervals on the adopted pipeline (part-region ROI). Rows: "
+        f"{n} VisA categories sorted by escape rate at alpha 1 %, then the pooled result. Left "
+        "panel: false-reject rate with reference lines at 1 % and 5 %; right panel: escape "
+        "rate; filled circles alpha 1 %, hollow squares alpha 5 %. Last column: per-category "
+        "gate on the false-reject guarantee (not on escapes) at alpha 1 %, "
+        f"{len(cert['a01'])} of {n} certified; at 5 %, "
+        f"{len(cert['a05'])} of {n}. Pooled: false-reject rate {pct(f1['estimate'])} % at "
+        f"alpha 1 % and {pct(f5['estimate'])} % at 5 %; escape rate {pct(e1['estimate'])} % "
+        f"and {pct(e5['estimate'])} %."
+    )
+    sources = ["EXP-005.json"] + (["EXP-005-pcb1.json"] if diag is not None else [])
+    _rate_dot_plot(
+        out,
+        title,
+        subtitle,
+        legend,
+        rows,
+        notes,
+        _footer(data["meta"], *sources),
+        desc,
+        GATE_LAYOUT,
+    )
 
 
 # --------------------------------------------------------------------------------------
@@ -966,6 +1137,7 @@ def failure_composite(results: Path, out: Path) -> None:
 
 
 CHARTS: tuple[Chart, ...] = (
+    Chart("results-gate.svg", ("EXP-005.json",), gate_chart),
     Chart("results-exp001.svg", ("EXP-001.json", "EXP-001-exchangeability.json"), hero_chart),
     Chart("results-exp001-vs-published.svg", ("literature.json",), published_chart),
     Chart("calibration-size.svg", ("calibration-size.json",), calibration_chart),

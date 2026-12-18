@@ -9,10 +9,11 @@
 | Backbone | torchvision WideResNet-50-2, `IMAGENET1K_V1`, frozen, cut after `layer3` |
 | Features | layer2 + layer3, 3 × 3 average aggregation, layer3 upsampled and reduced to 512 channels; 1,024-dimensional embedding per stride-8 patch (32 × 32 patches at 256 × 256 input) |
 | Memory bank | k-center greedy coreset, 10 % of fit-set patches, selected on a 128-dimension random projection |
-| Score | image: largest nearest-neighbour patch distance; map: bilinear upsampling to 256 × 256 + Gaussian blur σ = 4 |
+| Part region | default since [EXP-004](experiments/EXP-004-part-region-roi.md): a 32 × 32 patch mask estimated from the fit images (background colour from the image border, Otsu foreground, union over images, 16 px dilation); patch scores outside it are zero. A constant inside the exported graph ([ADR-0021](adr/0021-part-region-roi-in-the-graph.md)) |
+| Score | image: largest nearest-neighbour patch distance inside the part region; map: bilinear upsampling to 256 × 256 + Gaussian blur σ = 4 |
 | Decision | reject when score > τ; τ from split-conformal calibration on held-out good images for a budget α ([ADR-0005](adr/0005-split-conformal-threshold.md)) |
 | Trained on | nothing is trained; the memory bank is built from good images of one product variant |
-| Code version | see `meta.git_sha` in [`results/EXP-001.json`](../results/EXP-001.json) |
+| Code version | see `meta.git_sha` in [`results/EXP-004.json`](../results/EXP-004.json) (adopted pipeline) and [`results/EXP-001.json`](../results/EXP-001.json) (whole-image baseline) |
 | Licence | code MIT; backbone weights carry ImageNet's non-commercial terms ([NOTICE](../NOTICE)) |
 
 ## Intended use
@@ -38,25 +39,30 @@ from train-good images with seeds 0, 1, 2; official test split for evaluation
 
 ## Results
 
-From [EXP-001](experiments/EXP-001-patchcore-visa-conformal.md), all 12 VisA categories, seeds
-0–2, 95 % cluster-bootstrap intervals over test images:
+From [EXP-004](experiments/EXP-004-part-region-roi.md) (adopted pipeline, part region) and
+[EXP-001](experiments/EXP-001-patchcore-visa-conformal.md) (whole-image baseline, same banks),
+all 12 VisA categories, seeds 0–2, 95 % cluster-bootstrap intervals over test images:
 
-| Metric | Value |
-|---|---|
-| False-reject rate at α = 1 %, pooled (962 good test images) | 1.2 % [0.7, 1.7] |
-| Escape rate at α = 1 %, pooled (1,200 defective test images) | 46.1 % [44.1, 48.1] |
-| False-reject rate at α = 5 %, pooled | 5.1 % [3.8, 6.5] |
-| Escape rate at α = 5 %, pooled | 26.7 % [24.6, 28.7] |
-| Image AUROC, mean of categories | 0.920 [0.910, 0.931] |
-| Pixel AUROC / pixel AP / AU-PRO (30 % FPR), mean of categories | 0.984 / 0.399 / 0.894 |
+| Metric | Part region (adopted) | Whole image (baseline) |
+|---|---|---|
+| False-reject rate at α = 1 %, pooled (962 good test images) | 1.3 % [0.7, 1.9] | 1.2 % [0.7, 1.7] |
+| Escape rate at α = 1 %, pooled (1,200 defective test images) | 44.4 % [42.4, 46.4] | 46.1 % [44.1, 48.1] |
+| False-reject rate at α = 5 %, pooled | 5.7 % [4.4, 7.1] | 5.1 % [3.8, 6.5] |
+| Escape rate at α = 5 %, pooled | 24.5 % [22.7, 26.5] | 26.7 % [24.6, 28.7] |
+| Image AUROC, mean of categories | 0.923 [0.913, 0.933] | 0.920 [0.910, 0.931] |
+| Pixel AUROC / pixel AP / AU-PRO (30 % FPR), mean of categories | 0.982 / 0.401 / 0.914 | 0.984 / 0.399 / 0.894 |
 
-Best and worst categories by image AUROC: pipe_fryum 0.997, chewinggum 0.996, pcb4 0.995; worst
-macaroni2 0.642, capsules 0.750, macaroni1 0.903. Escape rate at α = 1 % ranges from 5 %
-(chewinggum) to 98 % (macaroni2). pcb1 exceeds its false-reject budget (4 % at α = 1 %, 10 % at
-α = 5 %) because its good test images score higher in the tail than its calibration images.
+Per-category gate ([EXP-005](experiments/EXP-005-gate-verdicts-pcb1.md)): at α = 1 %, 11 of 12
+categories pass; pcb1 fails (3.3 % [1.0, 6.3]) because hairs, fibres and a smudge on the
+background beside the board are scored. At α = 5 % all 12 pass; a calibration-conditional (PAC)
+threshold keeps the pooled false-reject rate at 3.4 % [2.3, 4.4] for 31.6 % escapes.
+
+Best and worst categories by image AUROC (part region): pipe_fryum and chewinggum 0.997, pcb4
+0.995; worst macaroni2 0.642, capsules 0.750, macaroni1 0.931. Escape rate at α = 1 % ranges from 5 %
+(chewinggum) to 98 % (macaroni2).
 
 Compute: 101 minutes for 12 categories × 3 seeds on an Apple M5 laptop (MPS), peak resident
-memory 4.7 GB. The memory bank holds 35,840–74,138 patches (10 % coreset), about 150–300 MB in
+memory 4.7 GB (EXP-001); EXP-004 scores both variants from the same banks in 2.0 h. The memory bank holds 35,840–74,138 patches (10 % coreset), about 150–300 MB in
 float32.
 
 ## Limitations and risks
@@ -65,8 +71,12 @@ float32.
   defective images (AUROC 0.64 and 0.75); at α = 1 % it lets most defects through.
 - **Small defects.** Images are downscaled about 5× to 256 × 256; defects of a few pixels at that
   size are missed (see the chewinggum and capsules escape figures in `results/figures/`).
-- **The guarantee needs exchangeability.** pcb1 shows that a shift in the upper tail of good-part
-  scores breaks it while the median looks unchanged; monitor the exceedance rate, not the median.
+- **The guarantee needs exchangeability.** pcb1 shows that a few good parts with debris beside
+  them break it while the median looks unchanged; monitor the exceedance rate, not the median.
+- **The part region is estimated, not known.** It is the union of where parts sat in the fit
+  images plus 16 px, so debris close to the part is still scored, and a part placed outside it
+  is judged only on the portion inside. A station with a fixture should use the fixture's
+  region.
 - **Threshold variance at low budgets.** At α = 1 % the threshold is the largest calibration score;
   one unusual good image moves the escape rate by tens of points between calibration draws.
 - **Latency and size.** A 10 % memory bank is 74,000 × 1,024 floats; nearest-neighbour search
@@ -79,4 +89,6 @@ float32.
 ```bash
 make setup data
 make eval          # results/EXP-001.json, results/EXP-001/scores.csv, results/figures/
+make roi           # results/EXP-004.json, results/EXP-004/scores.csv (adopted pipeline)
+make gate          # results/EXP-005.json, results/EXP-005-pcb1.json
 ```

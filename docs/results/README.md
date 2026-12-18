@@ -27,7 +27,8 @@ them and fails if a committed chart is stale (`uv run gutteil figures --check`).
 
 | Figure | Placed in | Claim | Source |
 |---|---|---|---|
-| [`assets/results-exp001.svg`](../../assets/results-exp001.svg) | README | Pooled, the false-reject budget holds; the price is escapes (pcb1 breaks it) | `results/EXP-001.json`, `results/EXP-001-exchangeability.json` |
+| [`assets/results-gate.svg`](../../assets/results-gate.svg) | README | On the adopted pipeline, 11 of 12 categories pass the false-reject gate at α = 1 % and all 12 at 5 %; pcb1 fails on debris beside the board | `results/EXP-005.json`, `results/EXP-005-pcb1.json` |
+| [`assets/results-exp001.svg`](../../assets/results-exp001.svg) | EXP-001 | Whole-image baseline: pooled, the false-reject budget holds; the price is escapes (pcb1 breaks it) | `results/EXP-001.json`, `results/EXP-001-exchangeability.json` |
 | [`assets/results-exp001-vs-published.svg`](../../assets/results-exp001-vs-published.svg) | README | This PatchCore matches the VisA paper on image AUROC; the AU-PRO gap to Batzner et al. is not explained | `results/literature.json` |
 | [`assets/calibration-size.svg`](../../assets/calibration-size.svg) | README | A 1 % guarantee needs 99 good images; with 30 the best is 3.2 % | `results/calibration-size.json` |
 | [`assets/results-exp002-latency.svg`](../../assets/results-exp002-latency.svg) | README | INT8 runs 7–19 % faster than FP32 on the CPU with no AUROC loss | `results/EXP-002.json`, `results/EXP-002-bank10.json` |

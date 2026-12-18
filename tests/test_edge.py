@@ -41,6 +41,30 @@ def test_export_matches_pytorch(tiny_model: PatchCoreModel, tmp_path: Path) -> N
     np.testing.assert_allclose(amap, ref_map.numpy(), rtol=1e-4, atol=1e-5)
 
 
+def test_export_with_part_region_matches_pytorch(tmp_path: Path) -> None:
+    """The ROI is a constant inside the graph (ADR-0021): ONNX and PyTorch agree with it."""
+    torch.manual_seed(0)
+    emb = PatchEmbedder(TinyTrunk())
+    with torch.no_grad():
+        feats = emb(torch.rand(4, 3, 64, 64))
+    bank = feats.permute(0, 2, 3, 1).reshape(-1, feats.shape[1])[::3]
+    h, w = feats.shape[2], feats.shape[3]
+    roi = torch.zeros(h, w)
+    roi[1:-1, 2:-2] = 1.0
+    model = PatchCoreModel(emb, PatchCoreScorer(bank, image_size=64, roi=roi)).eval()
+    path = export_onnx(model, tmp_path / "roi.onnx", 64)
+    x = np.random.default_rng(3).random((1, 3, 64, 64), dtype=np.float32)
+    score, amap = cpu_session(path, threads=1).run(None, {"image": x})
+    with torch.no_grad():
+        ref_score, ref_map = model(torch.from_numpy(x))
+        free_score, _ = PatchCoreModel(emb, PatchCoreScorer(bank, image_size=64)).eval()(
+            torch.from_numpy(x)
+        )
+    np.testing.assert_allclose(score, ref_score.numpy(), rtol=1e-4, atol=1e-5)
+    np.testing.assert_allclose(amap, ref_map.numpy(), rtol=1e-4, atol=1e-5)
+    assert float(score[0]) <= float(free_score[0]) + 1e-6  # masking can only lower the maximum
+
+
 def test_int8_quantisation_runs(tiny_model: PatchCoreModel, tmp_path: Path) -> None:
     fp32 = export_onnx(tiny_model, tmp_path / "m.onnx", 64)
     rng = np.random.default_rng(1)
