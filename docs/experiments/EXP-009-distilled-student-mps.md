@@ -1,7 +1,7 @@
 # EXP-009: A DINOv2-distilled CNN student, scored like PatchCore, on one Apple GPU
 
 - **Date:** 2026-12-18
-- **Status:** pre-registered (design, primary score and gate fixed before any test image was scored by a student)
+- **Status:** pre-registered (design, primary score and gate fixed before any test image was scored by a student); amended on 2026-12-18 before the run, see below
 - **Results files:** `results/EXP-009.json`, `results/EXP-009/scores.csv`, `results/EXP-009-latency.json` (when run) · **MLflow experiment:** `EXP-009`
 
 > [!IMPORTANT]
@@ -43,10 +43,10 @@ EXP-001, and how much faster is it on a CPU?
 | Objective | mean squared error to the per-channel standardised teacher features (statistics from the training images of that seed) |
 | Optimiser | AdamW, learning rate 3e-3, weight decay 1e-4, 3 % linear warm-up, cosine decay to 1 %, gradient clipping at 5, batch 32, **40 epochs**; no augmentation |
 | Learning rate choice | pilot of 400 steps on seed 0 at 1e-3, 3e-3 and 1e-2, judged on the held-out fit images' distillation loss only (table below) |
-| Primary score | `student_knn`: PatchCore on student features, EXP-001's settings (10 % greedy coreset on a 128-d projection, k = 1, image score = maximum patch distance, σ = 4 maps) ([ADR-0017](../adr/0017-student-anomaly-score.md)) |
+| Primary score | `student_knn_roi` (amended, see below): PatchCore on student features, EXP-001's settings (10 % greedy coreset on a 128-d projection, k = 1, image score = maximum patch distance, σ = 4 maps), patch scores multiplied by the part-region ROI of EXP-004 ([ADR-0017](../adr/0017-student-anomaly-score.md), [ADR-0021](../adr/0021-part-region-roi-in-the-graph.md)); `student_knn` is the same bank without the ROI |
 | Reference scores | `student_teacher_gap` (seeds 0, 1); `teacher_knn`, PatchCore on DINOv2 features (seed 0 only) |
 | Decision | split-conformal τ at α ∈ {1 %, 5 %} on the calibration images |
-| Baseline | EXP-001 (PatchCore, WRN-50) rebuilt from its committed per-image scores for seeds 0 and 1; recomputed thresholds must equal the recorded ones |
+| Baselines | PatchCore + ROI from EXP-004 and PatchCore without ROI from EXP-001, each rebuilt from its committed per-image scores for seeds 0 and 1; recomputed thresholds must equal the recorded ones |
 | Intervals | 95 % cluster bootstrap over test images (2,000 replicates), seeds averaged per image; paired differences resample the same images for both models (`gutteil.paired`) |
 | Latency | pcb1, seed 0: student graph and PatchCore graph, each with a 1 % and a 10 % bank, ONNX FP32 and INT8 (convolutions, 64 fit images), batch 1, 100 timed calls, ONNX Runtime CPU, same session; the teacher alone at 448 px in FP32 |
 | Hardware | Apple M5 laptop (10 cores, 16 GB), PyTorch MPS for training and evaluation, ONNX Runtime CPU for latency; one process; shared with other jobs under a heavy-job lock |
@@ -82,6 +82,31 @@ same seeds, with its interval, is reported next to the gate. If the part-region 
 adopted on main before this record is final, the comparison is repeated with the ROI on both
 sides and both are reported.
 
+## Amendment, 2026-12-18, before the run
+
+Track A's [EXP-004](EXP-004-part-region-roi.md) met its pre-registered criterion, and the
+part-region ROI became the pipeline default ([ADR-0021](../adr/0021-part-region-roi-in-the-graph.md)): a
+per-category mask, estimated from each seed's fit images only, multiplies the patch scores
+before the image score is taken. This record anticipated that case. The amendment was made
+and committed before any student had been trained to completion or had scored a test image.
+The only student training started (34 s) was stopped and deleted when the queue order
+changed.
+
+- **Headline comparison:** student + ROI (`student_knn_roi`) against PatchCore + ROI
+  (EXP-004's `roi` variant), on identical images, seeds 0 and 1, and the same calibration
+  rule. The ROI is computed exactly as in EXP-004 (`gutteil.roi`, default settings, this
+  seed's fit images). Both variants of the student come from the same memory bank
+  (`gutteil.roi_eval.evaluate_category_roi` with the student as embedder), so the pair
+  without the ROI (student against EXP-001) is reported from the same run.
+- **Gate (headline):** criteria 1–3 above, applied to the ROI pair. The escape limit becomes
+  the upper end of EXP-004's pooled ROI escape interval at α = 1 %, **46.4 %** (three seeds;
+  PatchCore + ROI: 44.4 % [42.4, 46.4]).
+- **Gate as first registered:** student without ROI against EXP-001's 48.1 %, reported next
+  to it.
+- **Latency:** both graphs carry the ROI mask, as a station's graph does.
+- **Reference scores** (student–teacher gap, teacher kNN) stay without the ROI and are
+  compared with EXP-001.
+
 ## Command
 
 ```bash
@@ -90,7 +115,7 @@ uv run gutteil distill cache
 uv run gutteil distill train --seed 0 --epochs 40 --lr 0.003
 uv run gutteil distill train --seed 1 --epochs 40 --lr 0.003
 uv run gutteil distill latency          # results/EXP-009-latency.json
-uv run gutteil distill exp009           # results/EXP-009.json, reads the latency file for the gate
+uv run gutteil distill exp009           # results/EXP-009.json; reads the latency file and EXP-004
 ```
 
 (`make distill` runs all six.)
