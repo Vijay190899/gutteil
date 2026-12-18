@@ -1,6 +1,11 @@
 # ADR-0014: Distil a frozen DINOv2 teacher into a small CNN student with PyTorch DDP
 
-- **Status:** Proposed (stage 1, second half)
+- **Status:** Partly superseded. The student network is decided by
+  [ADR-0016](0016-student-architecture.md) and the anomaly score by
+  [ADR-0017](0017-student-anomaly-score.md), both implemented and measured on the laptop in
+  [EXP-009](../experiments/EXP-009-distilled-student-mps.md). Training with DDP on Kaggle's
+  2 × T4 is implemented and tested on the CPU but still Proposed: its run,
+  [EXP-010](../experiments/EXP-010-distilled-student-ddp-kaggle.md), has not happened.
 - **Date:** 2026-12-17
 
 ## Context

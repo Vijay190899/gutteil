@@ -19,5 +19,7 @@ built.
 | [0011](0011-cpp-edge-runner.md) | C++ inference runner with a Python station agent | Proposed | 2 |
 | [0012](0012-opc-ua-and-mqtt.md) | Verdicts over OPC UA and MQTT with per-part traceability | Proposed | 3 |
 | [0013](0013-ota-rollout-policy.md) | OTA rollout: shadow, canary, fleet, automatic rollback | Proposed | 4 |
-| [0014](0014-dinov2-distillation-ddp.md) | Distil DINOv2 into a small CNN student with DDP | Proposed | 1–2 |
+| [0014](0014-dinov2-distillation-ddp.md) | Distil DINOv2 into a small CNN student with DDP | Partly superseded by 0016/0017; the 2 × T4 run is Proposed | 1–2 |
 | [0015](0015-drift-detection.md) | Drift detection on scores and embeddings; recalibrate first | Proposed | 4 |
+| [0016](0016-student-architecture.md) | Student: a normalisation-free 3.4 M-parameter CNN trained from scratch on DINOv2's 32 × 32 grid | Accepted | 1 |
+| [0017](0017-student-anomaly-score.md) | Score the student with PatchCore's memory bank, not the teacher–student gap | Accepted | 1 |
