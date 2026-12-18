@@ -51,10 +51,10 @@ from gutteil.evaluate import (
     CategoryOutcome,
     EvalConfig,
     SeedOutcome,
-    _seed_metrics,  # the metric bundle of EXP-001, reused so the definitions are identical
     evaluate_category,
     load_catalogue,
     score_store,
+    seed_metrics,  # the metric bundle of EXP-001, reused so the definitions are identical
     summarise_category,
     summarise_overall,
 )
@@ -257,7 +257,7 @@ def _gap_outcome(
     assert maps is not None
     synchronize(device)
     thresholds = _thresholds(cal_scores, alphas)
-    m = _seed_metrics(data.labels, test_scores, data.masks, maps, thresholds)
+    m = seed_metrics(data.labels, test_scores, data.masks, maps, thresholds)
     with tracker.run(
         f"{data.category}-seed{student.seed}-gap",
         {"variant": "student_teacher_gap", "category": data.category, "seed": student.seed},
@@ -314,7 +314,7 @@ def _teacher_knn_outcome(
     assert maps is not None
     synchronize(device)
     thresholds = _thresholds(cal_scores, alphas)
-    m = _seed_metrics(data.labels, test_scores, data.masks, maps, thresholds)
+    m = seed_metrics(data.labels, test_scores, data.masks, maps, thresholds)
     m["bank_size"] = float(bank_size)
     with tracker.run(
         f"{data.category}-seed{seed}-teacher-knn",

@@ -1,4 +1,4 @@
-"""Command line: ``gutteil data | exp001 | exp002 | figures | capture | own-split | distill ...``."""
+"""Command line: ``gutteil data | exp001 | ... | capture | own-split | distill ...``."""
 
 from __future__ import annotations
 
