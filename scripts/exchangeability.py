@@ -19,20 +19,31 @@ Two tests:
 
 from __future__ import annotations
 
+import argparse
 import csv
+import json
 import math
+import shlex
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from scipy import stats
+
+from gutteil.tracking import derived_meta, write_json
 
 ALPHAS = (0.01, 0.05)
 
 
 def main() -> None:
-    with Path(sys.argv[1]).open(encoding="utf-8") as handle:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("scores")
+    parser.add_argument("--results", default=None, help="EXP-001.json (provenance for --out)")
+    parser.add_argument("--out", default=None, help="also write the tests as JSON")
+    args = parser.parse_args()
+    with Path(args.scores).open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     cal: dict[tuple[str, int], list[float]] = defaultdict(list)
     good: dict[tuple[str, int], list[float]] = defaultdict(list)
@@ -47,12 +58,14 @@ def main() -> None:
         header += f" good rejected at α={a * 100:g} % (seeds) | tail p-value α={a * 100:g} % |"
     print(header)
     print("|---|---|---|" + "---|---|" * len(ALPHAS))
+    out: dict[str, Any] = {}
     for cat in sorted({k[0] for k in cal}):
         seeds = sorted(s for c, s in cal if c == cat)
         ks = [stats.ks_2samp(cal[(cat, s)], good[(cat, s)]).pvalue for s in seeds]
         c0 = np.median(np.concatenate([cal[(cat, s)] for s in seeds]))
         g0 = np.median(np.concatenate([good[(cat, s)] for s in seeds]))
         line = f"| {cat} | {c0:.3f} / {g0:.3f} | " + ", ".join(f"{p:.2g}" for p in ks) + " |"
+        out[cat] = {"seeds": seeds, "ks_p": [float(p) for p in ks], "tail": {}}
         for alpha in ALPHAS:
             counts, pvals = [], []
             for s in seeds:
@@ -64,7 +77,19 @@ def main() -> None:
                 counts.append(f"{x}/{m}")
                 pvals.append(float(stats.betabinom.sf(x - 1, m, n - k + 1, k)))
             line += " " + ", ".join(counts) + " | " + ", ".join(f"{p:.2g}" for p in pvals) + " |"
+            out[cat]["tail"][f"{alpha:g}"] = {"rejected": counts, "p": pvals}
         print(line)
+    if args.out:
+        if not args.results:
+            parser.error("--out needs --results")
+        res = json.loads(Path(args.results).read_text(encoding="utf-8"))
+        command = "uv run python " + " ".join(shlex.quote(a) for a in sys.argv)
+        meta = derived_meta(
+            source_meta=res["meta"],
+            inputs={"EXP-001.json": Path(args.results), "scores.csv": Path(args.scores)},
+            command=command,
+        )
+        write_json(Path(args.out), {"meta": meta, "categories": out})
 
 
 if __name__ == "__main__":

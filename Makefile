@@ -1,5 +1,5 @@
 # Reproduce everything from a clean checkout. Results land in results/, data in data/ (git-ignored).
-.PHONY: setup lint format typecheck test data eval edge figures all clean-cache
+.PHONY: setup lint format typecheck test data eval edge figures figures-check all clean-cache
 
 export MLFLOW_DISABLE_AGENT_HINT := 1
 
@@ -32,8 +32,11 @@ edge:             ## EXP-002: ONNX export, batch-1 latency, static INT8 (this ma
 	uv run gutteil exp002 --categories pcb1 macaroni2 cashew --coreset-ratio 0.01
 	uv run gutteil exp002 --categories pcb1 --coreset-ratio 0.1 --no-int8-all --out results/EXP-002-bank10.json
 
-figures:          ## README figure from the committed results JSON
-	uv run gutteil figures --results results/EXP-001.json --out assets/results-exp001.svg
+figures:          ## charts in assets/ from the committed results files (CI checks they are fresh)
+	uv run gutteil figures
+
+figures-check:
+	uv run gutteil figures --check
 
 all: lint test data eval edge figures
 

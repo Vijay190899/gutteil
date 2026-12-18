@@ -45,7 +45,7 @@ def main() -> None:
             if r["set"] == "test":
                 test[(r["category"], int(r["seed"]))].append((int(r["label"]), float(r["score"])))
     ranked = sorted(res["categories"], key=lambda c: c["image_auroc"]["estimate"])
-    picks = {"worst": ranked[0], "median": ranked[len(ranked) // 2], "best": ranked[-1]}
+    picks = {"worst": ranked[0], "median": ranked[(len(ranked) - 1) // 2], "best": ranked[-1]}
     out = []
     for role in ("best", "median", "worst"):
         c = picks[role]

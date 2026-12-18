@@ -9,7 +9,6 @@ import pytest
 
 from gutteil.data.visa import read_split_csv
 from gutteil.features import PatchEmbedder
-from gutteil.figures import results_figure
 from gutteil.runner import outcome_from_dict, outcome_to_dict, run_evaluation
 from tests.conftest import SyntheticVisa
 
@@ -120,15 +119,6 @@ def test_checkpoint_roundtrip_and_resume(
     )
     first = json.loads((out / "EXP-TEST.json").read_text())
     assert resumed["categories"] == first["categories"]
-
-
-def test_results_figure(exp_run: tuple[dict, Path]) -> None:
-    _, out = exp_run
-    svg = out / "fig.svg"
-    results_figure(out / "EXP-TEST.json", svg, alpha_tag="a05")
-    text = svg.read_text()
-    assert text.startswith("<?xml")
-    assert "candle" in text
 
 
 def test_alpha_one_percent_needs_enough_calibration_images(

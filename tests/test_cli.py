@@ -102,9 +102,13 @@ def test_exp_commands_pass_arguments_through(
 
 
 def test_figures_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import gutteil.figures
+    import gutteil.charts
 
     seen: list[tuple] = []
-    monkeypatch.setattr(gutteil.figures, "results_figure", lambda *a, **k: seen.append((a, k)))
-    assert cli.main(["figures", "--results", "r.json", "--out", "o.svg"]) == 0
-    assert seen[0][0] == (Path("r.json"), Path("o.svg"))
+    monkeypatch.setattr(gutteil.charts, "render_all", lambda *a: seen.append(a) or [])
+    assert cli.main(["figures", "--results", "r", "--assets", "a"]) == 0
+    assert seen[0] == (Path("r"), Path("a"))
+    monkeypatch.setattr(gutteil.charts, "check_fresh", lambda *a: ["x.svg"])
+    assert cli.main(["figures", "--check"]) == 1
+    monkeypatch.setattr(gutteil.charts, "check_fresh", lambda *a: [])
+    assert cli.main(["figures", "--check"]) == 0

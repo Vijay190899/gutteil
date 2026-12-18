@@ -42,3 +42,6 @@ jobs:
 
       - name: Tests with coverage floor
         run: uv run pytest --cov=gutteil --cov-report=term-missing
+
+      - name: Charts are fresh (re-rendered from results/ and compared with assets/)
+        run: uv run gutteil figures --check

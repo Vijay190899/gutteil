@@ -159,12 +159,22 @@ def cmd_cases(args: argparse.Namespace) -> int:
 
 
 def cmd_figures(args: argparse.Namespace) -> int:
-    """Regenerate README figures from committed results JSON."""
-    from gutteil.figures import results_figure  # noqa: PLC0415
+    """Render every chart from the committed results files, or check that they are fresh."""
+    import tempfile  # noqa: PLC0415
 
-    src = Path(args.results)
-    results_figure(src, Path(args.out), alpha_tag=args.alpha_tag)
-    log.info("figure_written", extra={"source": str(src), "out": args.out})
+    from gutteil.charts import check_fresh, render_all  # noqa: PLC0415
+
+    results, assets = Path(args.results), Path(args.assets)
+    if args.check:
+        with tempfile.TemporaryDirectory() as tmp:
+            stale = check_fresh(results, assets, Path(tmp))
+        if stale:
+            log.error("figures_stale", extra={"files": stale, "fix": "run `make figures`"})
+            return 1
+        log.info("figures_fresh")
+        return 0
+    written = render_all(results, assets)
+    log.info("figures_written", extra={"files": [p.name for p in written]})
     return 0
 
 
@@ -217,10 +227,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("cases", help="per-case maps for the failure-case figure (EXP-001 seed 0)")
     p.set_defaults(func=cmd_cases)
 
-    p = sub.add_parser("figures", help="results chart (SVG) from a results JSON")
-    p.add_argument("--results", default=str(RESULTS / "EXP-001.json"))
-    p.add_argument("--out", default="assets/results-exp001.svg")
-    p.add_argument("--alpha-tag", default="a01")
+    p = sub.add_parser("figures", help="render the charts from results/ into assets/")
+    p.add_argument("--results", default=str(RESULTS))
+    p.add_argument("--assets", default="assets")
+    p.add_argument("--check", action="store_true", help="fail if a committed chart is stale")
     p.set_defaults(func=cmd_figures)
     return parser
 
