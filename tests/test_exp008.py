@@ -129,11 +129,18 @@ def test_run_exp008_with_a_stand_in_runner(tmp_path: Path) -> None:
     again = run_exp008(**{**kwargs, "rounds": 1, "bench_runs": 2}, exp002_onnx_dir=ref_dir)
     rec2 = again["categories"][0]
     assert not rec2["package"]["built_in_this_run"]
-    assert rec2["exp002_reference"] == {
-        "n": 20,
-        "max_abs_diff": 0.0,
+    bank = rec2["package"]["bank_size"]
+    ref = rec2["exp002_reference"]
+    shape = ref["bank_shape"]  # constant folding may store the bank transposed
+    assert sorted(shape) == sorted([bank, 16])
+    assert ref == {
         "reference": "candle-fp32.onnx",
+        "bank_shape": shape,
+        "reference_bank_shape": shape,
+        "bank_identical": True,
+        "max_abs_diff": 0.0,
     }
+    assert rec2["package"]["pipeline"]["roi"] == "in-graph"
     (tmp_path / "again.json").write_text(json.dumps(again))
     tables = subprocess.run(
         [sys.executable, "scripts/exp008_tables.py", str(tmp_path / "again.json")],
@@ -141,9 +148,9 @@ def test_run_exp008_with_a_stand_in_runner(tmp_path: Path) -> None:
         text=True,
         check=True,
     ).stdout
-    bank = rec2["package"]["bank_size"]
     assert "against EXP-002" in tables
-    assert f"| candle | {bank} | 20 | 0 |" in tables
+    dims = " × ".join(map(str, shape))
+    assert f"| candle | {dims} | {dims} | yes | 0 |" in tables
 
 
 def test_compare_counts_differences() -> None:

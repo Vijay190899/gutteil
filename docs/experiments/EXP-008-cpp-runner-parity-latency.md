@@ -33,6 +33,10 @@ memory on this laptop?
   - start-up time (manifest, checksums, session);
   - peak resident memory;
   - wall time of a cold single-image run, from process start to exit.
+- **Build check (measured).** The package build uses a streaming coreset instead of
+  `build_memory_bank`. The memory-bank constant inside each package graph is compared with the
+  one in EXP-002's export of the same category, seed and coreset ratio (`data/onnx/`).
+  Identical banks mean the streaming build reproduces the in-memory one on real data.
 - **Expectation.** Model-only latency is the same in both runners, because they call the same
   ONNX Runtime build. Any difference should show in decoding, resizing, start-up and memory.
   If model-only latency differs by more than the round-to-round spread, that is a finding to
@@ -43,7 +47,7 @@ memory on this laptop?
 | Item | Value |
 |---|---|
 | Data | VisA, fingerprint `d0e0cb68fd236138`, official 1-class test split |
-| Packages | `gutteil package --category <c> --seed 0 --int8` (WRN-50, 1 % coreset, 256 px, FP32 + INT8 convolutions) |
+| Packages | `gutteil package --category <c> --seed 0 --int8`: WRN-50, 1 % coreset, 256 px, the part-region ROI inside the graph (the pipeline adopted after EXP-004, [ADR-0021](../adr/0021-part-region-roi-in-the-graph.md)), FP32 + INT8 convolutions |
 | Runners | `edge/cpp/build/gutteil-runner` (ONNX Runtime 1.32.0 C++) and `gutteil judge` (onnxruntime 1.32.0 Python) |
 | Hardware | Apple M5 laptop, shared with other jobs (load average recorded per bench) |
 | Command | `make exp008` (= `uv run gutteil exp008 --categories pcb1 macaroni2 cashew`) |

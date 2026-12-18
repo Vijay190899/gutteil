@@ -97,14 +97,16 @@ def reference(data: dict[str, Any]) -> None:
     rows = [r for r in data["categories"] if r.get("exp002_reference")]
     if not rows:
         return
-    print("\n**Package FP32 graph against EXP-002's export of the same setting:**\n")
-    print("| Category | Bank size | n images | Max abs score diff |")
-    print("|---|---|---|---|")
+    print("\n**Memory bank in the package graph against EXP-002's export of the same setting:**\n")
+    print("| Category | Package bank | EXP-002 bank | Identical | Max abs diff |")
+    print("|---|---|---|---|---|")
     for r in rows:
         ref = r["exp002_reference"]
+        a = " × ".join(map(str, ref["bank_shape"]))
+        b = " × ".join(map(str, ref["reference_bank_shape"]))
+        diff = "n/a" if ref["max_abs_diff"] is None else sci(ref["max_abs_diff"])
         print(
-            f"| {r['category']} | {r['package']['bank_size']} | {ref['n']} | "
-            f"{sci(ref['max_abs_diff'])} |"
+            f"| {r['category']} | {a} | {b} | {'yes' if ref['bank_identical'] else 'no'} | {diff} |"
         )
 
 

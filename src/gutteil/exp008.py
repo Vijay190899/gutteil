@@ -32,7 +32,10 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
+import onnx
 import onnxruntime as ort
+from onnx import numpy_helper
 from PIL import Image
 
 from gutteil.data.splits import make_split
@@ -44,7 +47,6 @@ from gutteil.package import (
     PackageRunner,
     load_package,
     preprocess,
-    session_for,
 )
 from gutteil.package_build import build_package
 from gutteil.tracking import Tracker, git_sha, run_metadata, write_json
@@ -208,23 +210,35 @@ def per_image_latency(lines: Sequence[Mapping[str, Any]]) -> dict[str, float]:
     }
 
 
-def exp002_reference(package: Path, onnx_dir: Path, category: str, pngs: Sequence[Path]) -> Any:
-    """Scores of this package's FP32 graph against EXP-002's export of the same setting."""
+def _bank_constant(path: Path) -> npt.NDArray[np.float32]:
+    """The memory bank inside an exported PatchCore graph: its largest 2-D constant."""
+    model = onnx.load(str(path))
+    mats = [t for t in model.graph.initializer if len(t.dims) == 2]
+    if not mats:
+        raise ValueError(f"{path.name}: no 2-D initializer")
+    best = max(mats, key=lambda t: int(np.prod(t.dims)))
+    return np.asarray(numpy_helper.to_array(best), dtype=np.float32)
+
+
+def exp002_reference(package: Path, onnx_dir: Path, category: str) -> Any:
+    """Is the package's memory bank the one EXP-002 exported for the same setting?
+
+    The scores cannot be compared once the package carries the ROI (EXP-002 predates it), but
+    the bank constant inside both graphs can: equal banks mean the streaming build reproduces
+    ``build_memory_bank``.
+    """
     ref = onnx_dir / f"{category}-fp32.onnx"
     if not ref.exists():
         return None
-    pre = load_package(package).preprocessing
-    a, b = session_for(package / "model.onnx"), session_for(ref)
-    diffs = []
-    for p in pngs:
-        x = preprocess(p, pre)
-        diffs.append(
-            abs(
-                float(a.run(["score"], {"image": x})[0][0])
-                - float(b.run(["score"], {"image": x})[0][0])
-            )
-        )
-    return {"n": len(pngs), "max_abs_diff": float(max(diffs)), "reference": ref.name}
+    a, b = _bank_constant(package / "model.onnx"), _bank_constant(ref)
+    same_shape = a.shape == b.shape
+    return {
+        "reference": ref.name,
+        "bank_shape": list(a.shape),
+        "reference_bank_shape": list(b.shape),
+        "bank_identical": bool(same_shape and np.array_equal(a, b)),
+        "max_abs_diff": float(np.abs(a - b).max()) if same_shape else None,
+    }
 
 
 def run_exp008(
@@ -294,6 +308,7 @@ def run_exp008(
                 "name": manifest["name"],
                 "built_in_this_run": built,
                 "bank_size": manifest["model"]["bank_size"],
+                "pipeline": manifest.get("pipeline", {"roi": "none"}),
                 "code_sha": manifest["provenance"]["code_sha"],
                 "files": manifest["files"],
                 "thresholds": {
@@ -357,9 +372,7 @@ def run_exp008(
         }
         shutil.rmtree(tmp, ignore_errors=True)
         if exp002_onnx_dir is not None:
-            record["exp002_reference"] = exp002_reference(
-                package, exp002_onnx_dir, category, pngs[:20]
-            )
+            record["exp002_reference"] = exp002_reference(package, exp002_onnx_dir, category)
         with tracker.run(
             f"{category}-cpp-runner", {"seed": seed, "precisions": precisions}, {}
         ) as r:

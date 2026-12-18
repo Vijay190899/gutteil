@@ -49,6 +49,10 @@ A package is a directory:
   `n_calibration`, `rank`, `method: split_conformal`, the guarantee and its statement. The
   calibration scores are computed **through the package's own preprocessing and ONNX
   Runtime**, so τ is consistent with what a runner computes, not with the PyTorch path.
+- **pipeline:** which scoring pipeline the graph carries. `roi: "in-graph"` is the part-region
+  ROI adopted after EXP-004 ([ADR-0021](0021-part-region-roi-in-the-graph.md)): a constant patch mask in the
+  scorer, estimated on the fit images, with its rule, parameters and share of patches.
+  `roi: "none"` is the EXP-001 baseline (`gutteil package --no-roi`).
 - **decision:** reject (*Ausschuss*) if score > τ, as `gutteil.decision.decide` does.
 - **provenance:** the code commit, the command, the data fingerprint, the split (seed, fit and
   calibration counts, SHA-256 of the calibration image list), calibration-score summaries, and

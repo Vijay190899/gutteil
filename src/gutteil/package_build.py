@@ -1,7 +1,9 @@
 """Build a model package (``gutteil package``) for one VisA category and seed.
 
 Steps: split the category's good training images into fit and calibration sets
-(``gutteil.data.splits``), build the PatchCore memory bank from the fit set, export the whole
+(``gutteil.data.splits``), build the PatchCore memory bank from the fit set, estimate the
+part-region ROI from the fit images and put it into the scorer (the pipeline adopted after
+EXP-004, ADR-0021; ``roi=False`` builds the EXP-001 baseline), export the whole
 scoring path to ONNX (``gutteil.edge.export_onnx``), optionally quantise it to INT8
 (``gutteil.edge.quantize_int8``), score the calibration images **through the package's own
 preprocessing and ONNX Runtime**, set split-conformal thresholds per precision and alpha,
@@ -28,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 import onnx
 import onnxruntime as ort
 import torch
@@ -35,7 +38,7 @@ from torch import Tensor, nn
 
 from gutteil.calibration import split_conformal_threshold
 from gutteil.data.splits import make_split
-from gutteil.data.visa import Sample
+from gutteil.data.visa import Sample, load_image
 from gutteil.device import select_device
 from gutteil.edge import export_onnx, quantize_int8
 from gutteil.errors import ExportMismatchError
@@ -59,6 +62,7 @@ from gutteil.patchcore import (
     project_chunks,
     random_projection,
 )
+from gutteil.roi import DEFAULT_ROI, category_roi, patch_mask
 from gutteil.tracking import git_sha, write_json
 
 log = get_logger(__name__)
@@ -78,16 +82,21 @@ def streaming_memory_bank(
     seed: int,
     device: torch.device,
     projection_dim: int = 128,
-) -> Tensor:
-    """The memory bank of ``build_memory_bank`` without holding all fit embeddings."""
+) -> tuple[Tensor, tuple[int, int]]:
+    """The memory bank of ``build_memory_bank`` without holding all fit embeddings.
+
+    Returns the bank and the patch grid (h, w) of the embeddings.
+    """
     n_img = len(fit)
     if n_img == 0:
         raise ValueError("no fit images")
     groups = [list(fit[i : i + GROUP]) for i in range(0, n_img, GROUP)]
+    grid: tuple[int, int] = (0, 0)
     with ThreadPoolExecutor(6) as pool:
 
         def embed_group(group: list[Sample]) -> Tensor:
-            emb, _ = embed_samples(embedder, root, group, image_size, BATCH, device, pool)
+            nonlocal grid
+            emb, grid = embed_samples(embedder, root, group, image_size, BATCH, device, pool)
             return emb
 
         first = embed_group(groups[0])
@@ -115,7 +124,16 @@ def streaming_memory_bank(
                 rows = idx[hit]
                 bank[hit] = emb[rows // per_img - lo, rows % per_img].float()
     log.info("streaming_coreset_built", extra={"patches": n, "bank_size": n_select})
-    return bank
+    return bank, grid
+
+
+def roi_patches(
+    root: Path, fit: Sequence[Sample], image_size: int, grid: tuple[int, int]
+) -> npt.NDArray[np.float32]:
+    """The part-region ROI of EXP-004 (ADR-0021) on the patch grid, from the fit images only."""
+    with ThreadPoolExecutor(6) as pool:
+        images = list(pool.map(lambda s: load_image(root, s, image_size), fit))
+    return patch_mask(category_roi(images, DEFAULT_ROI), grid)
 
 
 def score_files(model: Path, pre: Preprocessing, paths: Sequence[Path]) -> np.ndarray:
@@ -157,6 +175,7 @@ def write_manifest(
     model_info: Mapping[str, Any],
     precisions: Mapping[str, Mapping[str, Any]],
     provenance: Mapping[str, Any],
+    pipeline: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write ``manifest.json`` for the model files already in ``out_dir``."""
     files = [str(p["file"]) for p in precisions.values()]
@@ -165,6 +184,7 @@ def write_manifest(
         "format_version": FORMAT_VERSION,
         "name": name,
         "model": dict(model_info),
+        "pipeline": dict(pipeline or {"roi": "none"}),
         "input": {
             "name": "image",
             "shape": [1, 3, image_size, image_size],
@@ -193,6 +213,7 @@ def build_package(
     out_dir: Path,
     alphas: Sequence[float] = (0.01, 0.05),
     int8: bool = True,
+    roi: bool = True,
     n_quant_calibration: int = 64,
     data_fingerprint: Mapping[str, str] | None = None,
     command: str = "",
@@ -208,7 +229,7 @@ def build_package(
     split = make_split(catalogue, category, seed)
     device = select_device(device_name)
     emb = (embedder or PatchEmbedder(WideResNetTrunk(pretrained=True, arch=backbone))).eval()
-    bank = streaming_memory_bank(
+    bank, grid = streaming_memory_bank(
         emb.to(device),
         data_root,
         split.fit,
@@ -217,7 +238,19 @@ def build_package(
         seed=seed,
         device=device,
     )
-    model = PatchCoreModel(emb.cpu(), PatchCoreScorer(bank, image_size)).eval()
+    roi_mask: Tensor | None = None
+    pipeline: dict[str, Any] = {"roi": "none"}
+    if roi:
+        patches = roi_patches(data_root, split.fit, image_size, grid)
+        roi_mask = torch.from_numpy(patches)
+        pipeline = {
+            "roi": "in-graph",
+            "roi_rule": "part-region ROI from the fit images (EXP-004, ADR-0021)",
+            "roi_config": DEFAULT_ROI.to_dict(),
+            "roi_grid": list(grid),
+            "roi_share_of_patches": float(patches.mean()),
+        }
+    model = PatchCoreModel(emb.cpu(), PatchCoreScorer(bank, image_size, roi=roi_mask)).eval()
 
     staging = out_dir.with_name(out_dir.name + ".staging")
     shutil.rmtree(staging, ignore_errors=True)
@@ -279,6 +312,7 @@ def build_package(
             "onnxruntime": ort.__version__,
         },
         precisions=precisions,
+        pipeline=pipeline,
         provenance={
             "code_sha": code_version,
             "command": command,

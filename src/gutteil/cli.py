@@ -326,6 +326,7 @@ def cmd_package(args: argparse.Namespace) -> int:
         out_dir=out,
         alphas=tuple(args.alphas),
         int8=args.int8,
+        roi=not args.no_roi,
         data_fingerprint=fp,
         command=_command_line(),
         device_name=args.device,
@@ -509,6 +510,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--image-size", type=int, default=256)
     p.add_argument("--alphas", nargs="+", type=float, default=[0.01, 0.05])
     p.add_argument("--int8", action="store_true", help="also write model-int8.onnx (Conv INT8)")
+    p.add_argument(
+        "--no-roi", action="store_true", help="EXP-001 baseline without the part-region ROI"
+    )
     p.add_argument("--device", default="auto", choices=["auto", "mps", "cpu"])
     p.add_argument("--out", default=None, help="default: data/packages/<category>-s<seed>")
     p.set_defaults(func=cmd_package)

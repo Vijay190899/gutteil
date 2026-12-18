@@ -18,7 +18,9 @@ SIZE = 64
 DELETE = object()  # marker for edit_manifest: remove the key
 
 
-def build_tiny_package(root: Path, int8: bool = True) -> tuple[Path, SyntheticVisa]:
+def build_tiny_package(
+    root: Path, int8: bool = True, roi: bool = True
+) -> tuple[Path, SyntheticVisa]:
     """A PatchCore package on synthetic VisA with a tiny CNN, FP32 and INT8, alpha 1 % and 5 %."""
     visa = make_synthetic_visa(root / "visa", n_train=130)
     out = root / "pkg"
@@ -31,6 +33,7 @@ def build_tiny_package(root: Path, int8: bool = True) -> tuple[Path, SyntheticVi
         split_csv=visa.csv,
         out_dir=out,
         int8=int8,
+        roi=roi,
         n_quant_calibration=8,
         embedder=PatchEmbedder(TinyTrunk()),
         device_name="cpu",

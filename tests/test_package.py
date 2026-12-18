@@ -58,6 +58,10 @@ def test_manifest_contents(tiny: Path) -> None:
     assert prov["export_check_max_rel_diff_vs_torch"] < 1e-3
     assert prov["code_sha"]
     assert m["model"]["bank_size"] > 0
+    pipe = m["pipeline"]
+    assert pipe["roi"] == "in-graph"
+    assert pipe["roi_grid"] == [SIZE // 8, SIZE // 8]
+    assert 0.0 < pipe["roi_share_of_patches"] <= 1.0
     pkg = load_package(tiny)
     assert pkg.name == "candle-s0"
     assert pkg.threshold("int8", 0.05).rank == 96
@@ -144,9 +148,10 @@ def test_streaming_bank_equals_in_memory_bank(tmp_path: Path) -> None:
     ref = build_memory_bank(
         store, range(len(fit)), coreset_ratio=0.05, projection_dim=4, seed=3, device=cpu
     )
-    got = streaming_memory_bank(
+    got, grid = streaming_memory_bank(
         emb, visa.root, fit, SIZE, coreset_ratio=0.05, seed=3, device=cpu, projection_dim=4
     )
+    assert grid == (SIZE // 8, SIZE // 8)
     assert got.shape == ref.shape
     assert torch.equal(got, ref)
     with pytest.raises(ValueError, match="no fit images"):
@@ -222,5 +227,14 @@ def test_package_cli_plumbing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -
     assert seen["alphas"] == (0.05,)
     assert seen["out_dir"] == out
     assert seen["coreset_ratio"] == 0.01
-    assert cli.main(["package", "--category", "pcb1", "--int8", "--out", str(out)]) == 0
+    assert seen["roi"] is True
+    assert cli.main(["package", "--category", "pcb1", "--int8", "--no-roi", "--out", str(out)]) == 0
     assert seen["int8"] is True
+    assert seen["roi"] is False
+
+
+def test_baseline_package_without_roi(tmp_path: Path) -> None:
+    pkg, _ = build_tiny_package(tmp_path, int8=False, roi=False)
+    m = json.loads((pkg / "manifest.json").read_text())
+    assert m["pipeline"] == {"roi": "none"}
+    assert sorted(m["precisions"]) == ["fp32"]
