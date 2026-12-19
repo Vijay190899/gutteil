@@ -44,10 +44,14 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 > scoring path runs as one ONNX graph; on this laptop's CPU it takes 34 ms per part in FP32 and
 > 28 ms with INT8 convolutions at unchanged image AUROC
 > ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); edge devices are not yet measured.
-> The station agent, OPC UA and fleet rollout are planned, not built; the C++ runner and the
-> distilled student are in progress. Every number here comes from a committed result file that
-> names the code version, data version, hardware and seed. The [build log](docs/BUILD_LOG.md)
-> records progress, and every decision is an [ADR](docs/adr/README.md).
+> A C++ runner reproduces the Python reference exactly on identical pixels
+> ([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). A distilled 3.4 M-parameter
+> student keeps the false-reject guarantee but lets 82 % of defects through, so PatchCore stays
+> the edge model ([EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)). The station
+> agent, OPC UA and fleet rollout are planned, not built. Every number here comes from a
+> committed result file that names the code version, data version, hardware and seed. The
+> [build log](docs/BUILD_LOG.md) records progress, and every decision is an
+> [ADR](docs/adr/README.md).
 
 ## Kurzfassung
 
@@ -58,8 +62,11 @@ die vom Werk vorgegebene Pseudoausschussrate. Auf allen 12 VisA-Kategorien liegt
 bei 1,3 % für ein Budget von 1 % und bei 5,7 % für 5 %; dafür rutschen 44 % bzw. 25 % der
 fehlerhaften Teile durch. Pro Kategorie bestehen 11 von 12 die Prüfung bei 1 % und alle 12 bei
 5 %; pcb1 scheitert an Haaren und Fasern neben der Platine. Als ONNX-Graph braucht das Modell auf
-der Laptop-CPU 34 ms pro Teil, mit INT8-Faltungen 28 ms. Prüfplatz, OPC UA und Flottenbetrieb sind
-geplant. Vollständige deutsche Fassung: [README.de.md](README.de.md).
+der Laptop-CPU 34 ms pro Teil, mit INT8-Faltungen 28 ms. Ein C++-Runner auf ONNX Runtime liefert
+auf identischen Pixeln exakt dieselben Scores und Entscheidungen wie die Python-Referenz. Ein
+destilliertes Student-Modell hält die Garantie, lässt aber 82 % der Fehlteile durch; PatchCore
+bleibt das Edge-Modell. Prüfplatz-Agent, OPC UA und Flottenbetrieb sind geplant. Vollständige
+deutsche Fassung: [README.de.md](README.de.md).
 
 ## Why
 
@@ -89,9 +96,9 @@ geplant. Vollständige deutsche Fassung: [README.de.md](README.de.md).
 | Decision | `gutteil.calibration`, `gutteil.decision`, `gutteil.gate` | Split-conformal threshold with a finite-sample false-reject guarantee (plus a calibration-conditional variant); traceable verdict per part; per-category gate with an exact exchangeability test | Built, simulation-tested, measured ([ADR-0005](docs/adr/0005-split-conformal-threshold.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)) |
 | Evaluation | `gutteil.metrics`, `gutteil.bootstrap` | False-reject and escape rate, image and pixel AUROC, pixel AP, exact AU-PRO, cluster bootstrap intervals | Built ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
 | Edge export | `gutteil.edge` | Whole scoring path as one ONNX graph, batch-1 latency, static INT8 calibrated on good parts | Laptop benchmark done ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms per part on the CPU with INT8 convolutions; TensorRT, OpenVINO, Jetson and Pi not yet run |
-| Station | runner (C++), agent, OPC UA, MQTT, review UI | Per-part verdicts to PLC and MES with model version | Model package and C++ runner built ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md)); agent, OPC UA, MQTT and review UI planned ([ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
+| Station | `gutteil capture`, `gutteil own-split`, `gutteil package`, `edge/cpp` (`gutteil-runner`) | Capture tool for own parts (quality band, camera-control report, placement-grouped split); model package (ONNX with the ROI inside, manifest with τ per α and precision, SHA-256 checksums); C++17 runner on ONNX Runtime with a bit-exact port of Pillow's resize, held to the Python reference in CI | Runner and package built and measured ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md), [EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)); capture tool built, not yet run on a real camera ([ADR-0020](docs/adr/0020-own-part-capture-and-split.md)); agent, OPC UA, MQTT and review UI planned |
 | Fleet | registry, OTA, drift monitor, k3s | Shadow → canary → fleet with rollback; recalibration on drift | Planned ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
-| Student | DINOv2 → small CNN, DDP | Faster, permissively licensed model for the edge | In progress ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)) |
+| Student | `gutteil.distill`: DINOv2 → small CNN, DDP | A 3.4 M-parameter CNN trained to reproduce DINOv2 patch features of good parts, scored with PatchCore's memory bank | Measured on one Apple GPU, gate not met: escapes 81.6 % against PatchCore's 42.7 % at α = 1 % ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)); the 2 × T4 DDP run (EXP-010) not run |
 
 ## How it works
 
@@ -129,9 +136,9 @@ Details: [architecture](docs/ARCHITECTURE.md) · [evaluation protocol](docs/EVAL
 | Stage | Goal | Gate to pass | Status |
 |---|---|---|---|
 | 0 · Baseline you can trust | VisA with fingerprints and contracts, own PatchCore, evaluation harness with CIs | Literature metrics within published ranges, or the gap explained | ✅ done: image AUROC 92.0 vs 92.4 published, pixel AUROC 98.4 vs 98.4 |
-| 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category | 🔄 gate met at α = 5 % in 12 of 12 categories; at α = 1 % in 11 of 12 (pcb1: debris beside the board); distillation in progress |
-| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX + INT8 measured on the laptop (+0.2 points AUROC, 1.19× faster); no device numbers yet |
-| 3 · Edge station | Agent, OPC UA and MQTT, review UI | End-to-end demo video on own parts | ⚪ |
+| 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category; student within the baseline's escape interval | 🔄 calibration gate met at α = 5 % in 12 of 12 categories; at α = 1 % in 11 of 12 (pcb1: debris beside the board). Distillation measured, gate not met: the student keeps FRR but lets 81.6 % of defects through (EXP-009) |
+| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX + INT8 measured on the laptop (EXP-002); C++ runner and model package built, exact parity with the Python reference (EXP-008); no device numbers yet |
+| 3 · Edge station | Agent, OPC UA and MQTT, review UI | End-to-end demo video on own parts | 🔄 capture tool and leakage-safe own-part split built, not yet run on a real camera; agent, OPC UA, MQTT and review UI not started |
 | 4 · Fleet MLOps | Registry, OTA shadow and canary, drift monitor, retraining on k3s | One recorded lighting-drift incident: detected, recalibrated, recovered | ⚪ |
 | 5 · Optional | Logical anomalies or synthetic defects | Per-class results with CIs | ⚪ |
 
@@ -269,6 +276,31 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
 
 <p align="center"><img src="assets/results-exp002-latency.svg" alt="INT8 convolutions run 7 to 19 % faster than FP32 on the laptop CPU with no loss of image AUROC; the 10 % memory bank costs 202 ms per part against 34 ms with 1 %" width="100%"></p>
 
+**The C++ runner reproduces the Python reference exactly**
+([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). A model package
+([ADR-0018](docs/adr/0018-model-package-format.md)) holds the ONNX graph with the part-region
+ROI, the preprocessing spec, and τ for each α and precision. The C++17 runner on ONNX Runtime
+([ADR-0019](docs/adr/0019-cpp-runner-implementation.md)) decodes with stb_image and resizes
+with a bit-exact port of Pillow. On PNG copies of the pcb1, macaroni2 and cashew test images
+(1,100 image–precision pairs, FP32 and INT8), every score is identical to the Python
+reference, and every verdict agrees at α = 1 % and 5 %. CI checks this on Linux on every push.
+On the original JPEGs, the two decoders differ by up to 2 grey levels and flip 7 of 2,200
+verdicts, all on defects near τ; this is why the capture tool stores lossless PNG. On this
+laptop C++ does not run the model faster (same ONNX Runtime, 30–44 ms per part at p50). It
+finishes a cold single-image run 0.04–0.07 s sooner and uses 23–32 MB less memory. Source:
+[`results/EXP-008.json`](results/EXP-008.json).
+
+**The distilled student keeps the guarantee but misses most defects**
+([EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)). A 3.4 M-parameter CNN, trained
+from scratch on one Apple GPU to reproduce DINOv2 patch features of good parts, was scored
+exactly like PatchCore: same images, seeds 0–1, part region on both sides. It keeps the
+false-reject guarantee (1.1 % [0.6, 1.6] at α = 1 %) and runs faster on the laptop CPU: 2.2×
+with the 10 % bank (88 against 196 ms per part) and 3.9× with 1 % (12 against 46 ms). But it
+lets 81.6 % [79.9, 83.4] of defects through against PatchCore's 42.7 % [40.7, 44.8], so the
+stage-1 gate fails and PatchCore stays the edge model. The DDP training code is tested on the
+CPU; the planned 2 × T4 run (EXP-010) has not been run. Sources:
+[`results/EXP-009.json`](results/EXP-009.json), [`results/EXP-009-latency.json`](results/EXP-009-latency.json).
+
 **What this does not show:**
 
 - **Lighting drift, other cameras or real production parts.** VisA's defects were made by hand
@@ -279,10 +311,11 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
   ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)).
 - **Edge numbers.** No Jetson, Raspberry Pi, TensorRT or OpenVINO result exists yet; EXP-002 ran
   on a shared laptop, one seed, model call only (no camera, resize or I/O).
-- **A station.** OPC UA, MQTT, the C++ runner, OTA rollout and the review UI are designed
+- **A station.** The C++ runner and the capture tool exist; the capture tool has not yet run on
+  a real camera. OPC UA, MQTT, the station agent, OTA rollout and the review UI are designed
   ([ARCHITECTURE](docs/ARCHITECTURE.md)), not built.
-- **A trained model.** The baseline builds a memory bank; the distilled student (stage 1) does
-  not exist yet.
+- **A student that replaces PatchCore.** The distilled student fails the escape gate on one
+  Apple GPU with two seeds; the longer 2 × T4 DDP run (EXP-010) has not been run.
 
 ## Documentation
 
@@ -298,6 +331,7 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
 | [ADRs](docs/adr/README.md) | 21 decisions: 17 accepted, 4 proposed for later stages |
 | [Experiments](docs/experiments/README.md) · [Failures](docs/failures/README.md) · [Results](docs/results/README.md) | Experiment records, post-mortems, results index |
 | [BUILD_LOG](docs/BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | Dated progress, releases |
+| [Capture runbook](docs/runbooks/capture.md) · [edge/cpp](edge/cpp/README.md) | Photographing own parts: set-up, counts, keys · building and using the C++ runner |
 | [PRIOR_ART](docs/PRIOR_ART.md) · [GLOSSARY](docs/GLOSSARY.md) | Related work; German–English quality terms |
 
 ## Repository layout
@@ -305,8 +339,12 @@ image AUROC on pcb1. **These are laptop numbers, not edge numbers.**
 ```text
 gutteil/
 ├── src/gutteil/          # package: data, features, patchcore, calibration, decision,
-│   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), tracking, cli
-│   └── data/             # VisA catalogue, contracts, splits, download
+│   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), roi, gate,
+│   │                     #   package, capture, tracking, cli
+│   ├── data/             # VisA catalogue, contracts, splits, download
+│   └── distill/          # DINOv2 teacher, student, feature cache, DDP training
+├── edge/cpp/             # C++17 runner on ONNX Runtime (gutteil-runner)
+├── kaggle/               # 2 × T4 DDP runner for EXP-010 (not run)
 ├── tests/                # unit, property and simulation tests on synthetic images
 ├── scripts/              # result tables, literature check, exchangeability, gate report,
 │                         #   pcb1 diagnosis, coreset benchmark
@@ -328,6 +366,10 @@ make eval       # EXP-001: 12 categories x 3 seeds (about 1.5 h on an M5 laptop)
 make edge       # EXP-002: ONNX export, latency, static INT8
 make roi        # EXP-004: part-region ROI against the baseline, paired (about 2 h)
 make gate       # EXP-005: per-category gate verdicts and pcb1 diagnosis (seconds)
+make distill    # EXP-009: DINOv2 teacher, student training, latency, evaluation (~2.5 h, MPS)
+make runner     # C++ runner: pinned ONNX Runtime (SHA-256 checked), CMake from the uv "cpp" group
+make exp008     # EXP-008: C++ runner against the Python reference on VisA
+uv run gutteil capture --part <name>    # photograph own parts (docs/runbooks/capture.md)
 make figures    # charts in assets/ from the committed results (CI checks they are fresh)
 ```
 

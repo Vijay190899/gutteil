@@ -44,8 +44,12 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 > Der gesamte Bewertungspfad läuft als ein ONNX-Graph; auf der Laptop-CPU braucht er 34 ms pro
 > Teil in FP32 und 28 ms mit INT8-Faltungen bei unveränderter Bild-AUROC
 > ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch nicht
-> gemessen. Prüfplatz-Agent, OPC UA und Flotten-Rollout sind geplant, nicht gebaut; C++-Runner und
-> destilliertes Student-Modell sind in Arbeit. Jede Zahl stammt aus einer eingecheckten
+> gemessen. Ein C++-Runner reproduziert die Python-Referenz auf identischen Pixeln exakt
+> ([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). Ein destilliertes
+> Student-Modell mit 3,4 Mio. Parametern hält die Pseudoausschuss-Garantie, lässt aber 82 % der
+> Fehlteile durch; PatchCore bleibt das Edge-Modell
+> ([EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)). Prüfplatz-Agent, OPC UA und
+> Flotten-Rollout sind geplant, nicht gebaut. Jede Zahl stammt aus einer eingecheckten
 > Ergebnisdatei mit Codeversion, Datenversion, Hardware und Seed. Das
 > [Build-Log](docs/BUILD_LOG.md) dokumentiert den Fortschritt, jede Entscheidung ist ein
 > [ADR](docs/adr/README.md).
@@ -79,9 +83,9 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 | Entscheidung | `gutteil.calibration`, `gutteil.decision`, `gutteil.gate` | Split-konformer Schwellwert mit Garantie für endliche Stichproben (plus kalibrierbedingte Variante); rückverfolgbares Urteil pro Teil; Prüfung pro Kategorie mit exaktem Austauschbarkeitstest | Gebaut, per Simulation getestet, gemessen ([ADR-0005](docs/adr/0005-split-conformal-threshold.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)) |
 | Auswertung | `gutteil.metrics`, `gutteil.bootstrap` | Pseudoausschuss und Schlupf, Bild- und Pixel-AUROC, Pixel-AP, exaktes AU-PRO, Cluster-Bootstrap | Gebaut ([EVAL_PROTOCOL](docs/EVAL_PROTOCOL.md)) |
 | Edge-Export | `gutteil.edge` | Gesamter Bewertungspfad als ein ONNX-Graph, Latenz bei Batch 1, statisches INT8, kalibriert auf Gutteilen | Laptop-Benchmark erledigt ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)): 28 ms pro Teil auf der CPU mit INT8-Faltungen; TensorRT, OpenVINO, Jetson und Pi noch nicht gelaufen |
-| Prüfplatz | Runner (C++), Agent, OPC UA, MQTT, Review-Oberfläche | Urteil pro Teil an SPS und MES, mit Modellversion | Modellpaket und C++-Runner gebaut ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md)); Agent, OPC UA, MQTT und Review-Oberfläche geplant ([ADR-0012](docs/adr/0012-opc-ua-and-mqtt.md)) |
+| Prüfplatz | `gutteil capture`, `gutteil own-split`, `gutteil package`, `edge/cpp` (`gutteil-runner`) | Erfassungswerkzeug für eigene Teile (Qualitätsband, Bericht zur Kamerasteuerung, nach Platzierung gruppierte Aufteilung); Modellpaket (ONNX mit Teilbereich im Graphen, Manifest mit τ pro α und Genauigkeit, SHA-256-Prüfsummen); C++17-Runner auf ONNX Runtime mit bitgenauer Portierung der Pillow-Skalierung, in der CI gegen die Python-Referenz geprüft | Runner und Paket gebaut und gemessen ([ADR-0018](docs/adr/0018-model-package-format.md), [ADR-0019](docs/adr/0019-cpp-runner-implementation.md), [EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)); Erfassungswerkzeug gebaut, noch nicht an einer echten Kamera erprobt ([ADR-0020](docs/adr/0020-own-part-capture-and-split.md)); Agent, OPC UA, MQTT und Review-Oberfläche geplant |
 | Flotte | Registry, OTA, Driftmonitor, k3s | Shadow → Canary → Flotte mit Rollback; Neukalibrierung bei Drift | Geplant ([ADR-0013](docs/adr/0013-ota-rollout-policy.md), [ADR-0015](docs/adr/0015-drift-detection.md)) |
-| Student-Modell | DINOv2 → kleines CNN, DDP | Schnelleres, permissiv lizenziertes Modell für den Prüfplatz | In Arbeit ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)) |
+| Student-Modell | `gutteil.distill`: DINOv2 → kleines CNN, DDP | Ein CNN mit 3,4 Mio. Parametern, trainiert, die DINOv2-Patch-Merkmale von Gutteilen nachzubilden, bewertet mit der Memory Bank von PatchCore | Auf einer Apple-GPU gemessen, Kriterium nicht erfüllt: Schlupf 81,6 % gegenüber 42,7 % bei PatchCore bei α = 1 % ([ADR-0016](docs/adr/0016-student-architecture.md), [ADR-0017](docs/adr/0017-student-anomaly-score.md), [EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)); DDP-Lauf auf 2 × T4 (EXP-010) nicht gelaufen |
 
 ## Wie es funktioniert
 
@@ -121,9 +125,9 @@ Details: [Architektur](docs/ARCHITECTURE.md) · [Auswertungsprotokoll](docs/EVAL
 | Stufe | Ziel | Kriterium zum Weitergehen | Stand |
 |---|---|---|---|
 | 0 · Belastbare Baseline | VisA mit Fingerabdrücken und Datenverträgen, eigenes PatchCore, Auswertung mit Intervallen | Literaturmetriken im veröffentlichten Bereich, oder die Abweichung erklärt | ✅ erledigt: Bild-AUROC 92,0 gegenüber 92,4 veröffentlicht, Pixel-AUROC 98,4 gegenüber 98,4 |
-| 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie | 🔄 Prüfung bei α = 5 % in 12 von 12 Kategorien bestanden, bei α = 1 % in 11 von 12 (pcb1: Schmutz neben der Platine); Destillation in Arbeit |
-| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX + INT8 auf dem Laptop gemessen (+0,2 Punkte AUROC, 1,19-mal schneller); noch keine Gerätezahlen |
-| 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | ⚪ |
+| 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie; Student im Schlupf-Intervall der Baseline | 🔄 Kalibrierprüfung bei α = 5 % in 12 von 12 Kategorien bestanden, bei α = 1 % in 11 von 12 (pcb1: Schmutz neben der Platine). Destillation gemessen, Kriterium nicht erfüllt: Der Student hält den Pseudoausschuss, lässt aber 81,6 % der Fehler durch (EXP-009) |
+| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX + INT8 auf dem Laptop gemessen (EXP-002); C++-Runner und Modellpaket gebaut, exakt gleiche Ergebnisse wie die Python-Referenz (EXP-008); noch keine Gerätezahlen |
+| 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | 🔄 Erfassungswerkzeug und leckagesichere Aufteilung eigener Teile gebaut, noch nicht an einer echten Kamera erprobt; Agent, OPC UA, MQTT und Review-Oberfläche nicht begonnen |
 | 4 · Flotten-MLOps | Registry, OTA mit Shadow und Canary, Driftmonitor, Nachtraining auf k3s | Ein aufgezeichneter Beleuchtungsdrift: erkannt, neu kalibriert, behoben | ⚪ |
 | 5 · Optional | Logische Anomalien oder synthetische Fehler | Ergebnisse pro Klasse mit Intervallen | ⚪ |
 
@@ -266,6 +270,34 @@ Edge-Zahlen.**
 
 <p align="center"><img src="assets/results-exp002-latency.svg" alt="INT8-Faltungen laufen auf der Laptop-CPU 7 bis 19 % schneller als FP32 ohne AUROC-Verlust" width="100%"></p>
 
+**Der C++-Runner reproduziert die Python-Referenz exakt**
+([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). Ein Modellpaket
+([ADR-0018](docs/adr/0018-model-package-format.md)) enthält den ONNX-Graphen mit dem
+Teilbereich (ROI), die Vorverarbeitung und τ für jedes α und jede Genauigkeit. Der
+C++17-Runner auf ONNX Runtime ([ADR-0019](docs/adr/0019-cpp-runner-implementation.md))
+dekodiert mit stb_image und skaliert mit einer bitgenauen Portierung von Pillow. Auf
+PNG-Kopien der Testbilder von pcb1, macaroni2 und cashew (1.100 Paare aus Bild und
+Genauigkeit, FP32 und INT8) sind alle Scores identisch mit der Python-Referenz, und bei
+α = 1 % und 5 % fallen alle Entscheidungen gleich aus. Die CI prüft das bei jedem Push unter
+Linux. Auf den Original-JPEGs weichen die beiden Decoder um bis zu 2 Graustufen voneinander
+ab und kippen 7 von 2.200 Entscheidungen, alle bei Fehlteilen nahe τ. Deshalb speichert das
+Erfassungswerkzeug verlustfrei als PNG. Auf diesem Laptop rechnet C++ das Modell nicht
+schneller (gleiche ONNX Runtime, 30–44 ms pro Teil im Median). Ein kalter Einzelbildlauf ist
+aber 0,04–0,07 s früher fertig, und der Speicherbedarf liegt 23–32 MB niedriger. Quelle:
+[`results/EXP-008.json`](results/EXP-008.json).
+
+**Das destillierte Student-Modell hält die Garantie, übersieht aber die meisten Fehler**
+([EXP-009](docs/experiments/EXP-009-distilled-student-mps.md)). Ein CNN mit 3,4 Mio. Parametern
+wurde auf einer Apple-GPU von Grund auf trainiert, die DINOv2-Patch-Merkmale von Gutteilen
+nachzubilden. Bewertet wurde es genau wie PatchCore: gleiche Bilder, Seeds 0–1, Teilbereich auf
+beiden Seiten. Es hält die Pseudoausschuss-Garantie (1,1 % [0,6; 1,6] bei α = 1 %) und ist auf
+der Laptop-CPU schneller: 2,2-mal mit der 10-%-Bank (88 statt 196 ms pro Teil) und 3,9-mal mit
+1 % (12 statt 46 ms). Es lässt aber 81,6 % [79,9; 83,4] der Fehlteile durch statt 42,7 %
+[40,7; 44,8] bei PatchCore. Das Kriterium von Stufe 1 ist damit verfehlt, und PatchCore bleibt
+das Edge-Modell. Der DDP-Code ist auf der CPU getestet; der geplante Lauf auf 2 × T4 (EXP-010)
+ist nicht gelaufen. Quellen: [`results/EXP-009.json`](results/EXP-009.json),
+[`results/EXP-009-latency.json`](results/EXP-009-latency.json).
+
 **Was das nicht zeigt:**
 
 - **Beleuchtungsdrift, andere Kameras oder echte Serienteile.** Die VisA-Fehler wurden von Hand
@@ -278,10 +310,12 @@ Edge-Zahlen.**
 - **Zahlen auf Edge-Hardware.** Für Jetson, Raspberry Pi, TensorRT und OpenVINO gibt es noch kein
   Ergebnis; EXP-002 lief auf einem geteilten Laptop, ein Seed, nur der Modellaufruf (ohne Kamera,
   Skalierung oder I/O).
-- **Einen Prüfplatz.** OPC UA, MQTT, der C++-Runner, OTA-Rollout und die Review-Oberfläche sind
-  entworfen ([ARCHITECTURE](docs/ARCHITECTURE.md)), nicht gebaut.
-- **Ein trainiertes Modell.** Die Baseline baut eine Memory Bank; das destillierte Student-Modell
-  (Stufe 1) gibt es noch nicht.
+- **Einen Prüfplatz.** C++-Runner und Erfassungswerkzeug gibt es; das Erfassungswerkzeug lief
+  noch nicht an einer echten Kamera. OPC UA, MQTT, Prüfplatz-Agent, OTA-Rollout und die
+  Review-Oberfläche sind entworfen ([ARCHITECTURE](docs/ARCHITECTURE.md)), nicht gebaut.
+- **Ein Student-Modell, das PatchCore ersetzt.** Das destillierte Modell verfehlt auf einer
+  Apple-GPU mit zwei Seeds das Schlupf-Kriterium; der längere DDP-Lauf auf 2 × T4 (EXP-010) ist
+  nicht gelaufen.
 
 ## Dokumentation
 
@@ -299,6 +333,7 @@ Die Dokumentation ist auf Englisch.
 | [ADRs](docs/adr/README.md) | 21 Entscheidungen: 17 angenommen, 4 vorgeschlagen für spätere Stufen |
 | [Experimente](docs/experiments/README.md) · [Fehler](docs/failures/README.md) · [Ergebnisse](docs/results/README.md) | Experimentberichte, Fehleranalysen, Ergebnisübersicht |
 | [BUILD_LOG](docs/BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | Fortschritt mit Datum, Versionen |
+| [Erfassungs-Runbook](docs/runbooks/capture.md) · [edge/cpp](edge/cpp/README.md) | Eigene Teile fotografieren: Aufbau, Anzahlen, Tasten · den C++-Runner bauen und benutzen |
 | [PRIOR_ART](docs/PRIOR_ART.md) · [GLOSSARY](docs/GLOSSARY.md) | Verwandte Arbeiten; Fachbegriffe Deutsch–Englisch |
 
 ## Aufbau des Repositorys
@@ -306,8 +341,12 @@ Die Dokumentation ist auf Englisch.
 ```text
 gutteil/
 ├── src/gutteil/          # Paket: data, features, patchcore, calibration, decision,
-│   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), tracking, cli
-│   └── data/             # VisA-Katalog, Datenverträge, Aufteilung, Download
+│   │                     #   metrics, bootstrap, evaluate, edge (ONNX/INT8), roi, gate,
+│   │                     #   package, capture, tracking, cli
+│   ├── data/             # VisA-Katalog, Datenverträge, Aufteilung, Download
+│   └── distill/          # DINOv2-Lehrer, Student, Merkmals-Cache, DDP-Training
+├── edge/cpp/             # C++17-Runner auf ONNX Runtime (gutteil-runner)
+├── kaggle/               # DDP-Runner für 2 × T4, EXP-010 (nicht gelaufen)
 ├── tests/                # Unit-, Eigenschafts- und Simulationstests auf synthetischen Bildern
 ├── scripts/              # Ergebnistabellen, Literaturvergleich, Austauschbarkeit, Prüfbericht,
 │                         #   pcb1-Diagnose, Coreset-Benchmark
@@ -329,6 +368,10 @@ make eval       # EXP-001: 12 Kategorien × 3 Seeds (etwa 1,5 h auf einem M5-Lap
 make edge       # EXP-002: ONNX-Export, Latenz, statisches INT8
 make roi        # EXP-004: Teilbereich gegen Baseline, gepaart (etwa 2 h)
 make gate       # EXP-005: Prüfung pro Kategorie und pcb1-Diagnose (Sekunden)
+make distill    # EXP-009: DINOv2-Lehrer, Student-Training, Latenz, Auswertung (~2,5 h, MPS)
+make runner     # C++-Runner: festgelegte ONNX Runtime (SHA-256 geprüft), CMake aus der uv-Gruppe "cpp"
+make exp008     # EXP-008: C++-Runner gegen die Python-Referenz auf VisA
+uv run gutteil capture --part <name>    # eigene Teile fotografieren (docs/runbooks/capture.md)
 make figures    # Grafiken in assets/ aus den eingecheckten Ergebnissen (CI prüft Aktualität)
 ```
 
