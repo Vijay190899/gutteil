@@ -69,10 +69,15 @@ def student_chart(results: Path, out: Path) -> None:
     seed_txt = f"seeds {seeds[0]}–{seeds[-1]}" if len(seeds) > 1 else f"seed {seeds[0]}"
     n_bad = s_ov["escape_micro"]["n"]
     title = _title(s_ov["escape_micro"]["estimate"], b_ov["escape_micro"]["estimate"], d_ov)
+    n_def = {stud[c]["n_test_defective"] for c in cats}
+    per_cat = (
+        f", {n_def.pop()} defective images per category"
+        if len(n_def) == 1
+        else f", {n_bad:,} defective images"
+    )
     subtitle = [
-        f"Student CNN (3.4 M parameters) vs PatchCore WRN-50"
-        f"{', both with the part-region ROI' if roi else ', same test images'}: "
-        f"{len(cats)} VisA categor{'y' if len(cats) == 1 else 'ies'} × {seed_txt}.",
+        f"{'Both models with the part-region ROI' if roi else 'Same test images'}: "
+        f"{len(cats)} VisA categor{'y' if len(cats) == 1 else 'ies'} × {seed_txt}{per_cat}.",
         f"Left: seed means. Right: paired difference, 95{THIN}% image cluster-bootstrap CI, "
         "hidden if narrower than the point.",
     ]
@@ -83,13 +88,12 @@ def student_chart(results: Path, out: Path) -> None:
             "o",
             False,
         ),
-        LegendItem("distilled student", ESCAPE, "o", True),
+        LegendItem("distilled student, 3.4 M parameters", ESCAPE, "o", True),
         LegendItem("pooled difference", ESCAPE, "D", True),
     ]
     rows: list[dict[str, Any]] = [
         {
             "label": c,
-            "n": str(stud[c]["n_test_defective"]),
             "s": stud[c][tag]["escape"]["estimate"],
             "b": base[c][tag]["escape"]["estimate"],
             "d": paired["per_category"][c][tag]["escape_diff"],
@@ -99,25 +103,37 @@ def student_chart(results: Path, out: Path) -> None:
     ]
     rows.append(
         {
-            "label": "all, pooled",
-            "n": f"{n_bad:,}",
+            "label": f"all, pooled ({n_bad:,})",
             "s": s_ov["escape_micro"]["estimate"],
             "b": b_ov["escape_micro"]["estimate"],
             "d": d_ov,
             "bold": True,
         }
     )
-    note = None
+    notes: list[str] = []
     if latency is not None:
         ratio = latency["gate_coreset_ratio"]
-        g_s = latency["graphs"][f"student-{ratio}"]["variants"]["onnx_fp32"]["latency"]
-        g_p = latency["graphs"][f"patchcore-{ratio}"]["variants"]["onnx_fp32"]["latency"]
-        note = (
-            f"Per part on the laptop CPU (ONNX Runtime FP32, batch 1, {ratio * 100:g}{THIN}% "
-            f"memory bank, {latency['config']['category']}): student {_ms(g_s['p50_ms'])} ms, "
-            f"PatchCore {_ms(g_p['p50_ms'])} ms (p50)."
+
+        def p50(kind: str, r: float) -> str:
+            g = latency["graphs"][f"{kind}-{r}"]["variants"]["onnx_fp32"]["latency"]
+            return _ms(g["p50_ms"])
+
+        head = (
+            f"Per part, {latency['config']['category']}, laptop CPU, ONNX Runtime FP32, batch 1, "
+            f"p50: student {p50('student', ratio)} ms vs PatchCore {p50('patchcore', ratio)} ms"
         )
-    x_name, x_n_right = PAD, 196
+        tail = f"with the {ratio * 100:g}{THIN}% memory bank evaluated here"
+        small = sorted(
+            g["coreset_ratio"] for g in latency["graphs"].values() if g["coreset_ratio"] < ratio
+        )
+        if small:
+            r = small[0]
+            tail += (
+                f"; {p50('student', r)} ms vs {p50('patchcore', r)} ms with the "
+                f"{r * 100:g}{THIN}% bank used in the packages (EXP-008)"
+            )
+        notes = [head, tail + "."]
+    x_name = PAD
     esc_x, esc_w = 214, 270
     d_x, d_w = 520, 250
     col = 790
@@ -128,11 +144,11 @@ def student_chart(results: Path, out: Path) -> None:
         y_end = ys[-1] + 14
         y_arrows = y_end + 19 + 22
         y_note = y_arrows + 30
-        cv = Canvas(st.canvas_height(y_note if note else y_arrows))
+        y_last = y_note + 18 * (len(notes) - 1) if notes else y_arrows
+        cv = Canvas(st.canvas_height(y_last))
         cv.header(title, subtitle, legend)
         hy = top - 20
-        cv.text(x_n_right, hy, "defective", VALUE, color=INK_2, ha="right")
-        cv.text(esc_x, hy, f"Escape rate at α = 1{THIN}% (%)", LABEL, color=INK)
+        cv.text(esc_x, hy, f"Escape rate (%), α = 1{THIN}%", LABEL, color=INK)
         cv.text(d_x, hy, "Student − PatchCore (points)", LABEL, color=INK)
         cv.text(col, hy, f"difference [95{THIN}% CI]", VALUE, color=INK_2)
         esc_ticks = [0.0, 25.0, 50.0, 75.0, 100.0]
@@ -153,7 +169,6 @@ def student_chart(results: Path, out: Path) -> None:
         for row, y in zip(rows, ys, strict=True):
             weight: int | str = st.BOLD if row["bold"] else "normal"
             cv.text(x_name, y + 5, row["label"], LABEL, weight=weight)
-            cv.text(x_n_right, y + 5, row["n"], VALUE, color=INK_2, ha="right")
             sx, bx = row["s"] * 100, row["b"] * 100
             eax.plot([bx, sx], [y, y], color=st.RULE, linewidth=2, zorder=2)
             _dot(eax, bx, y, ESCAPE, "o", False)
@@ -172,8 +187,8 @@ def student_chart(results: Path, out: Path) -> None:
         _rule(cv, x_name, WIDTH - PAD, ys[-1] - ROW / 2 - 8)
         cv.text(zero_px - 6, y_arrows, "← student misses fewer", VALUE, color=INK_2, ha="right")
         cv.text(zero_px + 6, y_arrows, "student misses more →", VALUE, color=INK_2)
-        if note:
-            cv.text(PAD, y_note, note, VALUE, color=INK_2)
+        for i, line in enumerate(notes):
+            cv.text(PAD, y_note + 18 * i, line, VALUE, color=INK_2)
         sources = ["EXP-009.json"] + ([LATENCY_FILE] if latency is not None else [])
         cv.footer(_footer(data["meta"], *sources))
         desc = (
@@ -183,6 +198,6 @@ def student_chart(results: Path, out: Path) -> None:
             "student minus PatchCore in points with 95 % cluster-bootstrap intervals and a zero "
             f"line. Pooled: student {s_ov['escape_micro']['estimate'] * 100:.1f} %, PatchCore "
             f"{b_ov['escape_micro']['estimate'] * 100:.1f} %, difference {_pts(d_ov, 1)} points."
-            + (f" {note}" if note else "")
+            + (" " + " ".join(notes) if notes else "")
         )
         cv.save_svg(out, title, desc)
