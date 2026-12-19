@@ -231,14 +231,19 @@ touching the edge of the region changed its verdict at α = 1 %.
 | Source | Image AUROC | Image AP | Pixel AUROC | Pixel AP | AU-PRO (30 % FPR) |
 |---|---|---|---|---|---|
 | **This repo, EXP-001** (WRN-50, 10 % coreset, 256 px, no crop, 3 seeds) | **92.0** | **93.2** | **98.4** | **39.9** | **89.4** |
+| This repo, EXP-007 (WRN-101, 1 %, 224 px, no crop: Batzner et al.'s setting, 3 seeds) | 91.8 | — | 97.9 | 38.5 | 85.2 |
 | VisA paper, Table 6 (PatchCore, WRN-50) | 92.4 | 93.3 | 98.4 | 38.4 | — |
 | EfficientAD, Tables 10 and 12 (PatchCore, WRN-101, 1 %, 224 px, no crop) | 94.3 | — | — | — | 79.7 |
 
 The VisA paper does not state its resolution or coreset size, so half a point either way is
 within what the settings explain. Our AU-PRO is ten points above the 79.7 that Batzner et al.
-report for PatchCore; evaluating at native resolution changes ours by only −1.4 to +2.5 points
-([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)), so that gap is not explained and we
-claim nothing from it.
+report for PatchCore. Evaluating at native resolution changes ours by only −1.4 to +2.5 points
+([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Running our PatchCore in their
+setting ([EXP-007](docs/experiments/EXP-007-wrn101-224-ablation.md)) lowers AU-PRO by 4.2 points
+to 85.2, about 40 % of the gap, and leaves image AUROC where it was (−0.2 points [−0.9, +0.5],
+paired), 2.5 below their 94.3. The rest of both gaps is not explained, and we claim nothing
+from it; untested candidates, such as PatchCore's image-score re-weighting, are listed in
+EXP-007.
 
 <p align="center"><img src="assets/results-exp001-vs-published.svg" alt="This PatchCore matches the VisA paper on image AUROC (92.0 against 92.4); per-category image AUROC and AU-PRO with the published means" width="100%"></p> The two multiple-instance
 categories with free-floating parts (macaroni2 at 0.64, capsules at 0.75) are where PatchCore

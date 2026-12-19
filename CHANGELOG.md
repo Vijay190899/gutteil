@@ -15,6 +15,8 @@ versions follow the stage they close.
 - EXP-006 runner: INT8 against FP32 on every category and seed, paired (`gutteil exp006`).
 - WideResNet-101 backbone option and an experiment id for the evaluation runner.
 - `make roi`, `make gate`, `make int8`.
+- EXP-007: PatchCore in Batzner et al.'s setting (WRN-101, 224 px, 1 % coreset), and
+  `scripts/paired_runs.py` for paired image-AUROC differences between two runs.
 
 ### Fixed
 

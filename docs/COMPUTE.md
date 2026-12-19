@@ -31,6 +31,7 @@ latency table.
 | 2026-12-18 | EXP-003, AU-PRO at native resolution, 3 categories, seed 0 | laptop (MPS) | 8 min, peak 4.7 GB | €0 |
 | 2026-12-18 | EXP-004, baseline and part-region ROI, 12 categories × 3 seeds | laptop (MPS), shared with two other jobs | 2.0 h of compute (19.9 h elapsed: the laptop slept), peak 5.6 GB ([FAIL-013](failures/FAIL-013-embedding-store-held-twice.md)) | €0 |
 | 2026-12-18 | EXP-005, gate verdicts and pcb1 diagnosis from stored scores | laptop (CPU) | under 1 min | €0 |
+| 2026-12-19 | EXP-007, PatchCore with WRN-101 at 224 px and a 1 % coreset, 12 categories × 3 seeds | laptop (MPS) | 18 min, peak 4.3 GB | €0 |
 | 2026-12-18 | EXP-009, DINOv2 teacher feature cache (8,659 images, 8.1 GB on disk) | laptop (MPS) | 11 min, peak 0.8 GB | €0 |
 | 2026-12-18 | EXP-009, learning-rate pilot (3 × 400 steps) | laptop (MPS), shared | 8 min | €0 |
 | 2026-12-18 | EXP-009, two students × 40 epochs | laptop (MPS) | 27 + 26 min, peak 1.9 GB | €0 |

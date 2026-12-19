@@ -227,14 +227,19 @@ Kein Fehler am Rand des Bereichs änderte bei α = 1 % sein Urteil.
 | Quelle | Bild-AUROC | Bild-AP | Pixel-AUROC | Pixel-AP | AU-PRO (30 % FPR) |
 |---|---|---|---|---|---|
 | **Dieses Repo, EXP-001** (WRN-50, Coreset 10 %, 256 px, ohne Zuschnitt, 3 Seeds) | **92,0** | **93,2** | **98,4** | **39,9** | **89,4** |
+| Dieses Repo, EXP-007 (WRN-101, 1 %, 224 px, ohne Zuschnitt: Einstellung von Batzner et al., 3 Seeds) | 91,8 | — | 97,9 | 38,5 | 85,2 |
 | VisA-Paper, Tabelle 6 (PatchCore, WRN-50) | 92,4 | 93,3 | 98,4 | 38,4 | — |
 | EfficientAD, Tabellen 10 und 12 (PatchCore, WRN-101, 1 %, 224 px, ohne Zuschnitt) | 94,3 | — | — | — | 79,7 |
 
 Das VisA-Paper nennt weder Auflösung noch Coreset-Größe; ein halber Punkt Abweichung ist durch
 die Einstellungen erklärbar. Unser AU-PRO liegt zehn Punkte über den 79,7, die Batzner et al. für
-PatchCore angeben; eine Auswertung in Originalauflösung ändert unseren Wert nur um −1,4 bis +2,5
-Punkte ([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Die Lücke ist also nicht erklärt,
-und wir leiten daraus nichts ab.
+PatchCore angeben. Eine Auswertung in Originalauflösung ändert unseren Wert nur um −1,4 bis +2,5
+Punkte ([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Läuft unser PatchCore in ihrer
+Einstellung ([EXP-007](docs/experiments/EXP-007-wrn101-224-ablation.md)), sinkt das AU-PRO um 4,2
+Punkte auf 85,2, etwa 40 % der Lücke; die Bild-AUROC bleibt, wo sie war (−0,2 Punkte
+[−0,9; +0,5], gepaart), 2,5 Punkte unter ihren 94,3. Der Rest beider Lücken ist nicht erklärt, und
+wir leiten daraus nichts ab; ungetestete Kandidaten wie die Neugewichtung des Bild-Scores in
+PatchCore stehen in EXP-007.
 
 <p align="center"><img src="assets/results-exp001-vs-published.svg" alt="Dieses PatchCore trifft das VisA-Paper bei der Bild-AUROC (92,0 gegenüber 92,4)" width="100%"></p> Am schwächsten ist PatchCore bei
 den beiden Kategorien mit frei liegenden Teilen (macaroni2 mit 0,64, capsules mit 0,75).
