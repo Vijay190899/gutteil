@@ -6,6 +6,11 @@
 > never executed. [EXP-010](../docs/experiments/EXP-010-distilled-student-ddp-kaggle.md) stays
 > *planned* until someone runs this and commits the results.
 
+> [!WARNING]
+> EXP-009 found that the student as designed fails the stage-1 gate on escapes, and its
+> validation loss had flattened. Check [EXP-009's decision](../docs/experiments/EXP-009-distilled-student-mps.md#decision)
+> before spending GPU quota on this run unchanged.
+
 [EXP-009](../docs/experiments/EXP-009-distilled-student-mps.md) trained the student on one Apple
 GPU with a bounded budget. EXP-010 is the planned full run: the same code under
 `torchrun --nproc_per_node=2` (PyTorch DDP, NCCL), three seeds, more epochs, float16 mixed

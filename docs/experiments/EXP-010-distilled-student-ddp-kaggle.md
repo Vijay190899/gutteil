@@ -5,6 +5,14 @@
 - **Results file:** `results/EXP-010.json` (does not exist yet)
 - **Runner:** [`kaggle/run_exp010.sh`](../../kaggle/run_exp010.sh), instructions in [`kaggle/README.md`](../../kaggle/README.md)
 
+> [!WARNING]
+> **Read EXP-009 before running this.** The single-device run trained the same student to a
+> flat validation loss and still failed the stage-1 gate by a wide margin (escape at α = 1 %
+> 81.6 % against 42.7 % for PatchCore, both with the part region). More epochs on two GPUs
+> are unlikely to close that gap. [EXP-009's decision](EXP-009-distilled-student-mps.md#decision)
+> lists the design changes (generic distillation data, a wider student, a second per-category
+> student) that should come first; this record and its runner describe the run as written.
+
 ## Question
 
 With the full training budget that one laptop GPU cannot give (three seeds, more epochs, mixed
