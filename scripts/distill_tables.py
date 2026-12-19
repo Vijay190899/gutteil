@@ -101,7 +101,7 @@ def paired(data: dict[str, Any]) -> None:
     (t1, l1), (t2, l2) = budgets(data)[:2]
     print("### Paired differences against PatchCore on the same images and seeds (points)\n")
     print(
-        f"| Score | Baseline seeds | Δ escape {l1} | Δ FRR {l1} | Δ escape {l2} | "
+        f"| Score | Against | Baseline seeds | Δ escape {l1} | Δ FRR {l1} | Δ escape {l2} | "
         f"Δ FRR {l2} | Δ image AUROC (mean) |"
     )
     print("|---|---|---|---|---|---|---|---|")
