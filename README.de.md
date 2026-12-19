@@ -42,9 +42,10 @@ die Anbieter gern nennen, lassen sich bestenfalls 1/31 ≈ 3,2 % garantieren.
 > Bild-AUROC liegt bei 92,3; die Baseline über das ganze Bild trifft mit 92,0 die 92,4, die das
 > VisA-Paper für PatchCore angibt ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)).
 > Der gesamte Bewertungspfad läuft als ein ONNX-Graph; auf der Laptop-CPU braucht er 34 ms pro
-> Teil in FP32 und 28 ms mit INT8-Faltungen bei unveränderter Bild-AUROC
-> ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); Edge-Geräte sind noch nicht
-> gemessen. Ein C++-Runner reproduziert die Python-Referenz auf identischen Pixeln exakt
+> Teil in FP32 und 28 ms mit INT8-Faltungen ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)),
+> und auf allen 12 Kategorien bleiben mit INT8 alle Entscheidungsraten innerhalb von 0,3 Punkten
+> von FP32 ([EXP-006](docs/experiments/EXP-006-int8-all-categories.md)); Edge-Geräte sind noch
+> nicht gemessen. Ein C++-Runner reproduziert die Python-Referenz auf identischen Pixeln exakt
 > ([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). Ein destilliertes
 > Student-Modell mit 3,4 Mio. Parametern hält die Pseudoausschuss-Garantie, lässt aber 82 % der
 > Fehlteile durch; PatchCore bleibt das Edge-Modell
@@ -126,7 +127,7 @@ Details: [Architektur](docs/ARCHITECTURE.md) · [Auswertungsprotokoll](docs/EVAL
 |---|---|---|---|
 | 0 · Belastbare Baseline | VisA mit Fingerabdrücken und Datenverträgen, eigenes PatchCore, Auswertung mit Intervallen | Literaturmetriken im veröffentlichten Bereich, oder die Abweichung erklärt | ✅ erledigt: Bild-AUROC 92,0 gegenüber 92,4 veröffentlicht, Pixel-AUROC 98,4 gegenüber 98,4 |
 | 1 · Kalibrierte Entscheidungen | Konforme Schwellwerte; DINOv2 → CNN-Student mit DDP | Pseudoausschuss ≤ α auf zurückgehaltenen Gutteilen in jeder Kategorie; Student im Schlupf-Intervall der Baseline | 🔄 Kalibrierprüfung bei α = 5 % in 12 von 12 Kategorien bestanden, bei α = 1 % in 11 von 12 (pcb1: Schmutz neben der Platine). Destillation gemessen, Kriterium nicht erfüllt: Der Student hält den Pseudoausschuss, lässt aber 81,6 % der Fehler durch (EXP-009) |
-| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 ONNX + INT8 auf dem Laptop gemessen (EXP-002); C++-Runner und Modellpaket gebaut, exakt gleiche Ergebnisse wie die Python-Referenz (EXP-008); noch keine Gerätezahlen |
+| 2 · Edge-Export | ONNX, INT8 (PTQ, bei Bedarf QAT), TensorRT, OpenVINO, C++-Runner | INT8 verliert ≤ 1 Punkt AUROC und hält Pseudoausschuss ≤ α; Latenz passt zu einer genannten Taktzeit | 🔄 INT8-Genauigkeitskriterium auf allen 12 Kategorien erfüllt (EXP-006: AUROC +0,10 Punkte, Pseudoausschuss im Budget); C++-Runner und Modellpaket gebaut, exakt gleiche Ergebnisse wie die Python-Referenz (EXP-008); Laptop-Latenz gemessen (EXP-002), noch keine Gerätezahlen |
 | 3 · Prüfplatz | Agent, OPC UA und MQTT, Review-Oberfläche | Durchgängiges Demovideo mit eigenen Teilen | 🔄 Erfassungswerkzeug und leckagesichere Aufteilung eigener Teile gebaut, noch nicht an einer echten Kamera erprobt; Agent, OPC UA, MQTT und Review-Oberfläche nicht begonnen |
 | 4 · Flotten-MLOps | Registry, OTA mit Shadow und Canary, Driftmonitor, Nachtraining auf k3s | Ein aufgezeichneter Beleuchtungsdrift: erkannt, neu kalibriert, behoben | ⚪ |
 | 5 · Optional | Logische Anomalien oder synthetische Fehler | Ergebnisse pro Klasse mit Intervallen | ⚪ |
@@ -263,7 +264,12 @@ Genauigkeitsstufe mit eigenem konformem Schwellwert. Quelle:
 **INT8 ist für die Entscheidung unbedenklich, hier aber nur wenig schneller.** Auf drei
 Kategorien ändern INT8-Faltungen die Bild-AUROC um +0,2 bis +0,8 Punkte und sind auf dieser CPU
 1,07- bis 1,19-mal schneller als FP32; die Heatmaps verlieren mehr (AU-PRO −0,3 bis −1,9 Punkte,
-−9,2 mit der 10-%-Bank). Wird auch die Distanzsuche quantisiert, ist ONNX Runtime auf ARM
+−9,2 mit der 10-%-Bank). Auf allen 12 Kategorien und drei Seeds der übernommenen Pipeline
+([EXP-006](docs/experiments/EXP-006-int8-all-categories.md)) ändert INT8 die mittlere Bild-AUROC
+um +0,10 Punkte [−0,08; +0,27] und den gepoolten Pseudoausschuss und Schlupf um höchstens 0,3
+Punkte (jedes gepaarte Intervall enthält 0; Pseudoausschuss 0,9 % [0,5; 1,4] bei α = 1 %, 5,2 %
+[4,1; 6,5] bei 5 %): Das Genauigkeitskriterium von Stufe 2 ist erfüllt. Die Karte wird gröber:
+AU-PRO −1,2 Punkte, Pixel-AP 39,9 → 16,2. Wird auch die Distanzsuche quantisiert, ist ONNX Runtime auf ARM
 langsamer als mit FP32. Die Memory Bank bestimmt die CPU-Latenz: 202 ms mit der 10-%-Bank aus
 EXP-001 gegenüber 34 ms mit 1 %, bei gleicher Bild-AUROC auf pcb1. **Das sind Laptop-, keine
 Edge-Zahlen.**
