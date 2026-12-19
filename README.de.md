@@ -278,8 +278,9 @@ C++17-Runner auf ONNX Runtime ([ADR-0019](docs/adr/0019-cpp-runner-implementatio
 dekodiert mit stb_image und skaliert mit einer bitgenauen Portierung von Pillow. Auf
 PNG-Kopien der Testbilder von pcb1, macaroni2 und cashew (1.100 Paare aus Bild und
 Genauigkeit, FP32 und INT8) sind alle Scores identisch mit der Python-Referenz, und bei
-α = 1 % und 5 % fallen alle Entscheidungen gleich aus. Die CI prüft das bei jedem Push unter
-Linux. Auf den Original-JPEGs weichen die beiden Decoder um bis zu 2 Graustufen voneinander
+α = 1 % und 5 % fallen alle Entscheidungen gleich aus. Die CI wiederholt die Paritätsprüfung
+bei jedem Push unter Linux, mit einem kleinen synthetischen Modell (ohne VisA-Daten). Auf den
+Original-JPEGs weichen die beiden Decoder um bis zu 2 Graustufen voneinander
 ab und kippen 7 von 2.200 Entscheidungen, alle bei Fehlteilen nahe τ. Deshalb speichert das
 Erfassungswerkzeug verlustfrei als PNG. Auf diesem Laptop rechnet C++ das Modell nicht
 schneller (gleiche ONNX Runtime, 30–44 ms pro Teil im Median). Ein kalter Einzelbildlauf ist

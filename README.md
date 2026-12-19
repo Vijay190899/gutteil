@@ -283,8 +283,9 @@ ROI, the preprocessing spec, and τ for each α and precision. The C++17 runner 
 ([ADR-0019](docs/adr/0019-cpp-runner-implementation.md)) decodes with stb_image and resizes
 with a bit-exact port of Pillow. On PNG copies of the pcb1, macaroni2 and cashew test images
 (1,100 image–precision pairs, FP32 and INT8), every score is identical to the Python
-reference, and every verdict agrees at α = 1 % and 5 %. CI checks this on Linux on every push.
-On the original JPEGs, the two decoders differ by up to 2 grey levels and flip 7 of 2,200
+reference, and every verdict agrees at α = 1 % and 5 %. CI repeats the parity check on Linux
+on every push, with a tiny synthetic model (no VisA data). On the original JPEGs, the two
+decoders differ by up to 2 grey levels and flip 7 of 2,200
 verdicts, all on defects near τ; this is why the capture tool stores lossless PNG. On this
 laptop C++ does not run the model faster (same ONNX Runtime, 30–44 ms per part at p50). It
 finishes a cold single-image run 0.04–0.07 s sooner and uses 23–32 MB less memory. Source:
