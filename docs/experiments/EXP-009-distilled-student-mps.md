@@ -238,7 +238,7 @@ threshold doing its job.
 It escapes fewer defects only on macaroni2 and macaroni1 (−8 and −6 points), the two
 categories where PatchCore already lets 94–98 % through.
 
-**Hypothesis 3 holds: the student graph is faster.** On pcb1, ONNX Runtime FP32 on the laptop
+**Hypothesis 3 holds only in part: faster, but 2.2× at the same 10 % bank, not several times; 3.9× at the 1 % bank.** On pcb1, ONNX Runtime FP32 on the laptop
 CPU, the student graph takes 88 ms per part against 196 ms for the PatchCore graph with the
 10 % bank (2.2×), and 11.6 ms against 45.8 ms with a 1 % bank (3.9×). The embedder is 7× smaller
 (3.4 M against 24.9 M parameters) and the bank 2.7× narrower (384 against 1,024 values), but at
@@ -247,7 +247,7 @@ the student (88.3 → 84.1 ms) and perturb its scores more than PatchCore's (ran
 FP32 0.876–0.938 against 0.995–0.996): without batch norm, the min-max activation ranges are
 wide.
 
-**Hypothesis 4 holds: the teacher is not the bottleneck; the distillation is.** kNN on DINOv2's
+**Hypothesis 4 holds on ranking (image AUROC) and at α = 5 %, not at α = 1 %; the teacher is not the bottleneck, the distillation is.** kNN on DINOv2's
 own features (seed 0) reaches a mean image AUROC of 0.951 [0.942, 0.959], 3.2 points
 [+2.0, +4.5] above PatchCore. It is strongest exactly where PatchCore is weakest (capsules
 0.980 against 0.749, macaroni2 0.823 against 0.640) and lets fewer defects through at α = 5 %
