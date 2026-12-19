@@ -123,3 +123,9 @@ Dated entries, newest last. Times are UTC.
   the image-AUROC gap. EXP-006 started.
 - **01:16** EXP-009 (#4) and EXP-007 (#5) merged; README, README.de and PLAN take Track B's and
   Track C's results.
+- **01:43** EXP-006 finished (37 min, peak 5.2 GB, 3 % over budget). INT8 convolutions keep the
+  decision on all 12 categories and three seeds: image AUROC +0.10 points [−0.08, +0.27], pooled
+  false-reject and escape rates within 0.3 points of FP32 with every paired interval containing
+  0. The stage-2 accuracy gate passes. The heat maps are coarser (AU-PRO −1.2, pixel AP 39.9 →
+  16.2). The laptop sleeps after this run; nothing heavy is queued.
+

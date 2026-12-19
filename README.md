@@ -42,8 +42,9 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 > AUROC is 92.3; the whole-image baseline's 92.0 matches the 92.4 published for PatchCore in the
 > VisA paper ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). The whole
 > scoring path runs as one ONNX graph; on this laptop's CPU it takes 34 ms per part in FP32 and
-> 28 ms with INT8 convolutions at unchanged image AUROC
-> ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); edge devices are not yet measured.
+> 28 ms with INT8 convolutions ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)), and on
+> all 12 categories INT8 keeps every decision rate within 0.3 points of FP32
+> ([EXP-006](docs/experiments/EXP-006-int8-all-categories.md)); edge devices are not yet measured.
 > A C++ runner reproduces the Python reference exactly on identical pixels
 > ([EXP-008](docs/experiments/EXP-008-cpp-runner-parity-latency.md)). A distilled 3.4 M-parameter
 > student keeps the false-reject guarantee but lets 82 % of defects through, so PatchCore stays
@@ -137,7 +138,7 @@ Details: [architecture](docs/ARCHITECTURE.md) · [evaluation protocol](docs/EVAL
 |---|---|---|---|
 | 0 · Baseline you can trust | VisA with fingerprints and contracts, own PatchCore, evaluation harness with CIs | Literature metrics within published ranges, or the gap explained | ✅ done: image AUROC 92.0 vs 92.4 published, pixel AUROC 98.4 vs 98.4 |
 | 1 · Calibrated decisions | Conformal thresholds; DINOv2 → CNN student with DDP | FRR ≤ α on held-out good images for every category; student within the baseline's escape interval | 🔄 calibration gate met at α = 5 % in 12 of 12 categories; at α = 1 % in 11 of 12 (pcb1: debris beside the board). Distillation measured, gate not met: the student keeps FRR but lets 81.6 % of defects through (EXP-009) |
-| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 ONNX + INT8 measured on the laptop (EXP-002); C++ runner and model package built, exact parity with the Python reference (EXP-008); no device numbers yet |
+| 2 · Edge export | ONNX, INT8 (PTQ, QAT if needed), TensorRT, OpenVINO, C++ runner | INT8 loses ≤ 1 point AUROC and keeps FRR ≤ α; latency fits a stated line speed | 🔄 INT8 accuracy gate met on all 12 categories (EXP-006: AUROC +0.10 points, FRR within budget); C++ runner and model package built, exact parity with the Python reference (EXP-008); laptop latency measured (EXP-002), no device numbers yet |
 | 3 · Edge station | Agent, OPC UA and MQTT, review UI | End-to-end demo video on own parts | 🔄 capture tool and leakage-safe own-part split built, not yet run on a real camera; agent, OPC UA, MQTT and review UI not started |
 | 4 · Fleet MLOps | Registry, OTA shadow and canary, drift monitor, retraining on k3s | One recorded lighting-drift incident: detected, recalibrated, recovered | ⚪ |
 | 5 · Optional | Logical anomalies or synthetic defects | Per-class results with CIs | ⚪ |
@@ -269,7 +270,12 @@ with its own conformal threshold. Source: [`results/EXP-002.json`](results/EXP-0
 
 **INT8 is safe for the decision but only a little faster here.** On three categories, INT8
 convolutions change image AUROC by +0.2 to +0.8 points and run 1.07–1.19× faster than FP32 on
-this CPU; the heat maps lose more (AU-PRO −0.3 to −1.9 points, −9.2 with the 10 % bank).
+this CPU; the heat maps lose more (AU-PRO −0.3 to −1.9 points, −9.2 with the 10 % bank). On all
+12 categories and three seeds of the adopted pipeline
+([EXP-006](docs/experiments/EXP-006-int8-all-categories.md)), INT8 changes mean image AUROC by
++0.10 points [−0.08, +0.27] and the pooled false-reject and escape rates by at most 0.3 points
+(every paired interval contains 0; FRR 0.9 % [0.5, 1.4] at α = 1 %, 5.2 % [4.1, 6.5] at 5 %): the
+stage-2 accuracy gate passes. The map is coarser: AU-PRO −1.2 points, pixel AP 39.9 → 16.2.
 Quantising the distance search too is slower than FP32 on ONNX Runtime for ARM. The memory bank
 dominates CPU latency: 202 ms with the 10 % bank of EXP-001 against 34 ms with 1 %, at the same
 image AUROC on pcb1. **These are laptop numbers, not edge numbers.**

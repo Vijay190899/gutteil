@@ -12,7 +12,8 @@ versions follow the stage they close.
 - EXP-005: per-category gate (`gutteil.gate`) with an exact exchangeability tail test and its
   power, PAC thresholds alongside split conformal, and the pcb1 diagnosis
   (`scripts/gate_report.py`, `scripts/pcb1_diagnosis.py`).
-- EXP-006 runner: INT8 against FP32 on every category and seed, paired (`gutteil exp006`).
+- EXP-006: INT8 against FP32 on every category and seed, paired (`gutteil exp006`); the stage-2
+  accuracy gate passes.
 - WideResNet-101 backbone option and an experiment id for the evaluation runner.
 - `make roi`, `make gate`, `make int8`.
 - EXP-007: PatchCore in Batzner et al.'s setting (WRN-101, 224 px, 1 % coreset), and
