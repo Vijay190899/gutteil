@@ -71,7 +71,7 @@ for seed in $SEEDS; do
     --device cuda --experiment EXP-010 --out-dir data/students/exp010 --no-mlflow
 done
 
-step "7/7 evaluation against EXP-001 (one GPU)"
+step "7/7 evaluation against EXP-004 (ROI) and EXP-001 (one GPU)"
 # shellcheck disable=SC2086  # SEEDS is a space-separated list on purpose
 "${GUTTEIL[@]}" distill exp009 --experiment EXP-010 --seeds $SEEDS --teacher-knn-seeds \
   --students-dir data/students/exp010 --out results/EXP-010.json \

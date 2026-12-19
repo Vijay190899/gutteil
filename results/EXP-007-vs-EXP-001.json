@@ -1,0 +1,167 @@
+{
+  "au_pro_mean": {
+    "a": 0.8936042395290448,
+    "b": 0.8524880745071317
+  },
+  "categories": {
+    "candle": {
+      "auroc_a": 0.9705,
+      "auroc_b": 0.9737999999999999,
+      "diff": {
+        "ci_high": 0.014834166666666586,
+        "ci_low": -0.007868333333333352,
+        "estimate": 0.0032999999999998586
+      },
+      "n_test": 200
+    },
+    "capsules": {
+      "auroc_a": 0.7500555555555556,
+      "auroc_b": 0.7592777777777778,
+      "diff": {
+        "ci_high": 0.06412361111111126,
+        "ci_low": -0.04128749999999986,
+        "estimate": 0.009222222222222243
+      },
+      "n_test": 160
+    },
+    "cashew": {
+      "auroc_a": 0.9758000000000001,
+      "auroc_b": 0.9794666666666667,
+      "diff": {
+        "ci_high": 0.013801666666666584,
+        "ci_low": -0.0051350000000001,
+        "estimate": 0.003666666666666596
+      },
+      "n_test": 150
+    },
+    "chewinggum": {
+      "auroc_a": 0.9956,
+      "auroc_b": 0.9856666666666666,
+      "diff": {
+        "ci_high": 0.0008016666666667858,
+        "ci_low": -0.026133333333333345,
+        "estimate": -0.00993333333333346
+      },
+      "n_test": 150
+    },
+    "fryum": {
+      "auroc_a": 0.9371333333333333,
+      "auroc_b": 0.9319333333333333,
+      "diff": {
+        "ci_high": 0.020404999999999947,
+        "ci_low": -0.030266666666666664,
+        "estimate": -0.005199999999999982
+      },
+      "n_test": 150
+    },
+    "macaroni1": {
+      "auroc_a": 0.9030999999999999,
+      "auroc_b": 0.8692000000000001,
+      "diff": {
+        "ci_high": -0.008532499999999959,
+        "ci_low": -0.05956833333333332,
+        "estimate": -0.03389999999999982
+      },
+      "n_test": 200
+    },
+    "macaroni2": {
+      "auroc_a": 0.6416333333333334,
+      "auroc_b": 0.6739666666666667,
+      "diff": {
+        "ci_high": 0.08197083333333328,
+        "ci_low": -0.01500500000000001,
+        "estimate": 0.032333333333333325
+      },
+      "n_test": 200
+    },
+    "pcb1": {
+      "auroc_a": 0.9695666666666667,
+      "auroc_b": 0.9625,
+      "diff": {
+        "ci_high": 0.008167500000000095,
+        "ci_low": -0.02223416666666666,
+        "estimate": -0.0070666666666666655
+      },
+      "n_test": 200
+    },
+    "pcb2": {
+      "auroc_a": 0.9437333333333333,
+      "auroc_b": 0.9385,
+      "diff": {
+        "ci_high": 0.01473333333333338,
+        "ci_low": -0.027469999999999974,
+        "estimate": -0.005233333333333312
+      },
+      "n_test": 200
+    },
+    "pcb3": {
+      "auroc_a": 0.9597689768976898,
+      "auroc_b": 0.9482508250825082,
+      "diff": {
+        "ci_high": 0.0016848184818482874,
+        "ci_low": -0.02471947194719449,
+        "estimate": -0.011518151815181565
+      },
+      "n_test": 201
+    },
+    "pcb4": {
+      "auroc_a": 0.9947194719471947,
+      "auroc_b": 0.9953795379537954,
+      "diff": {
+        "ci_high": 0.0037293729372935873,
+        "ci_low": -0.0021782178217820717,
+        "estimate": 0.0006600660066007347
+      },
+      "n_test": 201
+    },
+    "pipe_fryum": {
+      "auroc_a": 0.9969333333333333,
+      "auroc_b": 0.9946,
+      "diff": {
+        "ci_high": 0.003868333333333559,
+        "ci_low": -0.010333333333333194,
+        "estimate": -0.0023333333333332984
+      },
+      "n_test": 150
+    }
+  },
+  "ci_method": "percentile bootstrap over test images, stratified by label, seeds averaged, identical resamples for both runs",
+  "image_auroc_mean": {
+    "a": 0.91987866703337,
+    "b": 0.9177117895122846,
+    "diff": {
+      "ci_high": 0.005056080399706684,
+      "ci_low": -0.00919364365603226,
+      "estimate": -0.0021668775210854454
+    }
+  },
+  "meta": {
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "derived_by": {
+      "command": "uv run python scripts/paired_runs.py results/EXP-001/scores.csv results/EXP-007/scores.csv --results-a results/EXP-001.json --results-b results/EXP-007.json --out results/EXP-007-vs-EXP-001.json",
+      "inputs": {
+        "EXP-001.json": "52b304379a2be6b20e596c4f771f1fc9373d2addbcd11a66810b97f3308c7e09",
+        "EXP-007.json": "a7fec85beb2748406f5746ee6924b7c2ebf023ce5a236618b8d4d5c1c75ca945",
+        "scores_a.csv": "dd5d72201d682c5243055cc312f7ad38de6b6a932e82f49cb17c8512a31853ec",
+        "scores_b.csv": "f82801cbaed867d21107ed287c7d5fcfb5804709012df7039b87f7013fa1fa35"
+      },
+      "script_git_sha": "49fb23a5ab6bb3aee5a306cfa4afad255befd277"
+    },
+    "experiment": "EXP-007",
+    "git_sha": "b8b2d087205a9bd9eb725b702848fb914ef7c5cf",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "n_boot": 2000,
+  "runs": {
+    "a": "EXP-001",
+    "b": "EXP-007"
+  }
+}

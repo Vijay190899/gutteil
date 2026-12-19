@@ -19,8 +19,10 @@ from PIL import Image
 from gutteil import charts, style
 from gutteil.edge import run_edge_benchmark
 from gutteil.features import PatchEmbedder
+from gutteil.roi_eval import run_roi_experiment
 from gutteil.runner import run_evaluation
 from tests.conftest import SyntheticVisa, TinyTrunk
+from tests.distill_helpers import exp009_results
 from tests.test_scripts import _run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +92,28 @@ def fixture_results(
         "--out",
         str(res / "EXP-001-exchangeability.json"),
     )
+    run_roi_experiment(
+        seeds=(0, 1),
+        out_json=res / "EXP-004.json",
+        scores_csv=res / "EXP-004" / "scores.csv",
+        data_fingerprint={"combined": "fixture"},
+        device_name="cpu",
+        tracking=False,
+        n_boot=20,
+        embedder=PatchEmbedder(TinyTrunk()),
+        **common,
+    )
+    _run(
+        "scripts/gate_report.py",
+        str(res / "EXP-004" / "scores.csv"),
+        "--results",
+        str(res / "EXP-004.json"),
+        "--variant",
+        "roi",
+        "--out",
+        str(res / "EXP-005.json"),
+    )
+    exp009_results(res, synthetic_visa)
     return res
 
 

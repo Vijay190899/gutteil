@@ -102,3 +102,12 @@ Dated entries, newest last. Times are UTC.
 - **21:31** A rebase after committing EXP-005 changed the script commit its results named;
   the results were regenerated so that `meta.derived_by` points at a commit on main.
 
+## 2026-12-19
+
+- **00:47** EXP-007 took the heavy-job lock after Track C's EXP-009 (it ran before EXP-006; both
+  are Track A jobs). 18 minutes, peak 4.3 GB.
+- **01:05** EXP-007 finished. In Batzner et al.'s setting our PatchCore gives the same image
+  AUROC (91.8, paired −0.2 points [−0.9, +0.5] against EXP-001), 2.5 points below their 94.3, and
+  an AU-PRO 4.2 points lower (85.2): the setting explains about 40 % of the AU-PRO gap and none of
+  the image-AUROC gap. EXP-006 started.
+

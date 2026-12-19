@@ -32,16 +32,15 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 <p align="center"><img src="assets/calibration-size.svg" alt="A 1 % false-reject guarantee needs at least 99 good calibration images; with 30 the best certifiable budget is 3.2 %" width="100%"></p>
 
 > [!NOTE]
-> **Building in public.** Stage 0 is done and the calibration half of stage 1 is measured
-> ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). On all 12 VisA categories,
-> with three seeds, a split-conformal threshold keeps the pooled false-reject rate at
-> **1.2 % [0.7, 1.7]** for a 1 % budget and **5.1 % [3.8, 6.5]** for a 5 % budget. The price is the
-> escape rate: **46 %** and **27 %** of defective parts pass. Scoring only the part region cuts
-> that by 1.8 and 2.1 points and is now the default
-> ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Per category, the 5 % budget passes
-> the gate in all 12 categories; the 1 % budget fails in pcb1, where hairs and fibres beside the
-> board get scored ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Image AUROC is
-> **92.0** (92.3 with the part region), against 92.4 for PatchCore in the VisA paper. The whole
+> **Building in public.** Stage 0 is done; stage 1's calibration gate is measured. On all 12
+> VisA categories with three seeds, PatchCore scoring the part region with a split-conformal
+> threshold keeps the pooled false-reject rate at **1.3 % [0.7, 1.9]** for a 1 % budget and
+> **5.7 % [4.4, 7.1]** for 5 %; the price is the escape rate, **44 %** and **25 %** of defective
+> parts ([EXP-004](docs/experiments/EXP-004-part-region-roi.md)). Per category, **11 of 12** pass
+> the false-reject gate at 1 % and **all 12** at 5 %; pcb1 fails at 1 % because hairs and fibres
+> beside the board get scored ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). Image
+> AUROC is 92.3; the whole-image baseline's 92.0 matches the 92.4 published for PatchCore in the
+> VisA paper ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)). The whole
 > scoring path runs as one ONNX graph; on this laptop's CPU it takes 34 ms per part in FP32 and
 > 28 ms with INT8 convolutions at unchanged image AUROC
 > ([EXP-002](docs/experiments/EXP-002-onnx-latency-int8.md)); edge devices are not yet measured.
@@ -53,15 +52,14 @@ images; with the 30 images vendors like to quote, the best certifiable budget is
 ## Kurzfassung
 
 Gutteil ist ein Prüfplatz für die visuelle Prüfung an der Linie. Ein Anomaliemodell (PatchCore,
-nur auf Gutteilen aufgebaut) bewertet jedes Teil; ein split-konform kalibrierter Schwellwert
-entscheidet über Gutteil oder Ausschuss und garantiert die vom Werk vorgegebene
-Pseudoausschussrate. Auf allen 12 VisA-Kategorien liegt sie gepoolt bei 1,2 % für ein Budget von
-1 % und bei 5,1 % für 5 %; dafür rutschen 46 % bzw. 27 % der fehlerhaften Teile durch. Die
-Wird nur der Bereich des Teils bewertet, sinkt der Schlupf um 1,8 bzw. 2,1 Punkte; das ist jetzt
-der Standard. Pro Kategorie hält das Budget von 5 % überall; 1 % scheitert an pcb1, wo Haare und
-Fasern neben der Platine bewertet werden. Als ONNX-Graph braucht das Modell auf der Laptop-CPU
-34 ms pro Teil, mit INT8-Faltungen 28 ms. Prüfplatz, OPC UA und Flottenbetrieb sind geplant.
-Vollständige deutsche Fassung: [README.de.md](README.de.md).
+nur auf Gutteilen aufgebaut, bewertet nur den Bereich des Teils) bewertet jedes Teil; ein
+split-konform kalibrierter Schwellwert entscheidet über Gutteil oder Ausschuss und garantiert
+die vom Werk vorgegebene Pseudoausschussrate. Auf allen 12 VisA-Kategorien liegt sie gepoolt
+bei 1,3 % für ein Budget von 1 % und bei 5,7 % für 5 %; dafür rutschen 44 % bzw. 25 % der
+fehlerhaften Teile durch. Pro Kategorie bestehen 11 von 12 die Prüfung bei 1 % und alle 12 bei
+5 %; pcb1 scheitert an Haaren und Fasern neben der Platine. Als ONNX-Graph braucht das Modell auf
+der Laptop-CPU 34 ms pro Teil, mit INT8-Faltungen 28 ms. Prüfplatz, OPC UA und Flottenbetrieb sind
+geplant. Vollständige deutsche Fassung: [README.de.md](README.de.md).
 
 ## Why
 
@@ -141,94 +139,111 @@ The full plan, with schedule, cut lines and budget, is in [docs/PLAN.md](docs/PL
 
 ## Results
 
-VisA, official 1-class test split, 12 categories; PatchCore (WideResNet-50, 10 % coreset,
-256 × 256, no crop) with a split-conformal threshold. Three seeds of the fit/calibration split;
-95 % intervals from a cluster bootstrap over test images (2,000 replicates). Code `44b03e9`,
-data fingerprint `d0e0cb68fd236138`, Apple M5 laptop (MPS), 101 minutes, peak RSS 4.7 GB.
-Source: [`results/EXP-001.json`](results/EXP-001.json).
+The pipeline as it stands: PatchCore (WideResNet-50, 10 % coreset, 256 × 256, no crop) that
+scores only the part region, with a split-conformal threshold per category. VisA, official
+1-class test split, 12 categories, three seeds of the fit/calibration split; 95 % intervals
+from a cluster bootstrap over test images (2,000 replicates). Code `0fe63ae`, data fingerprint
+`d0e0cb68fd236138`, Apple M5 laptop (MPS). Sources:
+[`results/EXP-004.json`](results/EXP-004.json) (rates) and
+[`results/EXP-005.json`](results/EXP-005.json) (gate verdicts).
 
-**Headline: decision rates at the calibrated threshold** ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)):
+**Headline: decision rates and the per-category gate**
+([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)):
 
-| Budget α | False-reject rate, pooled (n good) | Escape rate, pooled (n defective) | FRR, mean of categories | Escape, mean of categories |
+| Budget α | Threshold | False-reject rate, pooled (n good) | Escape rate, pooled (n defective) | Categories that pass the gate |
 |---|---|---|---|---|
-| 1 % | **1.2 %** [0.7, 1.7] (962) | **46.1 %** [44.1, 48.1] (1,200) | 1.1 % [0.6, 1.6] | 46.1 % [44.1, 48.1] |
-| 5 % | **5.1 %** [3.8, 6.5] (962) | **26.7 %** [24.6, 28.7] (1,200) | 4.9 % [3.7, 6.3] | 26.7 % [24.6, 28.7] |
+| 1 % | split conformal | **1.3 %** [0.7, 1.9] (962) | **44.4 %** [42.4, 46.4] (1,200) | **11 of 12** (pcb1 fails) |
+| 1 % | calibration-conditional (PAC, δ = 10 %) | — | — | none: needs 230 good calibration images, VisA has at most 181 |
+| 5 % | split conformal | **5.7 %** [4.4, 7.1] (962) | **24.5 %** [22.7, 26.5] (1,200) | **12 of 12** |
+| 5 % | calibration-conditional (PAC, δ = 10 %) | 3.4 % [2.3, 4.4] (962) | 31.6 % [29.5, 33.6] (1,200) | 12 of 12 |
 
-<p align="center"><img src="assets/results-exp001.svg" alt="Pooled over 12 VisA categories the false-reject rate stays at the budget (1.2 % at alpha 1 %, 5.1 % at 5 %) while 46 % and 27 % of defects escape; pcb1 breaks the budget" width="100%"></p>
+<p align="center"><img src="assets/results-gate.svg" alt="On the part-region pipeline 11 of 12 VisA categories pass the false-reject gate at alpha 1 % and all 12 at 5 %; pcb1 fails at 1 % because debris beside the board is scored; pooled false-reject rate 1.3 % and 5.7 %, escape rate 44 % and 25 %" width="100%"></p>
 
-**The guarantee holds when pooled.** Both pooled intervals contain the budget, and simulation over
-20,000 synthetic calibration draws confirms the rule itself (`tests/test_calibration.py`). At
-α = 1 % every category's threshold is its largest calibration score (k = n for n = 100–181), so
-one unusual good image sets it: candle's escape rate moves from 32 % to 69 % between seeds.
+The gate certifies only the false-reject guarantee; it says nothing about escapes (macaroni2
+passes with 98 % of its defects escaping at α = 1 %). Fixed in code before the results existed,
+it passes a category when its calibration set is large enough for the method and no seed's
+good test parts contradict exchangeability with the calibration parts (exact Beta-Binomial
+tail test, p ≥ 0.01). Split conformal
+guarantees the false-reject rate on average over calibration sets; PAC guarantees it for the
+calibration set at hand with 90 % probability, and pays 7 points of escapes for it at α = 5 %.
 
-**A low budget is paid for in escapes.** Halving the defects that slip through needs a looser
-budget or a better model, not a cleverer threshold. What the misses look like is shown in the
+**Per category, worst escape first** (seeds averaged; gate at α = 1 %):
+
+| Category | n fit / cal / test good / defective | FRR α = 1 % | Escape α = 1 % | FRR α = 5 % | Escape α = 5 % | Image AUROC | Gate |
+|---|---|---|---|---|---|---|---|
+| macaroni2 | 720 / 180 / 100 / 100 | 1 % [0, 2] | 98 % [96, 100] | 6 % [2, 10] | 85 % [79, 91] | 0.642 [0.569, 0.712] | ✓ |
+| macaroni1 | 720 / 180 / 100 / 100 | 0 % [0, 0] | 89 % [84, 94] | 1 % [0, 2] | 53 % [44, 63] | 0.931 [0.895, 0.960] | ✓ |
+| capsules | 433 / 109 / 60 / 100 | 2 % [0, 6] | 61 % [52, 70] | 5 % [0, 12] | 55 % [46, 64] | 0.750 [0.678, 0.816] | ✓ |
+| cashew | 350 / 100 / 50 / 100 | 0 % [0, 0] | 50 % [42, 59] | 2 % [0, 6] | 19 % [12, 26] | 0.976 [0.953, 0.992] | ✓ |
+| candle | 720 / 180 / 100 / 100 | 1 % [0, 3] | 46 % [38, 54] | 6 % [2, 10] | 12 % [6, 18] | 0.971 [0.951, 0.987] | ✓ |
+| pcb3 | 724 / 181 / 101 / 100 | 1 % [0, 2] | 46 % [37, 54] | 6 % [2, 11] | 21 % [13, 28] | 0.958 [0.933, 0.978] | ✓ |
+| pcb1 | 723 / 181 / 100 / 100 | **3 % [1, 6]** | 38 % [31, 44] | 9 % [4, 15] | 5 % [2, 9] | 0.977 [0.958, 0.991] | **✗** |
+| pcb2 | 720 / 181 / 100 / 100 | 2 % [0, 5] | 37 % [29, 46] | 6 % [2, 10] | 19 % [12, 27] | 0.944 [0.913, 0.971] | ✓ |
+| fryum | 350 / 100 / 50 / 100 | 2 % [0, 5] | 30 % [21, 38] | 9 % [3, 17] | 17 % [11, 24] | 0.935 [0.898, 0.967] | ✓ |
+| pipe_fryum | 350 / 100 / 50 / 100 | 1 % [0, 2] | 24 % [19, 30] | 12 % [5, 21] | 1 % [0, 3] | 0.997 [0.992, 1.000] | ✓ |
+| pcb4 | 723 / 181 / 101 / 100 | 1 % [0, 4] | 8 % [3, 13] | 7 % [3, 12] | 2 % [0, 5] | 0.995 [0.990, 0.999] | ✓ |
+| chewinggum | 353 / 100 / 50 / 100 | 0 % [0, 0] | 5 % [1, 10] | 0 % [0, 0] | 5 % [1, 10] | 0.997 [0.991, 1.000] | ✓ |
+
+**pcb1 fails at 1 %, and the cause is debris, not the part.** It rejects 5 of 100 good boards
+on two of three seeds (p = 0.005). Eight of its ten false rejects peak on hairs, fibres or a
+smudge lying on the background beside the board, inside the part region; lighting, position,
+board orientation and capture order are ruled out. At α = 1 % the threshold is the largest of
+181 calibration scores, so it depends on whether the worst piece of debris lands in calibration
+or in test. On a line, this is what the drift monitor must flag
+([ADR-0015](docs/adr/0015-drift-detection.md)); a clean fixture removes it.
+
+**The gate sees only large violations.** With 50–101 good test images per category, a category
+whose real false-reject rate is 10 % at α = 5 % is flagged on one seed only 6–20 % of the time;
+eight categories measure above 5 % at α = 5 % within intervals the gate cannot resolve. Only
+the pooled numbers are tight.
+
+**A low budget is paid for in escapes.** At α = 1 % almost half of all defects pass, and in the
+two categories with free-floating parts (macaroni2, capsules) most do: that is the features'
+limit, not the threshold's. What the misses look like is shown in the
 [failure-case figure](docs/experiments/EXP-001-patchcore-visa-conformal.md#failure-slices).
-Worst categories first:
 
-| Category | n fit / cal / test good / defective | FRR α = 1 % | Escape α = 1 % | FRR α = 5 % | Escape α = 5 % | Image AUROC |
-|---|---|---|---|---|---|---|
-| macaroni2 | 720 / 180 / 100 / 100 | 1 % [0, 2] | 98 % [96, 100] | 4 % [1, 8] | 86 % [79, 91] | 0.642 [0.569, 0.712] |
-| macaroni1 | 720 / 180 / 100 / 100 | 0 % [0, 0] | 94 % [89, 98] | 2 % [0, 5] | 57 % [48, 66] | 0.903 [0.859, 0.941] |
-| capsules | 433 / 109 / 60 / 100 | 2 % [0, 6] | 61 % [52, 70] | 5 % [0, 12] | 55 % [46, 64] | 0.750 [0.678, 0.816] |
-| cashew | 350 / 100 / 50 / 100 | 0 % [0, 0] | 50 % [42, 59] | 1 % [0, 2] | 24 % [16, 32] | 0.976 [0.953, 0.992] |
-| candle | 720 / 180 / 100 / 100 | 1 % [0, 3] | 48 % [40, 56] | 4 % [1, 8] | 17 % [10, 24] | 0.971 [0.950, 0.987] |
-| pcb3 | 724 / 181 / 101 / 100 | 1 % [0, 2] | 46 % [37, 54] | 5 % [2, 10] | 24 % [16, 32] | 0.960 [0.935, 0.980] |
-| pcb1 | 723 / 181 / 100 / 100 | **4 % [1, 6]** | 41 % [34, 48] | **10 % [5, 16]** | 8 % [4, 13] | 0.970 [0.949, 0.986] |
-| pcb2 | 720 / 181 / 100 / 100 | 2 % [0, 5] | 39 % [31, 48] | 4 % [1, 8] | 19 % [13, 27] | 0.944 [0.912, 0.972] |
-| fryum | 350 / 100 / 50 / 100 | 1 % [0, 2] | 36 % [27, 44] | 6 % [1, 13] | 23 % [15, 31] | 0.937 [0.901, 0.968] |
-| pipe_fryum | 350 / 100 / 50 / 100 | 1 % [0, 2] | 24 % [19, 29] | 9 % [3, 17] | 2 % [0, 5] | 0.997 [0.992, 1.000] |
-| pcb4 | 723 / 181 / 101 / 100 | 1 % [0, 3] | 11 % [6, 17] | 8 % [3, 13] | 2 % [0, 5] | 0.995 [0.988, 0.999] |
-| chewinggum | 353 / 100 / 50 / 100 | 0 % [0, 0] | 5 % [2, 9] | 0 % [0, 0] | 4 % [1, 8] | 0.996 [0.989, 1.000] |
+### How we got here
 
-**Scoring only the part region helps a little and is now the default**
-([EXP-004](docs/experiments/EXP-004-part-region-roi.md), [ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)).
-The region is estimated from the good fit images by a rule fixed before any test result;
-patches outside it cannot set the score. Paired on the same memory banks, 12 categories × 3
-seeds:
+**Baseline** ([EXP-001](docs/experiments/EXP-001-patchcore-visa-conformal.md)): the same PatchCore
+scoring the whole image held the pooled budget (1.2 % [0.7, 1.7] at α = 1 %, 5.1 % [3.8, 6.5] at
+5 %) and let 46.1 % and 26.7 % of defects through. Simulation over 20,000 synthetic calibration
+draws confirms the threshold rule itself (`tests/test_calibration.py`). At α = 1 % every
+category's threshold is its largest calibration score (k = n for n = 100–181), so one unusual
+good image sets it: candle's escape rate moves from 32 % to 69 % between seeds.
 
-| Budget α | Escape rate, baseline → part region | Difference (points) | False-reject rate with the region |
+**Part region** ([EXP-004](docs/experiments/EXP-004-part-region-roi.md),
+[ADR-0021](docs/adr/0021-part-region-roi-in-the-graph.md)): two of the three false rejects in the
+baseline's failure figure fired on specks beside the part. Scoring only the region where parts sit, estimated from the
+good fit images by a rule fixed before any test result, was adopted because every
+pre-registered check held. Paired on the same memory banks:
+
+| Budget α | EXP-001: FRR / escape | EXP-004: FRR / escape | Escape change (points, paired) |
 |---|---|---|---|
-| 1 % | 46.1 % → **44.4 %** | −1.8 [−2.2, −1.3] | 1.3 % [0.7, 1.9] |
-| 5 % | 26.7 % → **24.5 %** | −2.1 [−2.8, −1.5] | 5.7 % [4.4, 7.1] |
+| 1 % | 1.2 % / 46.1 % | 1.3 % / **44.4 %** | **−1.8** [−2.2, −1.3] |
+| 5 % | 5.1 % / 26.7 % | 5.7 % / **24.5 %** | **−2.1** [−2.8, −1.5] |
 
-Image AUROC rises by 0.29 points [0.06, 0.56] and AU-PRO by 2.0 points. Most escapes remain:
-they are a feature problem (macaroni2 still lets 98 % through at α = 1 %), not a background
-problem.
-
-**Per category, the 5 % budget holds; 1 % fails in pcb1, and the cause is debris, not the
-part** ([EXP-005](docs/experiments/EXP-005-gate-verdicts-pcb1.md)). The gate, fixed in code before
-the results, passes a category when its calibration set is large enough and no seed's good
-test parts contradict exchangeability (exact tail test, p ≥ 0.01). On the adopted pipeline:
-
-| Budget and threshold | False-reject rate, pooled | Escape rate, pooled | Categories passing |
-|---|---|---|---|
-| 1 %, split conformal | 1.3 % [0.7, 1.9] | 44.4 % [42.4, 46.4] | 11 of 12 |
-| 1 %, calibration-conditional (PAC, δ = 10 %) | — | — | none: needs 230 good calibration images, VisA has at most 181 |
-| 5 %, split conformal | 5.7 % [4.4, 7.1] | 24.5 % [22.7, 26.5] | 12 of 12 |
-| 5 %, calibration-conditional (PAC, δ = 10 %) | **3.4 %** [2.3, 4.4] | 31.6 % [29.5, 33.6] | 12 of 12 |
-
-pcb1 rejects 5 of 100 good boards on two of three seeds at α = 1 % (p = 0.005). Eight of its ten
-false rejects peak on hairs, fibres or a smudge lying beside the board, inside the part region;
-lighting, position, board orientation and capture order are ruled out. At α = 1 % the threshold
-is the largest of 181 calibration scores, so it depends on whether the worst piece of debris
-lands in calibration or in test. With 50–101 good test images per category the gate only
-catches large violations: at α = 5 % it flags a category whose real false-reject rate is 10 %
-on one seed only 6–20 % of the time.
+Image AUROC rose by 0.29 points [0.06, 0.56] (92.0 → 92.3) and AU-PRO by 2.0 points; the
+false-reject change is within noise (+0.1 [−0.1, +0.3] and +0.6 [−0.1, +1.2] points). No defect
+touching the edge of the region changed its verdict at α = 1 %.
 
 **The baseline reproduces published PatchCore numbers** (means over the 12 categories, %):
 
 | Source | Image AUROC | Image AP | Pixel AUROC | Pixel AP | AU-PRO (30 % FPR) |
 |---|---|---|---|---|---|
 | **This repo, EXP-001** (WRN-50, 10 % coreset, 256 px, no crop, 3 seeds) | **92.0** | **93.2** | **98.4** | **39.9** | **89.4** |
+| This repo, EXP-007 (WRN-101, 1 %, 224 px, no crop: Batzner et al.'s setting, 3 seeds) | 91.8 | — | 97.9 | 38.5 | 85.2 |
 | VisA paper, Table 6 (PatchCore, WRN-50) | 92.4 | 93.3 | 98.4 | 38.4 | — |
 | EfficientAD, Tables 10 and 12 (PatchCore, WRN-101, 1 %, 224 px, no crop) | 94.3 | — | — | — | 79.7 |
 
 The VisA paper does not state its resolution or coreset size, so half a point either way is
 within what the settings explain. Our AU-PRO is ten points above the 79.7 that Batzner et al.
-report for PatchCore; evaluating at native resolution changes ours by only −1.4 to +2.5 points
-([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)), so that gap is not explained and we
-claim nothing from it.
+report for PatchCore. Evaluating at native resolution changes ours by only −1.4 to +2.5 points
+([EXP-003](docs/experiments/EXP-003-aupro-resolution.md)). Running our PatchCore in their
+setting ([EXP-007](docs/experiments/EXP-007-wrn101-224-ablation.md)) lowers AU-PRO by 4.2 points
+to 85.2, about 40 % of the gap, and leaves image AUROC where it was (−0.2 points [−0.9, +0.5],
+paired), 2.5 below their 94.3. The rest of both gaps is not explained, and we claim nothing
+from it; untested candidates, such as PatchCore's image-score re-weighting, are listed in
+EXP-007.
 
 <p align="center"><img src="assets/results-exp001-vs-published.svg" alt="This PatchCore matches the VisA paper on image AUROC (92.0 against 92.4); per-category image AUROC and AU-PRO with the published means" width="100%"></p> The two multiple-instance
 categories with free-floating parts (macaroni2 at 0.64, capsules at 0.75) are where PatchCore
