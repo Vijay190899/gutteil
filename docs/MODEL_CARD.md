@@ -84,6 +84,45 @@ float32.
   ([EXP-002](experiments/EXP-002-onnx-latency-int8.md)).
 - **Licence of the weights.** ImageNet-trained WRN-50 weights; non-commercial terms.
 
+## Distilled student (evaluated in EXP-009, not adopted)
+
+A second model was built and measured as a candidate replacement for the WideResNet-50
+embedder ([ADR-0014](adr/0014-dinov2-distillation-ddp.md),
+[ADR-0016](adr/0016-student-architecture.md), [ADR-0017](adr/0017-student-anomaly-score.md)).
+**It failed the stage-1 gate on escapes and is not used**; the deployed model stays the
+PatchCore baseline above.
+
+| Item | Value |
+|---|---|
+| Name | `gutteil-student-dinov2s` (one student per seed; weights in `data/students/`, not committed) |
+| Teacher | DINOv2 ViT-S/14 (`facebook/dinov2-small`, Apache-2.0, pinned revision and SHA-256), frozen, 448 × 448 input, final-layer patch tokens (32 × 32 × 384) |
+| Student | normalisation-free CNN, 3,385,763 parameters, 256 × 256 input, 32 × 32 × 384 output; random initialisation, no ImageNet weights |
+| Training data | the fit images of all 12 VisA categories for one seed (6,542 images, 344 more held out to monitor the loss); calibration and test images never seen |
+| Training | mean squared error to the per-channel standardised teacher features; AdamW 3e-3, cosine schedule, 40 epochs, batch 32; one Apple MPS device, 26–27 min per seed |
+| Score | PatchCore's head on student features: 10 % coreset bank, largest nearest-neighbour patch distance inside the part region; split-conformal τ |
+
+Results ([EXP-009](experiments/EXP-009-distilled-student-mps.md), seeds 0 and 1, 12 categories,
+part region on, 95 % cluster-bootstrap intervals over test images; source
+[`results/EXP-009.json`](../results/EXP-009.json)):
+
+| Metric | Student | PatchCore, same images and seeds |
+|---|---|---|
+| False-reject rate at α = 1 %, pooled (962 good) | 1.1 % [0.6, 1.6] | 1.2 % [0.7, 1.9] |
+| Escape rate at α = 1 %, pooled (1,200 defective) | **81.6 % [79.9, 83.4]** | 42.7 % [40.7, 44.8] |
+| Escape rate at α = 5 %, pooled | 61.5 % [59.2, 63.8] | 24.6 % [22.8, 26.6] |
+| Image AUROC, mean of categories | 0.786 [0.769, 0.803] | 0.923 [0.912, 0.933] |
+| AU-PRO (30 % FPR), mean of categories | 0.644 | 0.914 |
+| Latency per part, pcb1, ONNX Runtime FP32 on the laptop CPU, 10 % / 1 % bank | 88 / 12 ms | 196 / 46 ms |
+
+The false-reject guarantee holds, as it does for any score; the student lets twice as many
+defects through. It is 2–4× faster per part and carries no ImageNet-trained weights.
+Kept for the record: kNN on the DINOv2 teacher's own features (seed 0, no part region)
+reached a mean image AUROC of 0.951, so the teacher is not what limits the student.
+
+**Do not use** the student for decisions. Its DDP training path is tested and kept for a
+redesigned run ([EXP-010](experiments/EXP-010-distilled-student-ddp-kaggle.md), planned, not
+run).
+
 ## How to reproduce
 
 ```bash
@@ -91,4 +130,5 @@ make setup data
 make eval          # results/EXP-001.json, results/EXP-001/scores.csv, results/figures/
 make roi           # results/EXP-004.json, results/EXP-004/scores.csv (adopted pipeline)
 make gate          # results/EXP-005.json, results/EXP-005-pcb1.json
+make distill       # EXP-009: teacher, cache, two students, latency, evaluation (MPS, ~2.7 h)
 ```

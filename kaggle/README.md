@@ -6,10 +6,16 @@
 > never executed. [EXP-010](../docs/experiments/EXP-010-distilled-student-ddp-kaggle.md) stays
 > *planned* until someone runs this and commits the results.
 
+> [!WARNING]
+> EXP-009 found that the student as designed fails the stage-1 gate on escapes, and its
+> validation loss had flattened. Check [EXP-009's decision](../docs/experiments/EXP-009-distilled-student-mps.md#decision)
+> before spending GPU quota on this run unchanged.
+
 [EXP-009](../docs/experiments/EXP-009-distilled-student-mps.md) trained the student on one Apple
 GPU with a bounded budget. EXP-010 is the planned full run: the same code under
 `torchrun --nproc_per_node=2` (PyTorch DDP, NCCL), three seeds, more epochs, float16 mixed
-precision, and the same evaluation against EXP-001.
+precision, and the same evaluation: student + ROI against PatchCore + ROI (EXP-004), and both
+without the ROI (EXP-001).
 
 ## What you need
 
@@ -85,9 +91,10 @@ GPUs it sees and stops if there are fewer than two.
    `torchrun --standalone --nproc_per_node=2 -m gutteil.cli distill train --amp --num-workers 4 ...`:
    one process per GPU, NCCL, `DistributedSampler`, per-rank seeding, rank-0 logging and
    checkpoints, per-GPU batch 32 (global 64).
-7. **Evaluation:** `gutteil distill exp009 --experiment EXP-010` on one GPU, against EXP-001's
-   committed scores for the same seeds. The teacher-kNN reference is skipped (it does not depend
-   on the student); latency is not measured on Kaggle.
+7. **Evaluation:** `gutteil distill exp009 --experiment EXP-010` on one GPU: student + ROI
+   against EXP-004's committed PatchCore + ROI scores (the headline pair) and student against
+   EXP-001's scores, both for the same seeds. The teacher-kNN reference is skipped (it does not
+   depend on the student); latency is not measured on Kaggle.
 
 Output in `/kaggle/working/exp010`: `results/EXP-010.json`, `results/EXP-010/scores.csv`,
 `students/train-seed*.json`, `students/student-seed*.pt` (the weights), `SHA256SUMS`, `CODE_SHA`.

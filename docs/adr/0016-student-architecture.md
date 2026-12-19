@@ -1,6 +1,6 @@
 # ADR-0016: Student network: a normalisation-free CNN trained from scratch on the teacher's grid
 
-- **Status:** Accepted (implemented in `gutteil.distill`; measured in [EXP-009](../experiments/EXP-009-distilled-student-mps.md))
+- **Status:** Accepted (implemented in `gutteil.distill`); measured in [EXP-009](../experiments/EXP-009-distilled-student-mps.md): the student fails the stage-1 gate and is not deployed
 - **Date:** 2026-12-18
 
 ## Context
@@ -69,6 +69,15 @@ small CNN. The student has to:
   teacher. The validation loss on held-out fit images is recorded per epoch.
 - Negative: a norm-free network is more sensitive to the learning rate; the rate was chosen on a
   short pilot (validation loss on fit images only, recorded in EXP-009).
+- **Measured in EXP-009** (two seeds, 40 epochs on one MPS device): the student reproduces 83 %
+  of the standardised teacher variance on held-out good fit images (validation loss 0.173 and
+  0.170, flat over the last ten epochs), but as an anomaly detector it reaches a mean image AUROC
+  of 0.786 against 0.923 for PatchCore and fails the stage-1 gate on escapes (81.6 % against
+  42.7 % at α = 1 %, both with the part region). The teacher's own features reach 0.951, so the
+  loss is in the distillation. INT8 post-training quantisation perturbs the student's scores
+  more than PatchCore's (rank correlation with FP32 0.876–0.938 against 0.995): without batch
+  norm the activation ranges are wide. The DDP parity this design was chosen for holds and is
+  tested in CI.
 
 ## Links
 

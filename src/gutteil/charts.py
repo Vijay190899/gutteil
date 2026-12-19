@@ -1136,6 +1136,12 @@ def failure_composite(results: Path, out: Path) -> None:
     )
 
 
+def _student_chart(results: Path, out: Path) -> None:
+    from gutteil.charts_distill import student_chart  # noqa: PLC0415  # imports this module
+
+    student_chart(results, out)
+
+
 CHARTS: tuple[Chart, ...] = (
     Chart("results-gate.svg", ("EXP-005.json",), gate_chart),
     Chart("results-exp001.svg", ("EXP-001.json", "EXP-001-exchangeability.json"), hero_chart),
@@ -1144,6 +1150,7 @@ CHARTS: tuple[Chart, ...] = (
     Chart("results-exp001-tradeoff.svg", ("EXP-001-tradeoff.json",), tradeoff_chart),
     Chart("results-exp002-latency.svg", ("EXP-002.json", "EXP-002-bank10.json"), latency_chart),
     Chart("failure-cases.png", ("EXP-001/cases/manifest.json",), failure_composite),
+    Chart("results-exp009-student.svg", ("EXP-009.json", "EXP-009-latency.json"), _student_chart),
 )
 
 

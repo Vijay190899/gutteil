@@ -5,6 +5,14 @@
 - **Results file:** `results/EXP-010.json` (does not exist yet)
 - **Runner:** [`kaggle/run_exp010.sh`](../../kaggle/run_exp010.sh), instructions in [`kaggle/README.md`](../../kaggle/README.md)
 
+> [!WARNING]
+> **Read EXP-009 before running this.** The single-device run trained the same student to a
+> flat validation loss and still failed the stage-1 gate by a wide margin (escape at α = 1 %
+> 81.6 % against 42.7 % for PatchCore, both with the part region). More epochs on two GPUs
+> are unlikely to close that gap. [EXP-009's decision](EXP-009-distilled-student-mps.md#decision)
+> lists the design changes (generic distillation data, a wider student, a second per-category
+> student) that should come first; this record and its runner describe the run as written.
+
 ## Question
 
 With the full training budget that one laptop GPU cannot give (three seeds, more epochs, mixed
@@ -23,7 +31,7 @@ since it does not depend on the model.
 |---|---|
 | Data, splits, teacher, student, objective | as in EXP-009; seeds 0, 1, 2 |
 | Training | `torchrun --standalone --nproc_per_node=2`, PyTorch DDP over NCCL, `DistributedSampler`, per-GPU batch 32 (global 64), AdamW 3e-3, cosine, float16 autocast with `GradScaler`, 100 epochs (adjustable) |
-| Evaluation | `gutteil distill exp009 --experiment EXP-010`: primary and gap scores for all seeds, paired against EXP-001's three seeds, stage-1 gate on escape and FRR; no latency (measured on the laptop in EXP-009) |
+| Evaluation | `gutteil distill exp009 --experiment EXP-010`: primary score student + ROI paired against PatchCore + ROI (EXP-004, three seeds) and the pair without ROI against EXP-001; gap score for all seeds; stage-1 gate on escape and FRR as amended in EXP-009; no latency (measured on the laptop in EXP-009) |
 | Hardware | Kaggle notebook, 2 × NVIDIA T4 (16 GB each), free weekly GPU quota |
 | Cost | €0 |
 
