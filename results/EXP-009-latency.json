@@ -1,0 +1,261 @@
+{
+  "config": {
+    "batch_size": 1,
+    "category": "pcb1",
+    "image_size": 256,
+    "latency_runs": 100,
+    "n_quant_calibration": 64,
+    "ort_threads": "ONNX Runtime default (one intra-op thread per physical core)",
+    "quantisation": "ORT static QDQ, int8 weights per-channel, int8 activations, min-max; Conv only",
+    "roi": {
+      "border_px": 8,
+      "dilate_px": 16,
+      "min_fraction": 0.01,
+      "open_px": 3
+    },
+    "roi_coverage": 0.531707763671875,
+    "seed": 0,
+    "student_checkpoint_items_sha256": "4ac46f33ed120538c4284992240a4d21eabc05291f1590b1894305bc217b30f8"
+  },
+  "gate_coreset_ratio": 0.1,
+  "graphs": {
+    "patchcore-0.01": {
+      "bank_size": 7404,
+      "coreset_ratio": 0.01,
+      "embedder": "patchcore",
+      "feature_dim": 1024,
+      "onnx_vs_torch_max_rel_diff": 2.327535185031593e-06,
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.9407188733894956,
+            "escape_a01": 0.7,
+            "escape_a05": 0.06,
+            "frr_a01": 0.0,
+            "frr_a05": 0.07,
+            "image_auroc": 0.9755999999999999,
+            "threshold_a01": 1.9492031335830688,
+            "threshold_a05": 1.4560720920562744
+          },
+          "file_mb": 123.8,
+          "latency": {
+            "mean_ms": 45.144029991352,
+            "p50_ms": 45.76083298888989,
+            "p95_ms": 48.62392325303517,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.9301508126252197,
+            "escape_a01": 0.7,
+            "escape_a05": 0.06,
+            "frr_a01": 0.0,
+            "frr_a05": 0.07,
+            "image_auroc": 0.9773000000000001,
+            "threshold_a01": 1.9577910900115967,
+            "threshold_a05": 1.4631963968276978
+          },
+          "file_mb": 53.1,
+          "latency": {
+            "mean_ms": 39.00647666188888,
+            "p50_ms": 39.94752050493844,
+            "p95_ms": 42.59998779161833,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9958148953723844
+        }
+      }
+    },
+    "patchcore-0.1": {
+      "bank_size": 74035,
+      "coreset_ratio": 0.1,
+      "embedder": "patchcore",
+      "feature_dim": 1024,
+      "onnx_vs_torch_max_rel_diff": 2.726093271121499e-06,
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.9494529316540445,
+            "escape_a01": 0.7,
+            "escape_a05": 0.05,
+            "frr_a01": 0.0,
+            "frr_a05": 0.09,
+            "image_auroc": 0.9754,
+            "threshold_a01": 1.9231476783752441,
+            "threshold_a05": 1.3103896379470825
+          },
+          "file_mb": 384.3,
+          "latency": {
+            "mean_ms": 203.28717672557104,
+            "p50_ms": 196.35581248439848,
+            "p95_ms": 226.47892677632626,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.8896086611330045,
+            "escape_a01": 0.7,
+            "escape_a05": 0.07,
+            "frr_a01": 0.0,
+            "frr_a05": 0.09,
+            "image_auroc": 0.9764,
+            "threshold_a01": 1.9257092475891113,
+            "threshold_a05": 1.3339929580688477
+          },
+          "file_mb": 313.6,
+          "latency": {
+            "mean_ms": 200.36592837714124,
+            "p50_ms": 199.406292027561,
+            "p95_ms": 208.88339554076083,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9951623790594767
+        }
+      }
+    },
+    "student-0.01": {
+      "bank_size": 7404,
+      "coreset_ratio": 0.01,
+      "embedder": "student",
+      "feature_dim": 384,
+      "onnx_vs_torch_max_rel_diff": 2.665262854861794e-06,
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.7475848032108882,
+            "escape_a01": 0.84,
+            "escape_a05": 0.42,
+            "frr_a01": 0.0,
+            "frr_a05": 0.06,
+            "image_auroc": 0.8988,
+            "threshold_a01": 9.804913520812988,
+            "threshold_a05": 7.043208122253418
+          },
+          "file_mb": 23.8,
+          "latency": {
+            "mean_ms": 11.579137479420751,
+            "p50_ms": 11.55341652338393,
+            "p95_ms": 11.935073579661548,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.7307770983088598,
+            "escape_a01": 0.8,
+            "escape_a05": 0.39,
+            "frr_a01": 0.0,
+            "frr_a05": 0.07,
+            "image_auroc": 0.8996999999999999,
+            "threshold_a01": 9.684558868408203,
+            "threshold_a05": 7.226378917694092
+          },
+          "file_mb": 14.2,
+          "latency": {
+            "mean_ms": 10.685628381324932,
+            "p50_ms": 10.894458508118987,
+            "p95_ms": 12.217939566471614,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.8756063901597542
+        }
+      }
+    },
+    "student-0.1": {
+      "bank_size": 74035,
+      "coreset_ratio": 0.1,
+      "embedder": "student",
+      "feature_dim": 384,
+      "onnx_vs_torch_max_rel_diff": 2.4421503894700436e-06,
+      "variants": {
+        "onnx_fp32": {
+          "accuracy": {
+            "au_pro": 0.8502028701759745,
+            "escape_a01": 0.84,
+            "escape_a05": 0.57,
+            "frr_a01": 0.0,
+            "frr_a05": 0.05,
+            "image_auroc": 0.885,
+            "threshold_a01": 9.270974159240723,
+            "threshold_a05": 6.4913411140441895
+          },
+          "file_mb": 121.7,
+          "latency": {
+            "mean_ms": 88.30956707766745,
+            "p50_ms": 88.32887499011122,
+            "p95_ms": 91.81512500799727,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 1.0
+        },
+        "onnx_int8_conv": {
+          "accuracy": {
+            "au_pro": 0.8052079912967071,
+            "escape_a01": 0.85,
+            "escape_a05": 0.5,
+            "frr_a01": 0.0,
+            "frr_a05": 0.08,
+            "image_auroc": 0.8843000000000001,
+            "threshold_a01": 9.684558868408203,
+            "threshold_a05": 6.595495700836182
+          },
+          "file_mb": 112.1,
+          "latency": {
+            "mean_ms": 84.1974771587411,
+            "p50_ms": 84.1244165203534,
+            "p95_ms": 89.70542084716726,
+            "runs": 100
+          },
+          "score_rank_corr_vs_fp32": 0.9378024450611268
+        }
+      }
+    }
+  },
+  "meta": {
+    "command": "uv run gutteil distill latency",
+    "created_utc": "2026-12-18T22:55:59+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "experiment": "EXP-009",
+    "git_sha": "f0840a2812642b62720f2c1eb4fb95daf61cf6e2",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "mlflow_run_id": "4fdd3875a42c4f879773ea38af22002e",
+    "note": "Measured on a shared Apple-silicon laptop, not on edge hardware; another heavy job was running. TensorRT, OpenVINO, Jetson and Raspberry Pi numbers are not yet run.",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "peak_rss_mb": 4583.2,
+    "seeds": [
+      0
+    ],
+    "wall_time_s": 762.0
+  },
+  "teacher": {
+    "file_mb": 84.4,
+    "id": "facebook/dinov2-small@ed25f3a31f01",
+    "image_size": 448,
+    "latency": {
+      "mean_ms": 122.12135455571115,
+      "p50_ms": 119.89445801009424,
+      "p95_ms": 133.10679371934384,
+      "runs": 100
+    }
+  }
+}
