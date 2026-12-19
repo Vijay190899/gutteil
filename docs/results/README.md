@@ -19,6 +19,9 @@ fingerprint, seeds, hardware, wall time, peak memory and the exact command.
 | [`results/EXP-005-pcb1.json`](../../results/EXP-005-pcb1.json) | EXP-005 | pcb1: board orientation mix per set, scores by orientation and by peak location (part, background inside the ROI, outside), position within orientation, every false reject at α = 1 %, AUROC within orientation. Written by `scripts/pcb1_diagnosis.py` |
 | [`results/calibration-size.json`](../../results/calibration-size.json) | EXP-001 | Exact quantiles of the realised false-reject rate against calibration size, and EXP-001's realised rates (written by `scripts/pac_analysis.py --curve-out`) |
 | [`results/EXP-008.json`](../../results/EXP-008.json) | [EXP-008](../experiments/EXP-008-cpp-runner-parity-latency.md) | C++ runner against the Python reference on three categories, FP32 and INT8: score and verdict agreement on PNG copies and on the original JPEGs (with flipped part ids), input-tensor checks, bench rounds (model and end-to-end p50/p95, start-up, peak memory, cold single-image time, load average), package thresholds and ROI pipeline, memory-bank check against EXP-002, MLflow run ids |
+| [`results/EXP-009.json`](../../results/EXP-009.json) | [EXP-009](../experiments/EXP-009-distilled-student-mps.md) | Distilled student: training summaries (loss per epoch, checkpoint SHA-256), per category and pooled rates with CIs for student kNN with and without the part region, the student–teacher gap and teacher kNN, the PatchCore baselines rebuilt for seeds 0 and 1, paired differences, both stage-1 gate verdicts |
+| [`results/EXP-009/scores.csv`](../../results/EXP-009/scores.csv) | EXP-009 | Per image, seed and score variant: calibration and test scores |
+| [`results/EXP-009-latency.json`](../../results/EXP-009-latency.json) | EXP-009 | Student graph against PatchCore graph (pcb1, seed 0, 1 % and 10 % banks, part region in both): ONNX parity, batch-1 latency FP32 and INT8, accuracy per precision; the DINOv2 teacher alone |
 
 ## Figures
 
@@ -34,6 +37,7 @@ them and fails if a committed chart is stale (`uv run gutteil figures --check`).
 | [`assets/results-exp002-latency.svg`](../../assets/results-exp002-latency.svg) | README | INT8 runs 7–19 % faster than FP32 on the CPU with no AUROC loss | `results/EXP-002.json`, `results/EXP-002-bank10.json` |
 | [`assets/results-exp001-tradeoff.svg`](../../assets/results-exp001-tradeoff.svg) | EXP-001 | Tightening α from 5 % to 1 % raises escapes in the median category from 24 % to 46 % | `results/EXP-001-tradeoff.json` |
 | [`assets/failure-cases.png`](../../assets/failure-cases.png) | EXP-001 (linked from README) | What missed defects and rejected good parts look like (VisA images, CC BY 4.0) | `results/EXP-001/cases/` |
+| [`assets/results-exp009-student.svg`](../../assets/results-exp009-student.svg) | EXP-009 | With the part region on both sides, the distilled student lets 82 % of defects through at α = 1 % against 43 % for PatchCore (paired +38.9 points [+36.7, +41.1]) | `results/EXP-009.json`, `results/EXP-009-latency.json` |
 
 Analyses that read these files (no model, no data needed):
 
@@ -49,5 +53,6 @@ uv run python scripts/exchangeability.py results/EXP-001/scores.csv --results re
 uv run python scripts/tradeoff.py results/EXP-001.json results/EXP-001/scores.csv \
     --out results/EXP-001-tradeoff.json
 uv run gutteil cases      # rebuilds results/EXP-001/cases/ (needs the data and the GPU or CPU)
+uv run python scripts/distill_tables.py results/EXP-009.json results/EXP-009-latency.json  # EXP-009 tables
 make figures              # all charts
 ```

@@ -1,6 +1,6 @@
 # ADR-0017: Score the student with PatchCore's memory bank, not with the teacher–student gap
 
-- **Status:** Accepted (implemented in `gutteil.distill.experiment`; measured in [EXP-009](../experiments/EXP-009-distilled-student-mps.md))
+- **Status:** Accepted (implemented in `gutteil.distill.experiment`); measured in [EXP-009](../experiments/EXP-009-distilled-student-mps.md)
 - **Date:** 2026-12-18
 
 ## Context
@@ -55,6 +55,14 @@ speed, in one ONNX graph, with the conformal threshold outside it
 - Negative: the student must map defects it never saw to features far from good patches. A
   student trained only on good parts may instead map them close to something familiar; EXP-009
   measures whether it does.
+- **Measured in EXP-009** (12 categories, seeds 0 and 1, no part region for the reference
+  scores): kNN on student features reaches a mean image AUROC of 0.762 (0.786 with the part
+  region); the teacher–student gap only 0.652, with escapes of 97.0 % at α = 1 %, although its
+  maps localise defects better (AU-PRO 0.836 against 0.502); kNN on the teacher's own features
+  0.951 (seed 0), above PatchCore's 0.920. The teacher alone takes 120 ms per image on the
+  laptop CPU, more than the whole PatchCore graph with a 1 % bank (46 ms). The choice of kNN over
+  the gap score holds; the student as trained does not carry enough of the teacher's signal for
+  either score.
 
 ## Links
 
