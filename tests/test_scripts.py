@@ -121,3 +121,28 @@ def test_pcb1_board_orientation() -> None:
     assert mod.board_orientation(np.rot90(_board("up"), 2).copy()) == "down"
     with pytest.raises(ValueError, match="no blue board"):
         mod.board_orientation(np.full((256, 256, 3), 60, dtype=np.uint8))
+
+
+def test_paired_runs_of_a_run_with_itself(results: Path, tmp_path: Path) -> None:
+    import json
+
+    res, scores = str(results / "EXP-001.json"), str(results / "scores.csv")
+    out = tmp_path / "paired.json"
+    text = _run(
+        "scripts/paired_runs.py",
+        scores,
+        scores,
+        "--results-a",
+        res,
+        "--results-b",
+        res,
+        "--n-boot",
+        "50",
+        "--out",
+        str(out),
+    )
+    assert "| candle |" in text
+    report = json.loads(out.read_text())
+    diff = report["image_auroc_mean"]["diff"]
+    assert diff == {"estimate": 0.0, "ci_low": 0.0, "ci_high": 0.0}
+    assert report["categories"]["candle"]["n_test"] > 0

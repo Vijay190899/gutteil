@@ -1,0 +1,2743 @@
+{
+  "categories": [
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.5366666666666666,
+          "ci_low": 0.3933333333333334,
+          "estimate": 0.4633333333333334,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.0055248618784530384,
+        "frr": {
+          "ci_high": 0.016666666666666666,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.203358769416809,
+          1.1927191019058228,
+          1.6309558153152466
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.22666666666666666,
+          "ci_low": 0.09,
+          "estimate": 0.15333333333333332,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04972375690607735,
+        "frr": {
+          "ci_high": 0.11999999999999998,
+          "ci_low": 0.03333333333333333,
+          "estimate": 0.07333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.0673922300338745,
+          1.0888431072235107,
+          1.1508514881134033
+        ]
+      },
+      "au_pro": {
+        "mean": 0.951748994448346,
+        "sd": 0.003960310361550344
+      },
+      "bank_size": {
+        "mean": 5645.0,
+        "sd": 0.0
+      },
+      "category": "candle",
+      "image_auroc": {
+        "ci_high": 0.9879341666666667,
+        "ci_low": 0.9560325000000001,
+        "estimate": 0.9737999999999999,
+        "level": 0.95,
+        "n": 200
+      },
+      "n_cal": 180,
+      "n_fit": 720,
+      "n_test_defective": 100,
+      "n_test_good": 100,
+      "n_train_good": 900,
+      "pixel_ap": {
+        "mean": 0.17685607845645746,
+        "sd": 0.0014655433537517312
+      },
+      "pixel_auroc": {
+        "mean": 0.9890423953621661,
+        "sd": 0.0012353883436305739
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.7133333333333334,
+          "ci_low": 0.5266666666666666,
+          "estimate": 0.6199999999999999,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.00909090909090909,
+        "frr": {
+          "ci_high": 0.05,
+          "ci_low": 0.0,
+          "estimate": 0.016666666666666666,
+          "level": 0.95,
+          "n": 60
+        },
+        "thresholds": [
+          1.990478277206421,
+          2.0071659088134766,
+          1.9933006763458252
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.6833333333333335,
+          "ci_low": 0.5,
+          "estimate": 0.5933333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04545454545454545,
+        "frr": {
+          "ci_high": 0.061111111111111116,
+          "ci_low": 0.0,
+          "estimate": 0.02222222222222222,
+          "level": 0.95,
+          "n": 60
+        },
+        "thresholds": [
+          1.9475771188735962,
+          1.9565380811691284,
+          1.9575088024139404
+        ]
+      },
+      "au_pro": {
+        "mean": 0.6813056927546106,
+        "sd": 0.030217975308456945
+      },
+      "bank_size": {
+        "mean": 3395.0,
+        "sd": 0.0
+      },
+      "category": "capsules",
+      "image_auroc": {
+        "ci_high": 0.8231180555555554,
+        "ci_low": 0.6918861111111111,
+        "estimate": 0.7592777777777778,
+        "level": 0.95,
+        "n": 160
+      },
+      "n_cal": 109,
+      "n_fit": 433,
+      "n_test_defective": 100,
+      "n_test_good": 60,
+      "n_train_good": 542,
+      "pixel_ap": {
+        "mean": 0.5177897715654414,
+        "sd": 0.019679625746625823
+      },
+      "pixel_auroc": {
+        "mean": 0.9714373522089076,
+        "sd": 0.0056752463517143505
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.7333333333333334,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.66,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.009900990099009901,
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.4821645021438599,
+          1.8708773851394653,
+          1.7975709438323975
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.2533333333333333,
+          "ci_low": 0.12666666666666665,
+          "estimate": 0.18666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.049504950495049514,
+        "frr": {
+          "ci_high": 0.04,
+          "ci_low": 0.0,
+          "estimate": 0.013333333333333332,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.3259423971176147,
+          1.3326432704925537,
+          1.3562276363372803
+        ]
+      },
+      "au_pro": {
+        "mean": 0.928782743242285,
+        "sd": 0.005076910919274986
+      },
+      "bank_size": {
+        "mean": 2744.0,
+        "sd": 0.0
+      },
+      "category": "cashew",
+      "image_auroc": {
+        "ci_high": 0.991735,
+        "ci_low": 0.9620666666666667,
+        "estimate": 0.9794666666666667,
+        "level": 0.95,
+        "n": 150
+      },
+      "n_cal": 100,
+      "n_fit": 350,
+      "n_test_defective": 100,
+      "n_test_good": 50,
+      "n_train_good": 450,
+      "pixel_ap": {
+        "mean": 0.6987882737578501,
+        "sd": 0.0024006325569759473
+      },
+      "pixel_auroc": {
+        "mean": 0.9931559928641672,
+        "sd": 0.0003659728269019354
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.09666666666666666,
+          "ci_low": 0.016666666666666666,
+          "estimate": 0.05333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.009900990099009901,
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.3239010572433472,
+          1.3166184425354004,
+          1.350345492362976
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.08333333333333334,
+          "ci_low": 0.01,
+          "estimate": 0.04333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.049504950495049514,
+        "frr": {
+          "ci_high": 0.03333333333333333,
+          "ci_low": 0.0,
+          "estimate": 0.013333333333333332,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.2833926677703857,
+          1.2673087120056152,
+          1.286332607269287
+        ]
+      },
+      "au_pro": {
+        "mean": 0.8076357754690676,
+        "sd": 0.0024931800737913092
+      },
+      "bank_size": {
+        "mean": 2768.0,
+        "sd": 0.0
+      },
+      "category": "chewinggum",
+      "image_auroc": {
+        "ci_high": 0.9978666666666666,
+        "ci_low": 0.9657966666666667,
+        "estimate": 0.9856666666666666,
+        "level": 0.95,
+        "n": 150
+      },
+      "n_cal": 100,
+      "n_fit": 353,
+      "n_test_defective": 100,
+      "n_test_good": 50,
+      "n_train_good": 453,
+      "pixel_ap": {
+        "mean": 0.38160035013763594,
+        "sd": 0.012162801436372913
+      },
+      "pixel_auroc": {
+        "mean": 0.9835553039921031,
+        "sd": 6.12995222554283e-05
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.5166666666666666,
+          "ci_low": 0.3332500000000001,
+          "estimate": 0.42666666666666664,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.009900990099009901,
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.5366371870040894,
+          1.5392242670059204,
+          1.5158257484436035
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.39666666666666667,
+          "ci_low": 0.23,
+          "estimate": 0.3133333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.049504950495049514,
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.4109845161437988,
+          1.4190168380737305,
+          1.369320273399353
+        ]
+      },
+      "au_pro": {
+        "mean": 0.7993827066636668,
+        "sd": 0.005930224105863279
+      },
+      "bank_size": {
+        "mean": 2744.0,
+        "sd": 0.0
+      },
+      "category": "fryum",
+      "image_auroc": {
+        "ci_high": 0.9613333333333333,
+        "ci_low": 0.8964599999999999,
+        "estimate": 0.9319333333333333,
+        "level": 0.95,
+        "n": 150
+      },
+      "n_cal": 100,
+      "n_fit": 350,
+      "n_test_defective": 100,
+      "n_test_good": 50,
+      "n_train_good": 450,
+      "pixel_ap": {
+        "mean": 0.44286139328887547,
+        "sd": 0.004042477371288887
+      },
+      "pixel_auroc": {
+        "mean": 0.9560480326160219,
+        "sd": 0.001393659064634166
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.99,
+          "ci_low": 0.93,
+          "estimate": 0.9633333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.0055248618784530384,
+        "frr": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "estimate": 0.0,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.7056529521942139,
+          1.4942171573638916,
+          1.6060781478881836
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.6833333333333335,
+          "ci_low": 0.5,
+          "estimate": 0.5933333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04972375690607735,
+        "frr": {
+          "ci_high": 0.07,
+          "ci_low": 0.003333333333333333,
+          "estimate": 0.03333333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.2778416872024536,
+          1.2803817987442017,
+          1.303958535194397
+        ]
+      },
+      "au_pro": {
+        "mean": 0.865056162093402,
+        "sd": 0.005625794332245142
+      },
+      "bank_size": {
+        "mean": 5645.0,
+        "sd": 0.0
+      },
+      "category": "macaroni1",
+      "image_auroc": {
+        "ci_high": 0.9116675,
+        "ci_low": 0.8225866666666667,
+        "estimate": 0.8692000000000001,
+        "level": 0.95,
+        "n": 200
+      },
+      "n_cal": 180,
+      "n_fit": 720,
+      "n_test_defective": 100,
+      "n_test_good": 100,
+      "n_train_good": 900,
+      "pixel_ap": {
+        "mean": 0.07289879086920975,
+        "sd": 0.0036463907910273046
+      },
+      "pixel_auroc": {
+        "mean": 0.9674004292630164,
+        "sd": 0.0019574939669672184
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 1.0,
+          "ci_low": 0.9833333333333333,
+          "estimate": 0.9933333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.0055248618784530384,
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.7612515687942505,
+          1.8040918111801147,
+          1.880204200744629
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.9466666666666665,
+          "ci_low": 0.8533333333333333,
+          "estimate": 0.9033333333333334,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04972375690607735,
+        "frr": {
+          "ci_high": 0.05666666666666667,
+          "ci_low": 0.006666666666666666,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.5978878736495972,
+          1.6590420007705688,
+          1.66305410861969
+        ]
+      },
+      "au_pro": {
+        "mean": 0.8020462741717628,
+        "sd": 0.016618715687645273
+      },
+      "bank_size": {
+        "mean": 5645.0,
+        "sd": 0.0
+      },
+      "category": "macaroni2",
+      "image_auroc": {
+        "ci_high": 0.7411691666666667,
+        "ci_low": 0.6060625,
+        "estimate": 0.6739666666666667,
+        "level": 0.95,
+        "n": 200
+      },
+      "n_cal": 180,
+      "n_fit": 720,
+      "n_test_defective": 100,
+      "n_test_good": 100,
+      "n_train_good": 900,
+      "pixel_ap": {
+        "mean": 0.016969802607356425,
+        "sd": 0.00262657249276153
+      },
+      "pixel_auroc": {
+        "mean": 0.9431596389611845,
+        "sd": 0.0057122264743177985
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.5666666666666667,
+          "ci_low": 0.4033333333333334,
+          "estimate": 0.4866666666666666,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.005494505494505495,
+        "frr": {
+          "ci_high": 0.03333333333333333,
+          "ci_low": 0.0,
+          "estimate": 0.013333333333333332,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.6622768640518188,
+          1.4354379177093506,
+          1.5053038597106934
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.1500833333333329,
+          "ci_low": 0.056666666666666664,
+          "estimate": 0.09999999999999998,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04945054945054945,
+        "frr": {
+          "ci_high": 0.15999999999999998,
+          "ci_low": 0.05333333333333333,
+          "estimate": 0.10333333333333332,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.3115216493606567,
+          1.3149884939193726,
+          1.3364285230636597
+        ]
+      },
+      "au_pro": {
+        "mean": 0.9144090830059297,
+        "sd": 0.009328486742996769
+      },
+      "bank_size": {
+        "mean": 5668.0,
+        "sd": 0.0
+      },
+      "category": "pcb1",
+      "image_auroc": {
+        "ci_high": 0.9816675000000001,
+        "ci_low": 0.9388974999999999,
+        "estimate": 0.9625,
+        "level": 0.95,
+        "n": 200
+      },
+      "n_cal": 181,
+      "n_fit": 723,
+      "n_test_defective": 100,
+      "n_test_good": 100,
+      "n_train_good": 904,
+      "pixel_ap": {
+        "mean": 0.8587952453350364,
+        "sd": 0.001355693958302593
+      },
+      "pixel_auroc": {
+        "mean": 0.9964216730045551,
+        "sd": 0.00024212334371745122
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.5,
+          "ci_low": 0.31666666666666665,
+          "estimate": 0.40666666666666673,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.005494505494505495,
+        "frr": {
+          "ci_high": 0.05,
+          "ci_low": 0.0,
+          "estimate": 0.02,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.4551141262054443,
+          1.4361168146133423,
+          1.4514390230178833
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.27666666666666667,
+          "ci_low": 0.13,
+          "estimate": 0.2,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04945054945054945,
+        "frr": {
+          "ci_high": 0.11333333333333333,
+          "ci_low": 0.02,
+          "estimate": 0.06333333333333332,
+          "level": 0.95,
+          "n": 100
+        },
+        "thresholds": [
+          1.2750290632247925,
+          1.293115496635437,
+          1.2647099494934082
+        ]
+      },
+      "au_pro": {
+        "mean": 0.8573548685113984,
+        "sd": 0.006378632956253141
+      },
+      "bank_size": {
+        "mean": 5645.0,
+        "sd": 0.0
+      },
+      "category": "pcb2",
+      "image_auroc": {
+        "ci_high": 0.9684383333333333,
+        "ci_low": 0.9035633333333334,
+        "estimate": 0.9385,
+        "level": 0.95,
+        "n": 200
+      },
+      "n_cal": 181,
+      "n_fit": 720,
+      "n_test_defective": 100,
+      "n_test_good": 100,
+      "n_train_good": 901,
+      "pixel_ap": {
+        "mean": 0.13282998790151854,
+        "sd": 0.002000679680156922
+      },
+      "pixel_auroc": {
+        "mean": 0.9825349071113392,
+        "sd": 0.0006504303640498643
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.6066666666666667,
+          "ci_low": 0.43666666666666665,
+          "estimate": 0.5233333333333333,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.005494505494505495,
+        "frr": {
+          "ci_high": 0.0231023102310231,
+          "ci_low": 0.0,
+          "estimate": 0.009900990099009901,
+          "level": 0.95,
+          "n": 101
+        },
+        "thresholds": [
+          1.4108384847640991,
+          1.5317636728286743,
+          1.4410303831100464
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.36,
+          "ci_low": 0.2033333333333333,
+          "estimate": 0.27999999999999997,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04945054945054945,
+        "frr": {
+          "ci_high": 0.09240924092409242,
+          "ci_low": 0.0165016501650165,
+          "estimate": 0.05280528052805279,
+          "level": 0.95,
+          "n": 101
+        },
+        "thresholds": [
+          1.3350234031677246,
+          1.3184150457382202,
+          1.3367174863815308
+        ]
+      },
+      "au_pro": {
+        "mean": 0.8373798708608717,
+        "sd": 0.009263814365505857
+      },
+      "bank_size": {
+        "mean": 5676.0,
+        "sd": 0.0
+      },
+      "category": "pcb3",
+      "image_auroc": {
+        "ci_high": 0.9717821782178216,
+        "ci_low": 0.9209199669966998,
+        "estimate": 0.9482508250825082,
+        "level": 0.95,
+        "n": 201
+      },
+      "n_cal": 181,
+      "n_fit": 724,
+      "n_test_defective": 100,
+      "n_test_good": 101,
+      "n_train_good": 905,
+      "pixel_ap": {
+        "mean": 0.21647505890090216,
+        "sd": 0.001916320656290141
+      },
+      "pixel_auroc": {
+        "mean": 0.9845552657565806,
+        "sd": 0.0008847001268312558
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.22333333333333327,
+          "ci_low": 0.09666666666666668,
+          "estimate": 0.15666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.005494505494505495,
+        "frr": {
+          "ci_high": 0.0264026402640264,
+          "ci_low": 0.0,
+          "estimate": 0.009900990099009901,
+          "level": 0.95,
+          "n": 101
+        },
+        "thresholds": [
+          1.513431191444397,
+          1.4854661226272583,
+          1.424385905265808
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.026666666666666665,
+          "ci_low": 0.0,
+          "estimate": 0.01,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.04945054945054945,
+        "frr": {
+          "ci_high": 0.1551155115511551,
+          "ci_low": 0.0561056105610561,
+          "estimate": 0.1023102310231023,
+          "level": 0.95,
+          "n": 101
+        },
+        "thresholds": [
+          1.2797373533248901,
+          1.2569410800933838,
+          1.271868348121643
+        ]
+      },
+      "au_pro": {
+        "mean": 0.852068326301934,
+        "sd": 0.0053120540104403405
+      },
+      "bank_size": {
+        "mean": 5668.0,
+        "sd": 0.0
+      },
+      "category": "pcb4",
+      "image_auroc": {
+        "ci_high": 0.9992739273927392,
+        "ci_low": 0.989503300330033,
+        "estimate": 0.9953795379537954,
+        "level": 0.95,
+        "n": 201
+      },
+      "n_cal": 181,
+      "n_fit": 723,
+      "n_test_defective": 100,
+      "n_test_good": 101,
+      "n_train_good": 904,
+      "pixel_ap": {
+        "mean": 0.4190134496949431,
+        "sd": 0.004977060192128409
+      },
+      "pixel_auroc": {
+        "mean": 0.982590268260766,
+        "sd": 0.0008743927670786861
+      }
+    },
+    {
+      "alpha_a01": {
+        "alpha": 0.01,
+        "escape": {
+          "ci_high": 0.3866666666666667,
+          "ci_low": 0.24999999999999997,
+          "estimate": 0.31666666666666665,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.009900990099009901,
+        "frr": {
+          "ci_high": 0.02,
+          "ci_low": 0.0,
+          "estimate": 0.006666666666666666,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.3289110660552979,
+          1.3850796222686768,
+          1.709764838218689
+        ]
+      },
+      "alpha_a05": {
+        "alpha": 0.05,
+        "escape": {
+          "ci_high": 0.06666666666666667,
+          "ci_low": 0.003333333333333333,
+          "estimate": 0.03,
+          "level": 0.95,
+          "n": 100
+        },
+        "expected_frr_bound": 0.049504950495049514,
+        "frr": {
+          "ci_high": 0.08666666666666666,
+          "ci_low": 0.0,
+          "estimate": 0.03333333333333333,
+          "level": 0.95,
+          "n": 50
+        },
+        "thresholds": [
+          1.2523316144943237,
+          1.2526271343231201,
+          1.244341492652893
+        ]
+      },
+      "au_pro": {
+        "mean": 0.9326863965623039,
+        "sd": 0.0031434855623078176
+      },
+      "bank_size": {
+        "mean": 2744.0,
+        "sd": 0.0
+      },
+      "category": "pipe_fryum",
+      "image_auroc": {
+        "ci_high": 0.9995333333333334,
+        "ci_low": 0.9855983333333332,
+        "estimate": 0.9946,
+        "level": 0.95,
+        "n": 150
+      },
+      "n_cal": 100,
+      "n_fit": 350,
+      "n_test_defective": 100,
+      "n_test_good": 50,
+      "n_train_good": 450,
+      "pixel_ap": {
+        "mean": 0.679787245780698,
+        "sd": 0.0024433965112080633
+      },
+      "pixel_auroc": {
+        "mean": 0.9937550285827804,
+        "sd": 0.0001308639279500239
+      }
+    }
+  ],
+  "config": {
+    "alphas": [
+      0.01,
+      0.05
+    ],
+    "backbone": "torchvision wrn101_2 IMAGENET1K_V1, layer2+layer3",
+    "cal_fraction": 0.2,
+    "ci_method": "percentile cluster bootstrap over test images, seeds averaged",
+    "min_cal": 100,
+    "n_boot": 2000,
+    "patchcore": {
+      "backbone": "wrn101",
+      "batch_size": 16,
+      "coreset_ratio": 0.01,
+      "image_size": 224,
+      "k_neighbours": 1,
+      "max_patches": null,
+      "projection_dim": 128,
+      "sigma": 4.0
+    }
+  },
+  "figures": [
+    "candle_escape_017.png",
+    "capsules_escape_040.png",
+    "capsules_false-reject_024.png",
+    "cashew_escape_059.png",
+    "chewinggum_escape_032.png",
+    "fryum_escape_098.png",
+    "macaroni1_escape_048.png",
+    "macaroni2_escape_028.png",
+    "macaroni2_false-reject_0107.png",
+    "pcb1_escape_061.png",
+    "pcb2_escape_053.png",
+    "pcb2_false-reject_0024.png",
+    "pcb3_escape_068.png",
+    "pcb3_false-reject_0730.png",
+    "pcb4_escape_046.png",
+    "pcb4_false-reject_0423.png",
+    "pipe_fryum_escape_053.png",
+    "pipe_fryum_false-reject_272.png"
+  ],
+  "meta": {
+    "command": "uv run gutteil exp001 --experiment EXP-007 --backbone wrn101 --image-size 224 --coreset-ratio 0.01 --out results/EXP-007.json --scores-csv results/EXP-007/scores.csv --figures-dir data/figures/exp007",
+    "config_hash": "41363ad49db1",
+    "created_utc": "2026-12-19T01:05:16+00:00",
+    "data_fingerprint": {
+      "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "combined": "d0e0cb68fd236138",
+      "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+    },
+    "device": "mps",
+    "experiment": "EXP-007",
+    "git_sha": "b8b2d087205a9bd9eb725b702848fb914ef7c5cf",
+    "hardware": {
+      "cpu_brand": "Apple M5",
+      "cpu_count": 10,
+      "machine": "arm64",
+      "memory_gb": 16.0,
+      "mps_available": true,
+      "platform": "macOS-26.3.1-arm64-arm-64bit",
+      "processor": "arm",
+      "python": "3.12.16",
+      "torch": "2.16.0"
+    },
+    "peak_rss_mb": 4317.4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "wall_time_s": 1066.9
+  },
+  "overall": {
+    "alpha_a01": {
+      "alpha": 0.01,
+      "escape_macro": {
+        "ci_high": 0.5255625,
+        "ci_low": 0.48527777777777775,
+        "estimate": 0.5058333333333334,
+        "level": 0.95,
+        "n": 1200
+      },
+      "escape_micro": {
+        "ci_high": 0.5255624999999999,
+        "ci_low": 0.4852777777777777,
+        "estimate": 0.5058333333333334,
+        "level": 0.95,
+        "n": 1200
+      },
+      "frr_macro": {
+        "ci_high": 0.012191969196919693,
+        "ci_low": 0.003325013751375138,
+        "estimate": 0.007483498349834982,
+        "level": 0.95,
+        "n": 962
+      },
+      "frr_micro": {
+        "ci_high": 0.013167013167013169,
+        "ci_low": 0.003811503811503811,
+        "estimate": 0.008316008316008315,
+        "level": 0.95,
+        "n": 962
+      }
+    },
+    "alpha_a05": {
+      "alpha": 0.05,
+      "escape_macro": {
+        "ci_high": 0.302798611111111,
+        "ci_low": 0.26555555555555554,
+        "estimate": 0.28388888888888886,
+        "level": 0.95,
+        "n": 1200
+      },
+      "escape_micro": {
+        "ci_high": 0.30279861111111095,
+        "ci_low": 0.26555555555555554,
+        "estimate": 0.28388888888888886,
+        "level": 0.95,
+        "n": 1200
+      },
+      "frr_macro": {
+        "ci_high": 0.056698569856985695,
+        "ci_low": 0.03508422717271728,
+        "estimate": 0.04561147781444811,
+        "level": 0.95,
+        "n": 962
+      },
+      "frr_micro": {
+        "ci_high": 0.06583506583506582,
+        "ci_low": 0.040887040887040885,
+        "estimate": 0.05266805266805267,
+        "level": 0.95,
+        "n": 962
+      }
+    },
+    "au_pro_mean": {
+      "mean": 0.8524880745071317,
+      "sd_over_seeds": 0.0025532645542884406
+    },
+    "image_auroc_mean": {
+      "ci_high": 0.928332943023469,
+      "ci_low": 0.9074489509992667,
+      "estimate": 0.9177117895122846,
+      "level": 0.95,
+      "n": 2162
+    },
+    "n_categories": 12,
+    "pixel_ap_mean": {
+      "mean": 0.3845554540246604,
+      "sd_over_seeds": 0.0029081804925208286
+    },
+    "pixel_auroc_mean": {
+      "mean": 0.9786380239986325,
+      "sd_over_seeds": 0.0003169859725023842
+    }
+  },
+  "per_seed": [
+    {
+      "bank_size": 5645,
+      "category": "candle",
+      "metrics": {
+        "au_pro": 0.947281,
+        "bank_size": 5645.0,
+        "escape_a01": 0.3,
+        "escape_a05": 0.12,
+        "frr_a01": 0.0,
+        "frr_a05": 0.1,
+        "image_auroc": 0.9744,
+        "pixel_ap": 0.175862,
+        "pixel_auroc": 0.987669,
+        "threshold_a01": 1.203359,
+        "threshold_a05": 1.067392
+      },
+      "mlflow_run_id": "c33936d93efe4f8fb6a636539290c269",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.203358769416809
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.0673922300338745
+        }
+      },
+      "timings_s": {
+        "coreset_s": 15.09,
+        "embed_s": 38.92,
+        "score_s": 3.14
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "candle",
+      "metrics": {
+        "au_pro": 0.953138,
+        "bank_size": 5645.0,
+        "escape_a01": 0.28,
+        "escape_a05": 0.14,
+        "frr_a01": 0.02,
+        "frr_a05": 0.08,
+        "image_auroc": 0.9737,
+        "pixel_ap": 0.178539,
+        "pixel_auroc": 0.990062,
+        "threshold_a01": 1.192719,
+        "threshold_a05": 1.088843
+      },
+      "mlflow_run_id": "771d2fc35c0d4b79baf55805d08d0bba",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.1927191019058228
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.0888431072235107
+        }
+      },
+      "timings_s": {
+        "coreset_s": 14.37,
+        "embed_s": 38.92,
+        "score_s": 3.15
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "candle",
+      "metrics": {
+        "au_pro": 0.954827,
+        "bank_size": 5645.0,
+        "escape_a01": 0.81,
+        "escape_a05": 0.2,
+        "frr_a01": 0.0,
+        "frr_a05": 0.04,
+        "image_auroc": 0.9733,
+        "pixel_ap": 0.176167,
+        "pixel_auroc": 0.989396,
+        "threshold_a01": 1.630956,
+        "threshold_a05": 1.150851
+      },
+      "mlflow_run_id": "795e6a3e21204699a1f53272ac19f4c7",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.6309558153152466
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.1508514881134033
+        }
+      },
+      "timings_s": {
+        "coreset_s": 19.58,
+        "embed_s": 38.92,
+        "score_s": 2.92
+      }
+    },
+    {
+      "bank_size": 3395,
+      "category": "capsules",
+      "metrics": {
+        "au_pro": 0.715056,
+        "bank_size": 3395.0,
+        "escape_a01": 0.6,
+        "escape_a05": 0.58,
+        "frr_a01": 0.016667,
+        "frr_a05": 0.033333,
+        "image_auroc": 0.7665,
+        "pixel_ap": 0.513674,
+        "pixel_auroc": 0.977299,
+        "threshold_a01": 1.990478,
+        "threshold_a05": 1.947577
+      },
+      "mlflow_run_id": "a99e4884de3840b8b0469658ce53fe5e",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.00909090909090909,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 109,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 109)",
+          "threshold": 1.990478277206421
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.045454545454545456,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 105,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 105)",
+          "threshold": 1.9475771188735962
+        }
+      },
+      "timings_s": {
+        "coreset_s": 7.06,
+        "embed_s": 25.51,
+        "score_s": 1.59
+      }
+    },
+    {
+      "bank_size": 3395,
+      "category": "capsules",
+      "metrics": {
+        "au_pro": 0.656763,
+        "bank_size": 3395.0,
+        "escape_a01": 0.61,
+        "escape_a05": 0.57,
+        "frr_a01": 0.016667,
+        "frr_a05": 0.016667,
+        "image_auroc": 0.747333,
+        "pixel_ap": 0.539202,
+        "pixel_auroc": 0.971045,
+        "threshold_a01": 2.007166,
+        "threshold_a05": 1.956538
+      },
+      "mlflow_run_id": "119cd64b22344306bd16747951f90704",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.00909090909090909,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 109,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 109)",
+          "threshold": 2.0071659088134766
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.045454545454545456,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 105,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 105)",
+          "threshold": 1.9565380811691284
+        }
+      },
+      "timings_s": {
+        "coreset_s": 5.26,
+        "embed_s": 25.51,
+        "score_s": 1.38
+      }
+    },
+    {
+      "bank_size": 3395,
+      "category": "capsules",
+      "metrics": {
+        "au_pro": 0.672098,
+        "bank_size": 3395.0,
+        "escape_a01": 0.65,
+        "escape_a05": 0.63,
+        "frr_a01": 0.016667,
+        "frr_a05": 0.016667,
+        "image_auroc": 0.764,
+        "pixel_ap": 0.500493,
+        "pixel_auroc": 0.965969,
+        "threshold_a01": 1.993301,
+        "threshold_a05": 1.957509
+      },
+      "mlflow_run_id": "230652a352b2431194b0836e50cdaf4f",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.00909090909090909,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 109,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 109)",
+          "threshold": 1.9933006763458252
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.045454545454545456,
+          "guarantee": "marginal",
+          "n_calibration": 109,
+          "rank": 105,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=109, rank 105)",
+          "threshold": 1.9575088024139404
+        }
+      },
+      "timings_s": {
+        "coreset_s": 5.34,
+        "embed_s": 25.51,
+        "score_s": 1.45
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "cashew",
+      "metrics": {
+        "au_pro": 0.926241,
+        "bank_size": 2744.0,
+        "escape_a01": 0.44,
+        "escape_a05": 0.14,
+        "frr_a01": 0.0,
+        "frr_a05": 0.02,
+        "image_auroc": 0.9834,
+        "pixel_ap": 0.698568,
+        "pixel_auroc": 0.992875,
+        "threshold_a01": 1.482165,
+        "threshold_a05": 1.325942
+      },
+      "mlflow_run_id": "379c7c0fdf97431bbfff26bc7fc57e87",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.4821645021438599
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.3259423971176147
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.52,
+        "embed_s": 20.86,
+        "score_s": 1.26
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "cashew",
+      "metrics": {
+        "au_pro": 0.925479,
+        "bank_size": 2744.0,
+        "escape_a01": 0.79,
+        "escape_a05": 0.19,
+        "frr_a01": 0.0,
+        "frr_a05": 0.02,
+        "image_auroc": 0.9818,
+        "pixel_ap": 0.701291,
+        "pixel_auroc": 0.993024,
+        "threshold_a01": 1.870877,
+        "threshold_a05": 1.332643
+      },
+      "mlflow_run_id": "9d7fe5d655ff450680d7b3cd47bd8bff",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.8708773851394653
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.3326432704925537
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.88,
+        "embed_s": 20.86,
+        "score_s": 0.92
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "cashew",
+      "metrics": {
+        "au_pro": 0.934629,
+        "bank_size": 2744.0,
+        "escape_a01": 0.75,
+        "escape_a05": 0.23,
+        "frr_a01": 0.0,
+        "frr_a05": 0.0,
+        "image_auroc": 0.9732,
+        "pixel_ap": 0.696505,
+        "pixel_auroc": 0.99357,
+        "threshold_a01": 1.797571,
+        "threshold_a05": 1.356228
+      },
+      "mlflow_run_id": "a898d5f9f0b34ff698efbc0f29eeb0c3",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.7975709438323975
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.3562276363372803
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.75,
+        "embed_s": 20.86,
+        "score_s": 1.07
+      }
+    },
+    {
+      "bank_size": 2768,
+      "category": "chewinggum",
+      "metrics": {
+        "au_pro": 0.806978,
+        "bank_size": 2768.0,
+        "escape_a01": 0.06,
+        "escape_a05": 0.04,
+        "frr_a01": 0.0,
+        "frr_a05": 0.0,
+        "image_auroc": 0.9898,
+        "pixel_ap": 0.369881,
+        "pixel_auroc": 0.983506,
+        "threshold_a01": 1.323901,
+        "threshold_a05": 1.283393
+      },
+      "mlflow_run_id": "b45eb95f304b4518b84a1c67f941a9c0",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.3239010572433472
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.2833926677703857
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.65,
+        "embed_s": 20.65,
+        "score_s": 1.16
+      }
+    },
+    {
+      "bank_size": 2768,
+      "category": "chewinggum",
+      "metrics": {
+        "au_pro": 0.810392,
+        "bank_size": 2768.0,
+        "escape_a01": 0.04,
+        "escape_a05": 0.04,
+        "frr_a01": 0.0,
+        "frr_a05": 0.04,
+        "image_auroc": 0.9802,
+        "pixel_ap": 0.394163,
+        "pixel_auroc": 0.983624,
+        "threshold_a01": 1.316618,
+        "threshold_a05": 1.267309
+      },
+      "mlflow_run_id": "b3b370c8da0c4dfda05d8da389076d2f",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.3166184425354004
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.2673087120056152
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.84,
+        "embed_s": 20.65,
+        "score_s": 0.99
+      }
+    },
+    {
+      "bank_size": 2768,
+      "category": "chewinggum",
+      "metrics": {
+        "au_pro": 0.805537,
+        "bank_size": 2768.0,
+        "escape_a01": 0.06,
+        "escape_a05": 0.05,
+        "frr_a01": 0.0,
+        "frr_a05": 0.0,
+        "image_auroc": 0.987,
+        "pixel_ap": 0.380756,
+        "pixel_auroc": 0.983537,
+        "threshold_a01": 1.350345,
+        "threshold_a05": 1.286333
+      },
+      "mlflow_run_id": "48158648552d43d8a5bbd001c229480e",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.350345492362976
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.286332607269287
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.84,
+        "embed_s": 20.65,
+        "score_s": 0.98
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "fryum",
+      "metrics": {
+        "au_pro": 0.799684,
+        "bank_size": 2744.0,
+        "escape_a01": 0.45,
+        "escape_a05": 0.31,
+        "frr_a01": 0.0,
+        "frr_a05": 0.0,
+        "image_auroc": 0.9248,
+        "pixel_ap": 0.445793,
+        "pixel_auroc": 0.956187,
+        "threshold_a01": 1.536637,
+        "threshold_a05": 1.410985
+      },
+      "mlflow_run_id": "2023bf4b5a1949ac99a919fe9168df9b",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.5366371870040894
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.4109845161437988
+        }
+      },
+      "timings_s": {
+        "coreset_s": 5.66,
+        "embed_s": 21.49,
+        "score_s": 0.79
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "fryum",
+      "metrics": {
+        "au_pro": 0.793308,
+        "bank_size": 2744.0,
+        "escape_a01": 0.42,
+        "escape_a05": 0.37,
+        "frr_a01": 0.0,
+        "frr_a05": 0.0,
+        "image_auroc": 0.9324,
+        "pixel_ap": 0.43825,
+        "pixel_auroc": 0.95459,
+        "threshold_a01": 1.539224,
+        "threshold_a05": 1.419017
+      },
+      "mlflow_run_id": "898d015636654b078627938e68769134",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.5392242670059204
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.4190168380737305
+        }
+      },
+      "timings_s": {
+        "coreset_s": 4.35,
+        "embed_s": 21.49,
+        "score_s": 0.86
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "fryum",
+      "metrics": {
+        "au_pro": 0.805157,
+        "bank_size": 2744.0,
+        "escape_a01": 0.41,
+        "escape_a05": 0.26,
+        "frr_a01": 0.0,
+        "frr_a05": 0.02,
+        "image_auroc": 0.9386,
+        "pixel_ap": 0.444542,
+        "pixel_auroc": 0.957367,
+        "threshold_a01": 1.515826,
+        "threshold_a05": 1.36932
+      },
+      "mlflow_run_id": "da59c5948251408a973189811a3d5c8c",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.5158257484436035
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.369320273399353
+        }
+      },
+      "timings_s": {
+        "coreset_s": 5.8,
+        "embed_s": 21.49,
+        "score_s": 0.94
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni1",
+      "metrics": {
+        "au_pro": 0.870999,
+        "bank_size": 5645.0,
+        "escape_a01": 0.99,
+        "escape_a05": 0.56,
+        "frr_a01": 0.0,
+        "frr_a05": 0.03,
+        "image_auroc": 0.8855,
+        "pixel_ap": 0.072355,
+        "pixel_auroc": 0.96916,
+        "threshold_a01": 1.705653,
+        "threshold_a05": 1.277842
+      },
+      "mlflow_run_id": "b5700f0d3f6e4af98edc5bd979d8cd4b",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.7056529521942139
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.2778416872024536
+        }
+      },
+      "timings_s": {
+        "coreset_s": 14.14,
+        "embed_s": 39.36,
+        "score_s": 3.17
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni1",
+      "metrics": {
+        "au_pro": 0.859813,
+        "bank_size": 5645.0,
+        "escape_a01": 0.94,
+        "escape_a05": 0.59,
+        "frr_a01": 0.0,
+        "frr_a05": 0.03,
+        "image_auroc": 0.854,
+        "pixel_ap": 0.069555,
+        "pixel_auroc": 0.965292,
+        "threshold_a01": 1.494217,
+        "threshold_a05": 1.280382
+      },
+      "mlflow_run_id": "4253d98ad1c64d9e96e8f5e188ceb6eb",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.4942171573638916
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.2803817987442017
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.97,
+        "embed_s": 39.36,
+        "score_s": 3.32
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni1",
+      "metrics": {
+        "au_pro": 0.864356,
+        "bank_size": 5645.0,
+        "escape_a01": 0.96,
+        "escape_a05": 0.63,
+        "frr_a01": 0.0,
+        "frr_a05": 0.04,
+        "image_auroc": 0.8681,
+        "pixel_ap": 0.076787,
+        "pixel_auroc": 0.96775,
+        "threshold_a01": 1.606078,
+        "threshold_a05": 1.303959
+      },
+      "mlflow_run_id": "ecdad43e8c32416b92635155b149fc14",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.6060781478881836
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.303958535194397
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.61,
+        "embed_s": 39.36,
+        "score_s": 2.91
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni2",
+      "metrics": {
+        "au_pro": 0.801061,
+        "bank_size": 5645.0,
+        "escape_a01": 0.98,
+        "escape_a05": 0.83,
+        "frr_a01": 0.01,
+        "frr_a05": 0.06,
+        "image_auroc": 0.6561,
+        "pixel_ap": 0.019991,
+        "pixel_auroc": 0.937802,
+        "threshold_a01": 1.761252,
+        "threshold_a05": 1.597888
+      },
+      "mlflow_run_id": "34d43af833e34a46b9856e9c0950d0ee",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.7612515687942505
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.5978878736495972
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.51,
+        "embed_s": 37.48,
+        "score_s": 3.06
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni2",
+      "metrics": {
+        "au_pro": 0.819136,
+        "bank_size": 5645.0,
+        "escape_a01": 1.0,
+        "escape_a05": 0.95,
+        "frr_a01": 0.01,
+        "frr_a05": 0.01,
+        "image_auroc": 0.6848,
+        "pixel_ap": 0.01569,
+        "pixel_auroc": 0.94917,
+        "threshold_a01": 1.804092,
+        "threshold_a05": 1.659042
+      },
+      "mlflow_run_id": "77c3fbe352384a37a5de01bc80e3124f",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.8040918111801147
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.6590420007705688
+        }
+      },
+      "timings_s": {
+        "coreset_s": 18.2,
+        "embed_s": 37.48,
+        "score_s": 3.58
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "macaroni2",
+      "metrics": {
+        "au_pro": 0.785942,
+        "bank_size": 5645.0,
+        "escape_a01": 1.0,
+        "escape_a05": 0.93,
+        "frr_a01": 0.0,
+        "frr_a05": 0.02,
+        "image_auroc": 0.681,
+        "pixel_ap": 0.015228,
+        "pixel_auroc": 0.942506,
+        "threshold_a01": 1.880204,
+        "threshold_a05": 1.663054
+      },
+      "mlflow_run_id": "49ac38d0640b4ae6857d3b58a7d31952",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.0055248618784530384,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 180,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 180)",
+          "threshold": 1.880204200744629
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.049723756906077346,
+          "guarantee": "marginal",
+          "n_calibration": 180,
+          "rank": 172,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=180, rank 172)",
+          "threshold": 1.66305410861969
+        }
+      },
+      "timings_s": {
+        "coreset_s": 21.66,
+        "embed_s": 37.48,
+        "score_s": 3.64
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb1",
+      "metrics": {
+        "au_pro": 0.907651,
+        "bank_size": 5668.0,
+        "escape_a01": 0.67,
+        "escape_a05": 0.07,
+        "frr_a01": 0.0,
+        "frr_a05": 0.11,
+        "image_auroc": 0.9638,
+        "pixel_ap": 0.859538,
+        "pixel_auroc": 0.996387,
+        "threshold_a01": 1.662277,
+        "threshold_a05": 1.311522
+      },
+      "mlflow_run_id": "5051799bd1104af0914884cbae2a8bb8",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.6622768640518188
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3115216493606567
+        }
+      },
+      "timings_s": {
+        "coreset_s": 16.75,
+        "embed_s": 40.06,
+        "score_s": 3.22
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb1",
+      "metrics": {
+        "au_pro": 0.925052,
+        "bank_size": 5668.0,
+        "escape_a01": 0.34,
+        "escape_a05": 0.07,
+        "frr_a01": 0.02,
+        "frr_a05": 0.1,
+        "image_auroc": 0.969,
+        "pixel_ap": 0.859618,
+        "pixel_auroc": 0.996679,
+        "threshold_a01": 1.435438,
+        "threshold_a05": 1.314988
+      },
+      "mlflow_run_id": "7412c307ef504a6fab24e40a1146e1ff",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4354379177093506
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3149884939193726
+        }
+      },
+      "timings_s": {
+        "coreset_s": 15.23,
+        "embed_s": 40.06,
+        "score_s": 2.91
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb1",
+      "metrics": {
+        "au_pro": 0.910524,
+        "bank_size": 5668.0,
+        "escape_a01": 0.45,
+        "escape_a05": 0.16,
+        "frr_a01": 0.02,
+        "frr_a05": 0.1,
+        "image_auroc": 0.9547,
+        "pixel_ap": 0.857231,
+        "pixel_auroc": 0.996199,
+        "threshold_a01": 1.505304,
+        "threshold_a05": 1.336429
+      },
+      "mlflow_run_id": "495aefef19da457488cd36989f2d244f",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.5053038597106934
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3364285230636597
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.81,
+        "embed_s": 40.06,
+        "score_s": 2.91
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "pcb2",
+      "metrics": {
+        "au_pro": 0.863915,
+        "bank_size": 5645.0,
+        "escape_a01": 0.43,
+        "escape_a05": 0.2,
+        "frr_a01": 0.02,
+        "frr_a05": 0.06,
+        "image_auroc": 0.9453,
+        "pixel_ap": 0.130523,
+        "pixel_auroc": 0.983278,
+        "threshold_a01": 1.455114,
+        "threshold_a05": 1.275029
+      },
+      "mlflow_run_id": "3edd3b3e29034df4ab6cd6b2607d4379",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4551141262054443
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.2750290632247925
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.29,
+        "embed_s": 37.84,
+        "score_s": 2.98
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "pcb2",
+      "metrics": {
+        "au_pro": 0.856975,
+        "bank_size": 5645.0,
+        "escape_a01": 0.38,
+        "escape_a05": 0.21,
+        "frr_a01": 0.02,
+        "frr_a05": 0.07,
+        "image_auroc": 0.936,
+        "pixel_ap": 0.134092,
+        "pixel_auroc": 0.982257,
+        "threshold_a01": 1.436117,
+        "threshold_a05": 1.293115
+      },
+      "mlflow_run_id": "c5e00ac4606d4b8e9485296355066a8c",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4361168146133423
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.293115496635437
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.62,
+        "embed_s": 37.84,
+        "score_s": 2.92
+      }
+    },
+    {
+      "bank_size": 5645,
+      "category": "pcb2",
+      "metrics": {
+        "au_pro": 0.851174,
+        "bank_size": 5645.0,
+        "escape_a01": 0.41,
+        "escape_a05": 0.19,
+        "frr_a01": 0.02,
+        "frr_a05": 0.06,
+        "image_auroc": 0.9342,
+        "pixel_ap": 0.133874,
+        "pixel_auroc": 0.98207,
+        "threshold_a01": 1.451439,
+        "threshold_a05": 1.26471
+      },
+      "mlflow_run_id": "09ec9df93fc8495f9f55101abd56c042",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4514390230178833
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.2647099494934082
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.35,
+        "embed_s": 37.84,
+        "score_s": 2.93
+      }
+    },
+    {
+      "bank_size": 5676,
+      "category": "pcb3",
+      "metrics": {
+        "au_pro": 0.845581,
+        "bank_size": 5676.0,
+        "escape_a01": 0.43,
+        "escape_a05": 0.3,
+        "frr_a01": 0.029703,
+        "frr_a05": 0.039604,
+        "image_auroc": 0.953564,
+        "pixel_ap": 0.214433,
+        "pixel_auroc": 0.984891,
+        "threshold_a01": 1.410838,
+        "threshold_a05": 1.335023
+      },
+      "mlflow_run_id": "ca44165103ed4d72b8ab531aa7cee9b1",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4108384847640991
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3350234031677246
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.46,
+        "embed_s": 37.93,
+        "score_s": 3.06
+      }
+    },
+    {
+      "bank_size": 5676,
+      "category": "pcb3",
+      "metrics": {
+        "au_pro": 0.827331,
+        "bank_size": 5676.0,
+        "escape_a01": 0.62,
+        "escape_a05": 0.23,
+        "frr_a01": 0.0,
+        "frr_a05": 0.059406,
+        "image_auroc": 0.946634,
+        "pixel_ap": 0.218235,
+        "pixel_auroc": 0.983552,
+        "threshold_a01": 1.531764,
+        "threshold_a05": 1.318415
+      },
+      "mlflow_run_id": "cb363a73c6c34c3497222cf2f11406de",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.5317636728286743
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3184150457382202
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.71,
+        "embed_s": 37.93,
+        "score_s": 3.1
+      }
+    },
+    {
+      "bank_size": 5676,
+      "category": "pcb3",
+      "metrics": {
+        "au_pro": 0.839228,
+        "bank_size": 5676.0,
+        "escape_a01": 0.52,
+        "escape_a05": 0.31,
+        "frr_a01": 0.0,
+        "frr_a05": 0.059406,
+        "image_auroc": 0.944554,
+        "pixel_ap": 0.216757,
+        "pixel_auroc": 0.985223,
+        "threshold_a01": 1.44103,
+        "threshold_a05": 1.336717
+      },
+      "mlflow_run_id": "4df311ae7f4340e5802630b200473b54",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4410303831100464
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.3367174863815308
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.74,
+        "embed_s": 37.93,
+        "score_s": 2.94
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb4",
+      "metrics": {
+        "au_pro": 0.849939,
+        "bank_size": 5668.0,
+        "escape_a01": 0.21,
+        "escape_a05": 0.01,
+        "frr_a01": 0.009901,
+        "frr_a05": 0.079208,
+        "image_auroc": 0.996139,
+        "pixel_ap": 0.415087,
+        "pixel_auroc": 0.981969,
+        "threshold_a01": 1.513431,
+        "threshold_a05": 1.279737
+      },
+      "mlflow_run_id": "b13a7aca85bc4dbba947e71126d42f60",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.513431191444397
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.2797373533248901
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.51,
+        "embed_s": 38.17,
+        "score_s": 2.99
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb4",
+      "metrics": {
+        "au_pro": 0.848152,
+        "bank_size": 5668.0,
+        "escape_a01": 0.16,
+        "escape_a05": 0.01,
+        "frr_a01": 0.0,
+        "frr_a05": 0.108911,
+        "image_auroc": 0.995149,
+        "pixel_ap": 0.424611,
+        "pixel_auroc": 0.98359,
+        "threshold_a01": 1.485466,
+        "threshold_a05": 1.256941
+      },
+      "mlflow_run_id": "d2703320cfee48e7a422dcbe6ed41941",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.4854661226272583
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.2569410800933838
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.61,
+        "embed_s": 38.17,
+        "score_s": 2.97
+      }
+    },
+    {
+      "bank_size": 5668,
+      "category": "pcb4",
+      "metrics": {
+        "au_pro": 0.858115,
+        "bank_size": 5668.0,
+        "escape_a01": 0.1,
+        "escape_a05": 0.01,
+        "frr_a01": 0.019802,
+        "frr_a05": 0.118812,
+        "image_auroc": 0.994851,
+        "pixel_ap": 0.417342,
+        "pixel_auroc": 0.982212,
+        "threshold_a01": 1.424386,
+        "threshold_a05": 1.271868
+      },
+      "mlflow_run_id": "887929ee674048fd84e09835d725d69a",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.005494505494505495,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 181,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 181)",
+          "threshold": 1.424385905265808
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04945054945054945,
+          "guarantee": "marginal",
+          "n_calibration": 181,
+          "rank": 173,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=181, rank 173)",
+          "threshold": 1.271868348121643
+        }
+      },
+      "timings_s": {
+        "coreset_s": 13.57,
+        "embed_s": 38.17,
+        "score_s": 2.95
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "pipe_fryum",
+      "metrics": {
+        "au_pro": 0.930849,
+        "bank_size": 2744.0,
+        "escape_a01": 0.15,
+        "escape_a05": 0.02,
+        "frr_a01": 0.02,
+        "frr_a05": 0.02,
+        "image_auroc": 0.996,
+        "pixel_ap": 0.680678,
+        "pixel_auroc": 0.993779,
+        "threshold_a01": 1.328911,
+        "threshold_a05": 1.252332
+      },
+      "mlflow_run_id": "e0cce4c113c04745a6538cd67fd1f158",
+      "seed": 0,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.3289110660552979
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.2523316144943237
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.64,
+        "embed_s": 20.34,
+        "score_s": 1.13
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "pipe_fryum",
+      "metrics": {
+        "au_pro": 0.936316,
+        "bank_size": 2744.0,
+        "escape_a01": 0.24,
+        "escape_a05": 0.03,
+        "frr_a01": 0.0,
+        "frr_a05": 0.04,
+        "image_auroc": 0.9958,
+        "pixel_ap": 0.68166,
+        "pixel_auroc": 0.993872,
+        "threshold_a01": 1.38508,
+        "threshold_a05": 1.252627
+      },
+      "mlflow_run_id": "06d8554a30694cc2a3854572fc947429",
+      "seed": 1,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.3850796222686768
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.2526271343231201
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.82,
+        "embed_s": 20.34,
+        "score_s": 0.99
+      }
+    },
+    {
+      "bank_size": 2744,
+      "category": "pipe_fryum",
+      "metrics": {
+        "au_pro": 0.930895,
+        "bank_size": 2744.0,
+        "escape_a01": 0.56,
+        "escape_a05": 0.04,
+        "frr_a01": 0.0,
+        "frr_a05": 0.04,
+        "image_auroc": 0.992,
+        "pixel_ap": 0.677023,
+        "pixel_auroc": 0.993614,
+        "threshold_a01": 1.709765,
+        "threshold_a05": 1.244341
+      },
+      "mlflow_run_id": "0e405e7276494946a512529260cb407f",
+      "seed": 2,
+      "thresholds": {
+        "0.01": {
+          "alpha": 0.01,
+          "delta": null,
+          "expected_frr_upper": 0.009900990099009901,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 100,
+          "statement": "P(good part rejected) <= 0.01 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 100)",
+          "threshold": 1.709764838218689
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "delta": null,
+          "expected_frr_upper": 0.04950495049504951,
+          "guarantee": "marginal",
+          "n_calibration": 100,
+          "rank": 96,
+          "statement": "P(good part rejected) <= 0.05 over calibration draws and parts, given exchangeable good-part scores (n=100, rank 96)",
+          "threshold": 1.244341492652893
+        }
+      },
+      "timings_s": {
+        "coreset_s": 3.85,
+        "embed_s": 20.34,
+        "score_s": 0.92
+      }
+    }
+  ],
+  "scores_csv": "results/EXP-007/scores.csv"
+}
