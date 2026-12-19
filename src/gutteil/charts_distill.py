@@ -73,8 +73,8 @@ def student_chart(results: Path, out: Path) -> None:
         f"Student CNN (3.4 M parameters) vs PatchCore WRN-50"
         f"{', both with the part-region ROI' if roi else ', same test images'}: "
         f"{len(cats)} VisA categor{'y' if len(cats) == 1 else 'ies'} × {seed_txt}.",
-        f"Left: escape rate at α = 1{THIN}%, seed means. Right: paired difference, "
-        f"95{THIN}% cluster-bootstrap CI over images.",
+        f"Left: seed means. Right: paired difference, 95{THIN}% image cluster-bootstrap CI, "
+        "hidden if narrower than the point.",
     ]
     legend = [
         LegendItem(
@@ -139,9 +139,9 @@ def student_chart(results: Path, out: Path) -> None:
         eax = cv.axes(esc_x, top - 4, esc_w, y_end - top + 4)
         _row_frame(eax, esc_ticks, top - 4, y_end)
         st.value_axis(eax, esc_ticks, [f"{t:g}" for t in esc_ticks])
-        lim = max(10.0, max(max(abs(r["d"]["ci_low"]), abs(r["d"]["ci_high"])) for r in rows) * 100)
-        d_ticks = nice_ticks(-lim, lim, 4)
-        d_ticks = sorted({*d_ticks, *(-t for t in d_ticks)})
+        lows = [min(0.0, r["d"]["ci_low"] * 100) for r in rows]
+        highs = [max(0.0, r["d"]["ci_high"] * 100) for r in rows]
+        d_ticks = nice_ticks(min(-10.0, *lows), max(10.0, *highs), 5)
         dax = cv.axes(d_x, top - 4, d_w, y_end - top + 4)
         _row_frame(dax, d_ticks, top - 4, y_end)
         st.value_axis(dax, d_ticks, [st.signed(t, 0) if t else "0" for t in d_ticks])
