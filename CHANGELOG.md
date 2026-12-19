@@ -17,6 +17,13 @@ versions follow the stage they close.
 - `make roi`, `make gate`, `make int8`.
 - EXP-007: PatchCore in Batzner et al.'s setting (WRN-101, 224 px, 1 % coreset), and
   `scripts/paired_runs.py` for paired image-AUROC differences between two runs.
+- EXP-008: model package (ONNX with the part region inside, manifest with τ per α and
+  precision, checksums), C++17 runner on ONNX Runtime held to the Python reference in CI
+  (ADR-0018, ADR-0019).
+- Capture tool and placement-grouped split for own parts (`gutteil capture`,
+  `gutteil own-split`, ADR-0020).
+- EXP-009: DINOv2-distilled 3.4 M-parameter student scored with PatchCore's memory bank; DDP
+  training tested on the CPU; Kaggle 2 × T4 runner for EXP-010 (not run) (ADR-0016, ADR-0017).
 
 ### Fixed
 

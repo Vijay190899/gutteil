@@ -101,13 +101,25 @@ Dated entries, newest last. Times are UTC.
   reported with it: with 50–101 good test images it catches only large violations.
 - **21:31** A rebase after committing EXP-005 changed the script commit its results named;
   the results were regenerated so that `meta.derived_by` points at a commit on main.
+- **21:49** EXP-008 (Track B) finished: on PNG copies of three categories' test images the C++
+  runner gives scores identical to the Python reference for all 1,100 image–precision pairs, and
+  every verdict agrees; on the original JPEGs the two decoders flip 7 of 2,200 verdicts, all near
+  τ. Same model latency as Python on this laptop (30–44 ms at p50), a cold single image
+  0.04–0.07 s sooner, 23–32 MB less memory.
+- **22:36** Publishing moved to pull requests with a protected main: EXP-008 (#1) and the README
+  restructure with the gate chart (#2) merged.
 
 ## 2026-12-19
 
+- **00:30** EXP-009 (Track C) finished: the distilled 3.4 M-parameter student, scored like
+  PatchCore with the part region on both sides, keeps the false-reject rate (1.1 % [0.6, 1.6] at
+  α = 1 %) but lets 81.6 % of defects through against PatchCore's 42.7 %. Stage 1's student gate
+  fails; PatchCore stays the edge model. 2.2× faster with the 10 % bank, 3.9× with 1 %.
 - **00:47** EXP-007 took the heavy-job lock after Track C's EXP-009 (it ran before EXP-006; both
   are Track A jobs). 18 minutes, peak 4.3 GB.
 - **01:05** EXP-007 finished. In Batzner et al.'s setting our PatchCore gives the same image
   AUROC (91.8, paired −0.2 points [−0.9, +0.5] against EXP-001), 2.5 points below their 94.3, and
   an AU-PRO 4.2 points lower (85.2): the setting explains about 40 % of the AU-PRO gap and none of
   the image-AUROC gap. EXP-006 started.
-
+- **01:16** EXP-009 (#4) and EXP-007 (#5) merged; README, README.de and PLAN take Track B's and
+  Track C's results.
